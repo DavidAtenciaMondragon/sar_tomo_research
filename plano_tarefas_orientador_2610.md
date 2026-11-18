@@ -110,26 +110,38 @@ lleguen los datos, para que el Cap. 11 solo tenga que llenarse.
 
 | Cap. | Decisión | Tareas concretas | ✓ |
 |---|---|---|---|
-| 1 | Revisar | Lo de 1.1 y 1.2; actualizar "Organização da Tese" | [ ] |
-| 2 | Reducir | Mantener solo lo que se usa después. Recortar Brewster ideal y pseudo-Brewster (l. 695–800) a lo mínimo que necesita el Cap. 9 | [ ] |
-| 3 | Mantener | Ampliar la comparación con la literatura (ver la matriz del estado del arte, 1.4) | [ ] |
-| 4–5 | Condensar | Fundir en **un solo capítulo** (o reducir el 5 a ~⅓) que conserve las tres evidencias de la refutación y la discusión. Las figuras restantes de potencia van a un apéndice | [ ] |
-| 6 | Mantener | Añadir **trazabilidad**: tabla de parámetros → configuración, versión del motor (hash de git) y pruebas de regresión. Sin nombres de scripts en el texto: va en un apéndice de reproducibilidad | [ ] |
-| 7–8 | → Artículo 1 | Marcar qué figuras y tablas alimentan el A1 | [ ] |
-| 9 | → Artículo 2, condicionado | Declarar el nulo VV como **cota optimista de primer orden** mientras no se valide (Fase 2.2) | [ ] |
-| 10 | Dividir por función | Trayectoria → A1. Sincronización y calibración → A2. **Integrar aquí el estudio del 31/10** (1.5) | [ ] |
-| 11 | Prioridad máxima | Reestructurar ya con las secciones finales vacías pero con su forma definitiva (Fase 3) | [ ] |
-| 12 | Reescribir después del 15/06 | Por ahora no tocarlo, salvo para quitar las afirmaciones definitivas (1.2) | [ ] |
+| 1 | Revisar | Lo de 1.1 y 1.2; actualizar "Organização da Tese" || [x] |
+| 2 | Reducir | Mantener solo lo que se usa después. Recortar Brewster ideal y pseudo-Brewster (l. 695–800) a lo mínimo que necesita el Cap. 9 || [x] |
+| 3 | Mantener | Ampliar la comparación con la literatura (ver la matriz del estado del arte, 1.4) || [x] |
+| 4–5 | Condensar | Fundir en **un solo capítulo** (o reducir el 5 a ~⅓) que conserve las tres evidencias de la refutación y la discusión. Las figuras restantes de potencia van a un apéndice || [x] |
+| 6 | Mantener | Añadir **trazabilidad**: tabla de parámetros → configuración, versión del motor (hash de git) y pruebas de regresión. Sin nombres de scripts en el texto: va en un apéndice de reproducibilidad || [x] |
+| 7–8 | → Artículo 1 | Marcar qué figuras y tablas alimentan el A1 || [x] |
+| 9 | → Artículo 2, condicionado | Declarar el nulo VV como **cota optimista de primer orden** mientras no se valide (Fase 2.2) || [x] |
+| 10 | Dividir por función | Trayectoria → A1. Sincronización y calibración → A2. **Integrar aquí el estudio del 31/10** (1.5) || [x] |
+| 11 | Prioridad máxima | Reestructurar ya con las secciones finales vacías pero con su forma definitiva (Fase 3) || [x] |
+| 12 | Reescribir después del 15/06 | Por ahora no tocarlo, salvo para quitar las afirmaciones definitivas (1.2) | [ ] (lo de 1.2 ya está; la reescritura queda para después del 15/06) |
 
 > **Avance 10/11/2026 (estructura, a pedido de David):** se quitaron los recuadros verdes de síntesis y las celdas coloreadas (ahora el mejor valor va en negrita). Los títulos-conclusión con `\paragraph` y las enumeraciones (i)–(iv) en negrita pasaron a prosa. Cada capítulo de resultados (7–10) termina con *Conclusões do Capítulo*. El Cap. 9 ya no tiene la tabla de preguntas y respuestas. El Cap. 12 se reescribió como *Síntese dos Resultados* por hipótesis (potencia, resolución, H1, H2, H3), sin tabla de preguntas y respuestas. "Trajetória proposta" pasó a "selecionada". **El Cap. 4 se reescribió** como *Propagação e Imageamento em Solos Estratificados*, con un análisis nuevo (`simulations/analise_multicamada/`): nueva Proposição 4.2 (resolución en un medio estratificado), error de focalización con un modelo homogéneo y transmisión TE/TM con pérdidas. El PDF compila (122 pp.).
 > Siguen pendientes en 1.3: condensar el Cap. 5 y reducir el Cap. 2.
+>
+> **Avance 18/11/2026 (1.3, cerrada salvo el Cap. 12):** criterio de David: *resumir, no transcribir otros informes*.
+> - **Cap. 2:** Maxwell + Fresnel + Brewster pasaron de ~190 a ~70 líneas (sin la demostración del teorema de Brewster, el corolario, la figura de la geometría de Brewster ni la de Fresnel TM; se conservan la Tab. de solos y `C_reflectancia`). Se quitó la figura `pv_fig10_sistema_3d`, que estaba en inglés y mostraba el "Optimal RX" de la etapa de Brewster.
+> - **Cap. 5:** pasó de ~290 a ~150 líneas con las tres evidencias y la discusión. La formulación de optimización por potencia y la tabla α–grade fueron a un apéndice nuevo (*Otimização Original por Potência e Resolução*). Se quitaron las figuras `pv_fig07_pareto`, `pv_fig11_tradeoff` y `fig_resumen_objetos` (esta última en español; sus datos ya están en la Tab. 5.2 y en el texto).
+> - **Cap. 3:** la figura `fig07_northoffset_kspace` (en inglés) se reemplazó por un párrafo que remite a la Fig. 7.x del espacio k; la comparación con la literatura se vincula a la matriz del estado del arte (1.4).
+> - **Cap. 6:** nueva §6.x *Rastreabilidade* (Tab. experimento → contenido → hipótesis → capítulo) y apéndice nuevo *Reprodutibilidade* (versión del motor `749b968`, carpetas, tiempos). Las pruebas de regresión quedan como TODO de la Fase 2.4.
+> - **Caps. 7–8 y 10 → A1/A2:** la correspondencia con los artículos está en el apéndice *Lista de Publicações* (Tab. E.1) y en la §1.x *Publicações*. La introducción del Cap. 10 separa trayectoria (H1/A1) y sincronización (H3/A2).
+> - **Cap. 9:** la cota optimista de primer orden quedó también en la introducción (ya estaba en las conclusiones).
+> - **Cap. 10:** la §10.5 del sincronismo se condensó de ~5 a ~2 páginas: una tabla de estrategias M0–M3 con su resultado y la figura resumen. Se eliminaron la tabla de tolerancias de la órbita circular y la figura del escenario (`fig_tese.m` la sigue generando, pero la tesis no la usa).
+> - **Cap. 11:** el plan de vuelo usa la matriz mínima (mono simultáneo; 105°; 60°–150°; 135°–140° TM; opcionales 45/90/120/150/180), con las etapas P0–P3, ≥3 repeticiones (5 para los resultados centrales) y la calibración por sinal direto (M3). Las secciones finales ya tienen su forma definitiva: Resultados (H1/H2/H3), Incerteza e Repetibilidade, Falhas e Dados Descartados, Divergências entre Simulação e Medida.
+> - Organização da Tese actualizada. El PDF compila (125 pp.).
 
 ### 1.4 Ajustes editoriales (§2.3 del plan)
 
 - [x] Portada: "Campinas, 2026" → **2027** (l. 127).
-- [ ] Figuras con rótulos en **español** dentro de la imagen: regenerar todo `figures/relatorio_1610/` (A_…, B_…, C_…, D_…, E2_…, F_…) y `figures/relatorio_2809/` con los ejes en portugués (o en inglés, pero en un solo idioma). Lo más simple es añadir un parámetro de idioma a los scripts `exp_*_fig*.py` / `exp_*.py` de `analise_1610`.
-- [ ] Crear la **matriz del estado del arte** (tabla en el Cap. 1 o al inicio del Cap. 3): SAR biestático, TomoSAR, GPR aéreo, fusión multiestática y sincronización coherente × (geometría, banda, subsuelo sí/no, sincronización, fusión, validación real). Partir de `revision_literatura_bistatica.tex` y `doc/propuestas_estado_arte.md`.
-- [ ] Secciones de publicaciones vacías (l. 568–571 y el apéndice de l. 3805): asignar desde ya los resultados y figuras de cada manuscrito (A1/A2), aunque todavía no estén enviados.
+- [~] Figuras con rótulos en **español** dentro de la imagen: regenerar todo `figures/relatorio_1610/` (A_…, B_…, C_…, D_…, E2_…, F_…) y `figures/relatorio_2809/` con los ejes en portugués (o en inglés, pero en un solo idioma). Lo más simple es añadir un parámetro de idioma a los scripts `exp_*_fig*.py` / `exp_*.py` de `analise_1610`.
+  *(18/11: hecho el mecanismo: `bisar/idioma.py` traduce al guardar con `BISAR_LANG=pt`, y `figuras_tese.py` regenera las figuras en `doc/figures/tese_1610/` sin tocar los CSV versionados ni las figuras en español del relatorio. La tesis busca primero en `tese_1610/`. **La regeneración completa (~4–5 h) se lanzó el 18/11**; queda revisar las figuras resultantes y el registro de textos. Las figuras en inglés o fuera de `analise_1610` se quitaron: ver 1.3.)*
+- [x] Crear la **matriz del estado del arte** (tabla en el Cap. 1 o al inicio del Cap. 3): SAR biestático, TomoSAR, GPR aéreo, fusión multiestática y sincronización coherente × (geometría, banda, subsuelo sí/no, sincronización, fusión, validación real). Partir de `revision_literatura_bistatica.tex` y `doc/propuestas_estado_arte.md`. *(18/11: Tab. 1.1 en §1.1, con 8 filas de trabajos ya citados en la tesis × geometría, subsuelo, sincronización, fusión mono+bi y datos reales. La columna "banda" se omitió porque no está verificada en las referencias; los artículos de `propuestas_estado_arte.md` todavía no están en la bibliografía.)*
+- [x] Secciones de publicaciones vacías (l. 568–571 y el apéndice de l. 3805): asignar desde ya los resultados y figuras de cada manuscrito (A1/A2), aunque todavía no estén enviados. *(18/11: §Publicações con A1 (TGRS) y A2 (TAES); apéndice con la Tab. E.1 de capítulos, figuras y tablas por artículo.)*
 - [ ] `TODO` de dedicatoria y agradecimientos (l. 135, 144): se pueden dejar para el final.
 
 ### 1.5 Integrar el estudio de sincronismo del 31/10
@@ -147,6 +159,8 @@ lleguen los datos, para que el Cap. 11 solo tenga que llenarse.
 **Puerta F1:** PDF compilado con H1–H3, O8 nuevo, Caps. 4–5 condensados,
 portada 2027, sincronismo integrado y matriz del estado del arte → enviar al
 orientador para su revisión de diciembre ("revisão dos capítulos 1–10").
+
+> **Estado de la puerta F1 (18/11/2026):** cumplidos H1–H3, O8, Caps. 4–5 condensados, portada 2027, sincronismo integrado y matriz del estado del arte. Falta solo cerrar las figuras en portugués: revisar lo que genera `figuras_tese.py` y recompilar. Después se puede enviar al orientador. Quedan para el final, fuera de la puerta: dedicatoria, agradecimientos y la reescritura del Cap. 12 tras el 15/06.
 
 ---
 

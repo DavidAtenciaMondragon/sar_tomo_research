@@ -7,8 +7,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)                       # simulations/analise_1610
 PARAMS = os.path.join(ROOT, "params")
 SIM = os.path.dirname(ROOT)                        # simulations/
-IO = os.path.join(SIM, "io", "analise_1610")
-FIGDOC = os.path.join(os.path.dirname(SIM), "doc", "figures", "relatorio_1610")
+# BISAR_IO / BISAR_FIGDOC permiten regenerar figuras (p. ej. en portugués para la
+# tesis) sin tocar los CSV versionados ni las figuras del relatorio_1610.
+IO = os.environ.get("BISAR_IO") or os.path.join(SIM, "io", "analise_1610")
+FIGDOC = os.environ.get("BISAR_FIGDOC") or os.path.join(os.path.dirname(SIM), "doc", "figures", "relatorio_1610")
 
 
 def _merge(a, b):

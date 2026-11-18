@@ -16,6 +16,11 @@ python tests/t_superficie.py     # Kirchhoff facet sum vs image theory; diffuse 
 python run_all.py                # A..F plus complements, in order (about 4-5 h on 16 cores)
 ```
 Each experiment can also be run on its own (`python exp_B_barrido_dphi.py`, ...).
+
+Thesis figures in Portuguese: `python figuras_tese.py [scratch_dir]` reruns the figure-producing
+experiments with `BISAR_LANG=pt` (texts translated on save by `bisar/idioma.py`) and writes them to
+`doc/figures/tese_1610/`. `BISAR_IO`/`BISAR_FIGDOC` redirect the outputs, so the versioned CSVs in
+`io/analise_1610` and the Spanish figures of `relatorio_1610` are left untouched (same 4-5 h as `run_all.py`).
 Complements added after reviewing the first results (also run by `run_all.py`):
 
 | Script | Why it was added |

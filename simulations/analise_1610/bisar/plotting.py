@@ -28,7 +28,12 @@ plt.rcParams.update({
 
 
 def save(fig, name, outdir=None):
-    """Guarda PDF (vectorial) y PNG en doc/figures/relatorio_1610 y en la carpeta del experimento."""
+    """Guarda PDF (vectorial) y PNG en doc/figures/relatorio_1610 y en la carpeta del experimento.
+
+    Con BISAR_LANG=pt, los textos se traducen al portugués antes de guardar (bisar/idioma.py)."""
+    if os.environ.get("BISAR_LANG") == "pt":
+        from .idioma import traduz_figura
+        traduz_figura(fig)
     for d in filter(None, [config.FIGDOC, outdir]):
         os.makedirs(d, exist_ok=True)
         fig.savefig(os.path.join(d, name + ".pdf"))
