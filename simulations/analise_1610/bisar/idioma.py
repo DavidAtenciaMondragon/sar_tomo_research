@@ -17,6 +17,14 @@ from matplotlib.ticker import FixedFormatter
 FRASES = [
     ("frente a lo que cae", "frente ao que cai"),
     ("no basta", "não basta"),
+    ("una sola vez", "uma única vez"),
+    ("respecto de la", "em relação à"),
+    ("respecto del", "em relação ao"),
+    ("en el origen", "na origem"),
+    ("en region", "na região"),
+    ("hacia abajo", "para baixo"),
+    ("línea de vista", "linha de visada"),
+    ("probabilidad de mejora", "probabilidade de melhora"),
     ("alrededor del", "em torno do"),
     ("desde el", "a partir do"),
     ("en imagen", "na imagem"),
@@ -101,6 +109,17 @@ PALAVRAS = {
     "distancia": "distância", "alrededor": "em torno", "coherente": "coerente",
     "fija": "fixa", "fijo": "fixo", "area": "área", "suma": "soma",
     "recorre": "percorre", "es": "é",
+    "vueltas": "voltas", "baja": "desce", "conos": "cones", "línea": "linha",
+    "linea": "linha", "líneas": "linhas", "lineas": "linhas", "grises": "cinza",
+    "roja": "vermelha", "rojo": "vermelho", "mejor": "melhor", "mejora": "melhora",
+    "peor": "pior", "más": "mais", "mismos": "mesmos", "inicio": "início",
+    "fin": "fim", "cuadrado": "quadrado", "punteada": "pontilhada",
+    "discontinuas": "tracejadas", "recorrido": "percorrido", "veces": "vezes",
+    "su": "sua", "ángulo": "ângulo", "respecto": "em relação", "acimut": "azimute",
+    "desfasada": "defasada", "desplaza": "desloca", "cambia": "muda",
+    "posicion": "posição", "localizacion": "localização", "ruido": "ruído",
+    "region": "região", "vuelo": "voo", "alineado": "alinhado",
+    "probabilidad": "probabilidade",
 }
 
 PL = {k.lower(): v for k, v in PALAVRAS.items()}
@@ -120,7 +139,8 @@ def _traduz_trecho(s):
     for es, pt in FRASES:
         s = re.sub(r"(?<!\w)" + re.escape(es) + r"(?!\w)", lambda m: _caso(m.group(0), pt), s, flags=re.IGNORECASE)
     # "y" só entre palavras: "Tx y Rx" -> "Tx e Rx", mas "y [m]" fica
-    s = re.sub(r"(?<=[\w)]) y (?=[\w($])", " e ", s)
+    s = re.sub(r"(?<=[\w)°]) y (?=[\w($])", " e ", s)
+    s = re.sub(r"(?m)^y (?=[a-zà-ÿ])", "e ", s)   # "y" a inicio de línea (continuación)
     return _PAL.sub(lambda m: _caso(m.group(0), PL[m.group(0).lower()]), s)
 
 
