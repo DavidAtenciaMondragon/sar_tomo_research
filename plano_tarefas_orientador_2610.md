@@ -87,7 +87,7 @@ lleguen los datos, para que el Cap. 11 solo tenga que llenarse.
 
 - [x] Sustituir las hipótesis experimentales **E1–E5** del Cap. 11 (`dissertacao_tomo_sar.tex` ≈ l. 3332–3353) por **H1 Imagen, H2 Clutter y H3 Coherencia**, con la afirmación y el "teste decisivo" tal como están en el §3 del plan.
   - [x] **Eliminar E1, la invariancia de potencia**, como hipótesis experimental: el orientador la da por cerrada ("não entra no plano de voo"). Queda como resultado de simulación en el Cap. 5.
-  - [ ] Reetiquetar las estrategias de sincronismo del estudio del 31/10 (**E0–E3**) como **M0–M3** (decisión del 18/11: S0–S3 ya son los suelos), para que no choquen con las hipótesis. Así se resuelve también la ambigüedad del "E3 duplicado". Revisar además el salto de página entre las pp. 74 y 75 del PDF.
+  - [x] Reetiquetar las estrategias de sincronismo del estudio del 31/10 (**E0–E3**) como **M0–M3** (decisión del 18/11: S0–S3 ya son los suelos), para que no choquen con las hipótesis. Así se resuelve también la ambigüedad del "E3 duplicado". Revisar además el salto de página entre las pp. 74 y 75 del PDF. *(18/11: hecho en la tesis; no queda ningún E0–E5. El salto de página citado era del PDF anterior.)*
 - [x] Añadir al Cap. 1 los **seis principios ya establecidos** (§3 del plan) y la **matriz mínima de evidencia** (afirmación × evidencia numérica × evidencia real × regla).
 - [x] Reescribir **O8** (≈ l. 494): "Projetar, executar e analisar a validação experimental…", ya no solo "definir o protocolo".
 - [x] Reescribir el objetivo general (≈ l. 462) para incluir la validación experimental.
@@ -135,11 +135,14 @@ lleguen los datos, para que el Cap. 11 solo tenga que llenarse.
 ### 1.5 Integrar el estudio de sincronismo del 31/10
 
 - [x] Hacer commit de `simulations/analise_sincronismo_3110/` (hecho en el commit 83f5ebd, 10/11).
-- [ ] Nueva sección en el Cap. 10 (o en el futuro capítulo de sincronización): modelo del camino directo, CRB de retardo y fase, estrategias M0–M3, osciladores (OCXO/TCXO/XO), asociación ventana↔pulso con *stagger*, escucha discontinua y acoplamiento con la navegación.
-  - Mensajes clave: **S3 (referencia de fase por ventana) ≈ reloj ideal** con SNR del directo ≳ 20 dB. La sincronización solo por retardo pierde ≈ 3 dB (300 ps contra una tolerancia de 176 ps). El modelo de reloj solo funciona con OCXO. Con PRF fija no se pueden asociar los pulsos. El error de navegación tolera ≈ 3 cm.
-- [ ] Regenerar las figuras (`fig_informe.m`, `exp*.m`) con rótulos en portugués.
-- [ ] Declarar sus límites: sin refracción, sin subsuelo, órbita circular común y sin $H(f)$. Esto es lo que justifica la Fase 2.1.
-- [ ] Actualizar la tabla de tolerancias (`tab:traj_tolerancias`) con las tolerancias del estudio (jitter de 176 ps rms, etc.) y conciliar ambas fuentes.
+- [x] Nueva sección en el Cap. 10 (o en el futuro capítulo de sincronización): modelo del camino directo, CRB de retardo y fase, estrategias M0–M3, osciladores (OCXO/TCXO/XO), asociación ventana↔pulso con *stagger*, escucha discontinua y acoplamiento con la navegación.
+  - Mensajes clave: **M3 (referencia de fase por ventana) ≈ reloj ideal** con SNR del directo ≳ 20 dB. La sincronización solo por retardo pierde ≈ 3 dB (300 ps contra una tolerancia de 176 ps). El modelo de reloj solo funciona con OCXO. Con PRF fija no se pueden asociar los pulsos. El error de navegación tolera ≈ 3 cm.
+- [x] Regenerar las figuras (`fig_informe.m`, `exp*.m`) con rótulos en portugués. *(18/11: nuevo script `fig_tese.m`, que lee los CSV sin volver a simular y genera `tese_sinc_cenario` y `tese_sinc_resumo` en `doc/figures/sincronismo/`. Las figuras del informe en español no se tocaron.)*
+- [x] Declarar sus límites: sin refracción, sin subsuelo, órbita circular común y sin $H(f)$. Esto es lo que justifica la Fase 2.1.
+- [x] Actualizar la tabla de tolerancias (`tab:traj_tolerancias`) con las tolerancias del estudio (jitter de 176 ps rms, etc.) y conciliar ambas fuentes.
+
+> **Avance 18/11/2026 (1.5, cerrada):** nueva §10.5 *Sincronização pelo Sinal Direto* (§`sec:traj_direto`), con: cenário y límites declarados al inicio (espacio libre, órbita circular común, blancos puntuales, sin $H(f)$, térmica, multitrayecto ni ADC); modelo de reloj y observabilidad (condiciones i–iii); Tab. 10.4 de tolerancias de la órbita circular; CRB de retardo y fase; Tab. 10.5 con las estrategias **M0–M3**; Fig. 10.5 (geometría, reloj por oscilador, residuo de M1) y Fig. 10.6 (resumen de 6 paneles); resultados con marcas [A]/[S]; subsección *Conciliação* con la Tab. 10.3: 45° de fase blanca ≈ 1,3 dB frente a 0,47 rad; 10⁻¹¹ en 31 s y 5·10⁻¹² en 190 s implican ambos < 1 ns; navegación de 3 cm entre los 5 y 10 cm de la hélice. La Tab. 10.3 ganó tres filas: jitter de 176 ps, envoltura de 7,9 ns e índice de pulso. También se actualizaron las conclusiones del Cap. 10, la síntesis de H3, la Tab. 12.1 (fila nueva), las contribuciones de los Caps. 1 y 12 (ítem nuevo), la perspectiva 4 del Cap. 12 (ahora: llevar el estudio a la hélice con $H(f)$) y los acrónimos (CRB, PPS, PRF, TCXO, XO). El PDF compila (131 pp.).
+> Queda abierto para la Fase 2.1: llevar los estimadores a la hélice con refracción y blanco enterrado, y añadir $H(f)$.
 
 **Puerta F1:** PDF compilado con H1–H3, O8 nuevo, Caps. 4–5 condensados,
 portada 2027, sincronismo integrado y matriz del estado del arte → enviar al

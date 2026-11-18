@@ -25,7 +25,7 @@
 \sisetup{output-decimal-marker={,}}
 
 \usepackage{graphicx}
-\graphicspath{{figures/}{figures/relatorio_1610/}{figures/relatorio_2809/}{figures/multicamada/}}
+\graphicspath{{figures/}{figures/relatorio_1610/}{figures/relatorio_2809/}{figures/multicamada/}{figures/sincronismo/}}
 
 \usepackage{float}
 \usepackage{caption}
@@ -279,6 +279,7 @@ Acrônimo & Descrição \\
 \endhead
 AIEM, IEM & \textit{(Advanced) Integral Equation Model} \\
 BP     & \textit{Backprojection} (retroprojeção) \\
+CRB    & \textit{Cramér--Rao Bound} (limite de Cramér--Rao) \\
 GNSS   & \textit{Global Navigation Satellite System} \\
 GPR    & \textit{Ground Penetrating Radar} (radar de penetração no solo) \\
 GPSDO  & Oscilador disciplinado por GPS \\
@@ -287,6 +288,8 @@ ISLR   & \textit{Integrated Sidelobe Ratio} (razão integrada de lóbulos latera
 OCXO   & Oscilador a cristal com controle de temperatura \\
 PEC    & Condutor elétrico perfeito \\
 PO     & Óptica Física (\textit{Physical Optics}) \\
+PPS    & \textit{Pulse Per Second} (pulso de sincronismo por segundo) \\
+PRF    & \textit{Pulse Repetition Frequency} (frequência de repetição de pulsos) \\
 PSF    & \textit{Point Spread Function} (função de espalhamento de ponto) \\
 PSLR   & \textit{Peak Sidelobe Ratio} (razão de pico de lóbulo lateral) \\
 RCS    & \textit{Radar Cross Section} (seção reta radar) \\
@@ -295,9 +298,11 @@ SAR    & \textit{Synthetic Aperture Radar} (radar de abertura sintética) \\
 SCR    & \textit{Signal-to-Clutter Ratio} (relação alvo--clutter) \\
 SNR    & \textit{Signal-to-Noise Ratio} (relação sinal--ruído) \\
 SPM    & \textit{Small Perturbation Method} (método das pequenas perturbações) \\
+TCXO   & Oscilador a cristal compensado em temperatura \\
 TE     & Transverso-elétrico \\
 TM     & Transverso-magnético \\
 VANT   & Veículo aéreo não tripulado \\
+XO     & Oscilador a cristal sem compensação \\
 \bottomrule
 \end{longtable}}
 
@@ -725,6 +730,13 @@ evidência que as sustenta (Tabela~\ref{tab:intro_niveis}).
   trajetória de separação varrida, selecionada sob restrições, com custo
   cinemático quase nulo, e quantificam-se as tolerâncias de fase, relógio e
   posição \ev{S}.
+
+  \item \textbf{Sincronização de um receptor passivo pelo sinal direto}
+  (Capítulo~\ref{cap:trajetoria}). Num cenário simplificado, a fase portadora do
+  sinal direto, usada como referência em cada janela, dispensa referência externa
+  de tempo e produz imagens equivalentes às do relógio ideal com qualquer
+  oscilador; identificam-se os requisitos de SNR do sinal direto, de
+  \emph{stagger} de emissão e de navegação \ev{A}\,\ev{S}.
 \end{enumerate}
 
 \paragraph{Contribuições experimentais.} A validação de H1 a H3 com dados
@@ -3589,7 +3601,9 @@ biestático não calibrado.}
 \begin{table}[H]
 \centering\small
 \caption{Tolerâncias do canal biestático (fusão com a trajetória selecionada; nominal: PSLR
-$-10,1\dB$, ISLR $-1,0\dB$; monoestático: $-7,7$ e $6,7\dB$).}
+$-10,1\dB$, ISLR $-1,0\dB$; monoestático: $-7,7$ e $6,7\dB$). As três últimas
+linhas vêm do estudo de sincronização pelo sinal direto na órbita circular
+(Seção~\ref{sec:traj_direto}, critério de perda de pico $\le1\dB$).}
 \label{tab:traj_tolerancias}
 \begin{tabular}{@{}L{4.8cm}L{3.6cm}L{6.0cm}@{}}
 \toprule
@@ -3601,6 +3615,10 @@ Ruído de fase do oscilador (por pulso) & $\le45^\circ$ rms & apenas perda de am
 Desvio de sincronismo constante & \textbf{calibrável} & $1\,$ns $=153^\circ$ de fase: sem calibração anula a fusão; calibrado, PSLR $-9,7$ e ISLR $-1,0\dB$ \\
 Deriva de sincronismo (linear) & $<1\,$ns na aquisição & $1\,$ns: PSLR $-6,5\dB$; $5\,$ns: $-2,1\dB$ \\
 Erro do índice do solo ($\pm10\,\%$) & sim & afeta igualmente mono e fusão (localização $0,17\,$m) \\
+\midrule
+\emph{Jitter} de tempo (por pulso) & $\le176\,$ps rms & equivale a $0,47\,$rad de fase; o retardo do sinal direto a $30\dB$ ($300\,$ps) não basta \\
+Desvio de tempo constante (envoltória) & $\le7,9\,$ns & só perda de envoltória, sem deslocamento; a fase correspondente é calibrável \\
+Índice de pulso & exato & exige \emph{stagger} $\ge1\,\mu$s e pelo menos 8 janelas com sinal direto \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -3633,8 +3651,9 @@ estimativa.
 As derivas de relógio e de posição não são calibráveis por
 uma constante. A deriva de relógio deve permanecer muito abaixo de $1\,$ns nos
 $190\,$s de aquisição, isto é, uma estabilidade relativa da ordem de
-$5\times10^{-12}$, compatível com osciladores disciplinados por GPS ou com um
-enlace de sincronização bidirecional; a deriva de posição deve ficar abaixo de
+$5\times10^{-12}$, compatível com osciladores disciplinados por GPS, com um
+enlace de sincronização bidirecional ou com a referência de fase por janela
+pelo sinal direto (Seção~\ref{sec:traj_direto}); a deriva de posição deve ficar abaixo de
 $5\,$cm rms, compatível com RTK. Os ruídos brancos de posição e de fase são bem
 tolerados, porque se promediam ao longo da abertura.
 
@@ -3655,10 +3674,246 @@ de erro mais completo entre os canais é
 \end{equation}
 em que $\Delta\tau(t)$ reúne a deriva de relógio e o erro de posição do receptor e
 $H(f)$ é a diferença entre as respostas em frequência das duas cadeias de
-recepção. Os resultados acima indicam a escala dos termos variáveis; sua
-estimação pulso a pulso pelo sinal direto e a calibração de $H(f)$ com um refletor
-de referência fazem parte do protocolo experimental do
+recepção. Os resultados acima indicam a escala dos termos variáveis. A
+estimação de $\varphi_0$ e de $\Delta\tau(t)$ pulso a pulso pelo sinal direto é
+analisada na Seção~\ref{sec:traj_direto}; a calibração de $H(f)$ com um refletor
+de referência faz parte do protocolo experimental do
 Capítulo~\ref{cap:dados_reais}.
+
+\section{Sincronização pelo Sinal Direto}
+\label{sec:traj_direto}
+
+As tolerâncias da Tabela~\ref{tab:traj_tolerancias} dizem quanta coerência a
+fusão exige, mas não como obtê-la. Esta seção examina a opção mais simples em
+hardware: um receptor remoto sem GPS, sem PPS e sem enlace de sincronização, que
+usa como única referência o \emph{sinal direto}, isto é, o pulso que chega do
+transmissor ao receptor sem interagir com o solo. Cada janela gravada pelo
+receptor contém esse pulso antes dos ecos, e ele carrega o estado do relógio
+remoto naquele instante, tal como o canal de referência de um radar
+passivo. A pergunta é se o sinal direto basta para atingir as
+tolerâncias de fase e com que requisitos de sistema.
+
+\subsection{Cenário e Limites do Estudo}
+
+O estudo usa um simulador próprio, independente do motor dos
+Capítulos~\ref{cap:modelo} a~\ref{cap:superficie}, com a mesma banda
+($f_c=425\,$MHz, $B=50\,$MHz) e PRF de $400\,$Hz. Os dois VANTs voam o
+\emph{mesmo} círculo, de raio $50\,$m e altura $100\,$m, a $10\,$m/s, com o
+receptor $90^\circ$ adiantado em azimute (Figura~\ref{fig:sinc_cenario}a). A
+distância transmissor--receptor é então constante ($70,7\,$m), e uma volta dura
+$31,4\,$s ($12\,566$ intervalos de repetição). A cena tem cinco refletores
+pontuais sobre o solo, e as imagens são formadas por retroprojeção e comparadas
+sempre com a imagem do mesmo dado formada com o relógio ideal.
+
+O cenário difere do restante da tese em pontos que precisam ser declarados: o
+meio é o espaço livre, sem refração nem alvo enterrado; a órbita é circular e
+comum aos dois VANTs, e não a hélice com separação varrida; os alvos são pontuais
+e isotrópicos, sem clutter; e não se modelam a resposta relativa das cadeias
+$H(f)$, efeitos térmicos, multipercurso do sinal direto nem saturação do
+conversor. Os resultados valem, portanto, para os termos de relógio e de
+navegação de~\eqref{eq:erro_fase}, e não para $H(f)$; estendê-los à geometria da
+tese é o primeiro passo do orçamento de erro de H3.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{tese_sinc_cenario.pdf}
+\caption{Estudo de sincronização pelo sinal direto. (a)~Geometria: os dois VANTs
+no mesmo círculo, com o receptor passivo $90^\circ$ adiantado; tracejado, o sinal
+direto; em verde, o percurso biestático até o alvo central. (b)~Erro de relógio
+do receptor ao longo de uma volta para quatro classes de oscilador.
+(c)~Fase residual rms que sobra depois de ajustar perfeitamente um modelo
+quadrático de relógio (estratégia M1); a linha vermelha é a tolerância de
+$1\dB$. Só o OCXO fica abaixo dela.}
+\label{fig:sinc_cenario}
+\end{figure}
+
+\subsection{Modelo de Relógio e Observabilidade}
+
+Tomando o relógio do transmissor como referência $t$, o receptor marca o tempo
+local
+\begin{equation}
+  t_2=t+\delta(t),\qquad
+  \delta(t)=\delta_0+\varepsilon t+\tfrac12\gamma t^2+w(t)+j_k ,
+  \label{eq:sinc_relogio}
+\end{equation}
+com desvio inicial $\delta_0$, erro de frequência $\varepsilon$, deriva $\gamma$,
+ruído do oscilador $w(t)$ (passeio aleatório) e \emph{jitter} $j_k$ por janela.
+Se o oscilador local e o relógio de amostragem derivam do mesmo cristal, a fase de
+demodulação é $2\pi f_c\delta(t)+\phi_0$: desvio de tempo, desvio de frequência,
+deriva e desvio de fase são um único processo, visto pela envoltória e pela
+portadora. Na janela $j$, o sinal direto fornece um retardo e uma fase,
+\begin{equation}
+  \hat a_j=t_{n_j}+\tau_d(n_j)+\delta(t_j)+\nu_j,\qquad
+  \hat\varphi_j=-2\pi f_c\big[\tau_d(n_j)+\delta(t_j)\big]-\phi_0+\eta_j ,
+\end{equation}
+em que $n_j$ é o índice do pulso escutado e $\tau_d$, o retardo geométrico do
+sinal direto \ev{A}. Três condições decorrem dessas observações:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item $\tau_d$ e $\delta$ aparecem somados, de modo que a distância entre os
+  VANTs, obtida da navegação, precisa ser conhecida com erro muito menor que
+  $\lambda$;
+  \item o índice $n_j$ não é observável com PRF fixa quando $\tau_d$ é
+  constante, como no voo circular comum: o transmissor precisa variar o
+  instante de emissão de forma pseudoaleatória (\emph{stagger}) e registrá-lo;
+  \item a fase $2\pi f_c\delta(t_j)+\phi_0$ é observável, módulo $2\pi$, em toda
+  janela que contenha o sinal direto, e é exatamente o que a retroprojeção
+  precisa; não é preciso desenrolá-la entre janelas.
+\end{enumerate}
+
+\subsection{Tolerâncias na Órbita Circular}
+
+Injetando erros conhecidos na base de tempo do receptor, obtêm-se as
+tolerâncias da Tabela~\ref{tab:sinc_tol} \ev{S}. Como $f_c/B=8,5$ e, numa abertura
+circular completa, a posição do alvo é fixada pela fase ao longo da volta, e não
+pela envoltória, o requisito dominante é o de fase: um desvio de tempo constante
+de até $7,9\,$ns custa menos de $1\dB$ e não desloca a imagem, mas o
+\emph{jitter} pulso a pulso deve ficar abaixo de $176\,$ps rms, que é a
+tolerância de fase de $0,47\,$rad vista através de $2\pi f_c\sigma_t$.
+
+\begin{table}[H]
+\centering\small
+\caption{Tolerâncias de sincronização na órbita circular comum (critério:
+perda de pico $\le1\dB$ ou deslocamento $\le5\,$cm frente ao relógio ideal).}
+\label{tab:sinc_tol}
+\begin{tabular}{@{}L{4.6cm}L{5.4cm}L{4.0cm}@{}}
+\toprule
+Erro & Efeito na imagem & Tolerância \\
+\midrule
+Desvio de tempo constante & perda de envoltória, sem deslocamento & $7,9\,$ns \\
+Frequência residual & deslocamento e desfocalização & $1,0\times10^{-11}$ \\
+Fase quadrática (na borda) & deslocamento & $0,61\,$rad \\
+Ruído de fase branco & perda de pico, $e^{-\sigma_\phi^2/2}$ & $0,47\,$rad rms \\
+\emph{Jitter} de tempo & idem, via $2\pi f_c\sigma_t$ & $176\,$ps rms \\
+Índice de pulso & imagem destruída & deve ser exato \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Estimação do Sinal Direto e Estratégias M0--M3}
+
+O retardo e a fase do sinal direto são estimados por máxima verossimilhança sobre
+a saída do filtro casado. Os limites de Cramér--Rao são
+\begin{equation}
+  \sigma_\tau=\frac{1}{2\pi\beta\sqrt{2\,\text{SNR}_d}},\qquad
+  \sigma_\phi=\frac{1}{\sqrt{2\,\text{SNR}_d}},
+  \label{eq:sinc_crb}
+\end{equation}
+com $\beta=12,7\,$MHz a largura de banda rms do pulso \ev{A}. Quatro
+estratégias de uso do sinal direto foram comparadas
+(Tabela~\ref{tab:sinc_estrategias}). Elas são nomeadas M0 a M3 para não se
+confundirem com os solos S0 a S3 do Capítulo~\ref{cap:superficie}.
+
+\begin{table}[H]
+\centering\small
+\caption{Estratégias de sincronização pelo sinal direto. Nenhuma usa informação
+externa ao sistema.}
+\label{tab:sinc_estrategias}
+\begin{tabular}{@{}L{3.4cm}L{3.6cm}L{3.4cm}L{3.8cm}@{}}
+\toprule
+Estratégia & Retardo usado & Fase aplicada ao eco & Erro de fase esperado \\
+\midrule
+M0, desvio único & 1.ª janela, constante & constante & $2\pi f_c\varepsilon t$ (cresce) \\
+M1, modelo de relógio & ajuste de $\delta_0+\varepsilon t+\gamma t^2/2$ & $2\pi f_c\hat\delta(t)$ & ruído do oscilador não modelado \\
+M2, retardo por janela & medido em cada janela & $2\pi f_c\hat\delta_j$ & $(f_c/\beta)/\sqrt{2\,\text{SNR}_d}$ \\
+M3, fase por janela & medido em cada janela & fase portadora medida & $1/\sqrt{2\,\text{SNR}_d}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+M3 usa a fase portadora do sinal direto como referência dos ecos da mesma janela:
+como ambos passam pelo mesmo receptor e pelo mesmo relógio, o erro de relógio
+daquela janela afeta os dois igualmente e se cancela. Pela~\eqref{eq:sinc_crb},
+M3 é melhor que M2 por um fator $(f_c/\beta)^2\approx1124$, ou $30,5\dB$ de SNR
+\ev{A}. A $30\dB$, M2 mede o retardo com $\sigma_\tau\approx300\,$ps, acima da
+tolerância de $176\,$ps, enquanto M3 mede a fase com $0,024\,$rad.
+
+\subsection{Resultados}
+
+A Figura~\ref{fig:sinc_resumo} resume os experimentos de Monte Carlo sobre a
+cadeia completa: síntese das janelas, detecção e estimação do sinal direto,
+associação janela--pulso, correção do relógio e retroprojeção.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{tese_sinc_resumo.pdf}
+\caption{Resultados da sincronização pelo sinal direto (órbita circular, TCXO e
+SNR do direto de $30\dB$ salvo indicação). (a)~Fase residual frente à SNR do
+sinal direto: teoria (tracejado) e simulação (marcadores); a faixa verde é a
+região com perda inferior a $1\dB$. (b)~Perda de pico por classe de oscilador.
+(c)~Probabilidade de associar corretamente as janelas aos pulsos em função do
+\emph{stagger} $S$ e do número de janelas $J$. (d)~Escuta descontínua: perda por
+sincronização (barras; as de M3 são nulas) e variação do PSLR pela amostragem da
+abertura (linha). (e)~Erro ao interpolar a fase em lacunas sem sinal direto,
+simulado e teórico. (f)~Perda de pico frente ao erro de navegação dos dois
+VANTs.}
+\label{fig:sinc_resumo}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{A referência de fase por janela (M3) equivale ao relógio ideal.}
+  Na realização de demonstração, com TCXO, desvio inicial arbitrário e escuta de
+  $50\,\%$ dos pulsos, a imagem M3 perde menos de $0,02\dB$, desloca-se menos de
+  $1\,$mm e tem coerência $\rho=1,000$ com a imagem ideal. O resultado não muda
+  com o oscilador (Figura~\ref{fig:sinc_resumo}b) nem com o padrão de escuta,
+  até $1\,\%$ dos pulsos (Figura~\ref{fig:sinc_resumo}d) \ev{S}.
+  \item \textbf{A SNR do sinal direto deve superar cerca de $20\dB$ por pulso.}
+  O estimador atinge o limite de Cramér--Rao a partir de $20\dB$, em retardo e em
+  fase. Abaixo de $15\dB$ o que falha é a detecção, e não a estimação: o detector
+  toma um eco pelo sinal direto, que por isso deve chegar claramente acima dos
+  ecos (Figura~\ref{fig:sinc_resumo}a) \ev{S}.
+  \item \textbf{A sincronização apenas por retardo (M2) perde cerca de
+  $3\dB$}, com qualquer oscilador, porque $300\,$ps excedem a tolerância de
+  $176\,$ps; M2 só cumpre com SNR do direto acima de $40\dB$ \ev{S}.
+  \item \textbf{O modelo de relógio (M1) só serve com OCXO.} Ao longo de $31\,$s,
+  o ruído do oscilador acumula uma fase que nenhum modelo suave acompanha
+  (Figura~\ref{fig:sinc_cenario}c): M1 perde $0,01\dB$ com OCXO, está no limite
+  com TCXO ($-0,45\dB$, cumpre em metade das realizações) e falha com XO
+  ($-11\dB$) e XO barato ($-29\dB$) \ev{S}.
+  \item \textbf{Sem \emph{stagger}, os pulsos não podem ser associados.} Com
+  $S\ge1\,\mu$s registrado pelo transmissor e pelo menos oito janelas com sinal
+  direto, a associação acerta em $100\,\%$ dos casos com qualquer oscilador; com
+  PRF fixa, nunca (Figura~\ref{fig:sinc_resumo}c). Não é necessário pulso de
+  início \ev{S}.
+  \item \textbf{Lacunas sem sinal direto toleram-se até um limite que depende do
+  oscilador.} A fase interpolada cresce como uma ponte browniana; a lacuna máxima
+  é superior a $1,3\,$s com OCXO e TCXO, de $0,16\,$s com XO e de menos de dois
+  pulsos com XO barato (Figura~\ref{fig:sinc_resumo}e) \ev{A}\,\ev{S}.
+  \item \textbf{A navegação continua sendo ditada pelo canal monoestático.} Com
+  erro de navegação nos dois VANTs, M3 tolera cerca de $3,3\,$cm por eixo para
+  perder $1\dB$, pouco menos que o canal biestático com relógio ideal
+  ($4\,$cm) e mais que o monoestático ($2,8\,$cm). M3 interpreta a componente do
+  erro de navegação sobre a linha transmissor--receptor como erro de relógio, o
+  que, nesta geometria, não compensa o erro dos ecos
+  (Figura~\ref{fig:sinc_resumo}f) \ev{S}.
+\end{itemize}
+
+\subsection{Conciliação com as Tolerâncias da Fusão}
+
+Os dois estudos usam geometrias e critérios distintos: a
+Tabela~\ref{tab:traj_tolerancias} mede o PSLR e o ISLR da fusão com a hélice e
+$190\,$s de aquisição, e a Tabela~\ref{tab:sinc_tol} mede a perda de pico do
+canal biestático isolado numa volta de $31\,$s. Mesmo assim, as tolerâncias são
+coerentes. O ruído de fase branco de $45^\circ$ ($0,79\,$rad) tolerado pela
+fusão corresponde a uma perda de pico de $1,3\dB$ pela lei $e^{-\sigma_\phi^2/2}$,
+próxima do limite de $0,47\,$rad ($1\dB$) da órbita circular. As derivas
+admissíveis --- frequência residual de $10^{-11}$ em $31\,$s e de
+$5\times10^{-12}$ em $190\,$s --- correspondem ambas a menos de $1\,$ns de
+deriva acumulada na abertura, que é a regra da
+Tabela~\ref{tab:traj_tolerancias}. A tolerância de navegação da órbita circular
+(cerca de $3\,$cm para um erro correlacionado com $\tau_c=1\,$s) situa-se entre
+as da hélice para o ruído branco ($10\,$cm) e para a deriva ($5\,$cm). A
+Tabela~\ref{tab:traj_tolerancias} foi completada com as linhas que só o estudo do
+sinal direto fornece: o \emph{jitter} de tempo, o desvio de tempo pela
+envoltória e o índice de pulso.
+
+O resultado tem duas consequências para o sistema. A primeira é que um
+receptor remoto sem referência externa pode, em princípio, atingir a coerência
+que a fusão exige, desde que grave o sinal direto com SNR suficiente e que o
+transmissor emita com \emph{stagger}; a estratégia M3 dispensa GPSDO e enlace
+bidirecional para os termos de relógio. A segunda é que M3 não resolve $H(f)$
+nem a parte do erro de posição que não está sobre a linha transmissor--receptor,
+e que a validade do resultado na geometria helicoidal, com refração e alvo
+enterrado, ainda precisa ser verificada \ev{S}.
 
 \section{Dois Modos de Operação do Receptor}
 \label{sec:traj_modos}
@@ -3698,9 +3953,14 @@ com o canal biestático isolado.
 O ganho do modo de imageamento depende da coerência entre os canais, o que
 fundamenta a hipótese H3: uma fase constante entre canais deve ser calibrada com
 erro inferior a $30^\circ$, a deriva de relógio deve permanecer muito abaixo de
-$1\,$ns na abertura e a deriva de posição, abaixo de $5\,$cm. Os resultados deste
+$1\,$ns na abertura e a deriva de posição, abaixo de $5\,$cm. Num estudo
+separado, em órbita circular e espaço livre, a referência de fase por janela pelo
+sinal direto (M3) produziu imagens equivalentes às do relógio ideal com qualquer
+oscilador, desde que o sinal direto chegue com SNR acima de cerca de $20\dB$ e que
+o transmissor emita com \emph{stagger}; a sincronização apenas por retardo perde
+cerca de $3\dB$, e um modelo de relógio só basta com OCXO. Os resultados deste
 capítulo foram obtidos com o alvo pontual e com erros de sincronização
-idealizados; a reavaliação da trajetória com alvos anisotrópicos, clutter e
+idealizados ou em geometria simplificada; a reavaliação da trajetória com alvos anisotrópicos, clutter e
 aberturas parciais e o orçamento de erro completo~\eqref{eq:erro_fase} fazem parte
 do programa de validação.
 
@@ -4001,9 +4261,16 @@ fusão ---, a deriva de relógio deve permanecer muito abaixo de $1\,$ns na aber
 a deriva de posição, abaixo de $5\,$cm; os ruídos brancos de fase e de posição são
 tolerados, porque se promediam na abertura (Capítulo~\ref{cap:trajetoria}) \ev{S}.
 Sem calibração, a fusão incoerente é a alternativa, com $2,0\dB$ menos de ISLR e
-$4,4\dB$ menos de contraste \ev{S}. Esses
-requisitos foram obtidos com erros idealizados; o orçamento de erro completo,
-incluindo a resposta relativa das cadeias de recepção, permanece por estabelecer.
+$4,4\dB$ menos de contraste \ev{S}. Num cenário simplificado (órbita circular comum,
+espaço livre, alvos pontuais), um receptor sem referência externa atinge essa
+coerência usando a fase portadora do sinal direto como referência em cada janela
+(estratégia M3): a imagem é equivalente à do relógio ideal com qualquer oscilador,
+com SNR do sinal direto acima de cerca de $20\dB$, \emph{stagger} de emissão de pelo
+menos $1\,\mu$s e erro de navegação de cerca de $3\,$cm por VANT; a sincronização
+apenas por retardo perde cerca de $3\dB$ (Seção~\ref{sec:traj_direto}) \ev{A}\,\ev{S}.
+Esses requisitos foram obtidos com erros idealizados ou em geometria simplificada;
+o orçamento de erro completo, na geometria helicoidal e incluindo a resposta
+relativa das cadeias de recepção, permanece por estabelecer.
 
 \begin{table}[H]
 \centering\small
@@ -4033,7 +4300,9 @@ Posição do nulo VV ($\Delta\phi^\ast\approx140^\circ$)
 Ganho de SCR de $8$ a $20\dB$ no nulo VV
  & H2 & \ev{S} & Cota otimista; falta ordem superior e \ev{E}. \\[2pt]
 Tolerâncias de fase, relógio e posição
- & H3 & \ev{S} & Erros idealizados; falta $H(f)$ e \ev{E}. \\
+ & H3 & \ev{S} & Erros idealizados; falta $H(f)$ e \ev{E}. \\[2pt]
+Sinal direto com referência de fase por janela (M3) $\approx$ relógio ideal
+ & H3 & \ev{A}\,\ev{S} & Órbita circular em espaço livre; falta a hélice, $H(f)$ e \ev{E}. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -4077,6 +4346,13 @@ Tolerâncias de fase, relógio e posição
   explícita, conduz a uma trajetória de separação varrida com custo de voo quase
   nulo; quantificam-se as tolerâncias de fase ($<30^\circ$), de deriva de relógio
   ($\ll1\,$ns) e de deriva de posição ($<5\,$cm).
+
+  \item \textbf{Sincronização pelo sinal direto} \ev{A}\,\ev{S}. A referência de fase
+  por janela (M3) atinge os limites de Cramér--Rao e torna a imagem biestática
+  equivalente à do relógio ideal com qualquer oscilador, sem GPS nem enlace de
+  sincronização; a sincronização apenas por retardo perde cerca de $3\dB$, um
+  modelo de relógio só basta com OCXO e, com PRF fixa, os pulsos não podem ser
+  associados às janelas.
 
   \item \textbf{Extensão a solos estratificados} \ev{A}\,\ev{S}. A
   Proposição~\ref{prop:k_multi} mostra que, numa pilha de camadas planas, a
@@ -4166,9 +4442,10 @@ negativos fazem parte dessa delimitação:
   ordem superior (IEM/AIEM~\citar{fung1994}, segunda ordem), polarização cruzada da
   superfície e do alvo, correlação exponencial e rugosidade multiescala, e medir
   quanto o nulo se preenche e qual precisão de $\Delta\phi$ ele exige.
-  \item \textbf{Modelo de erro de sincronização.} Simular separadamente os termos
-  de~\eqref{eq:erro_fase} e estimá-los pulso a pulso a partir do sinal direto, com
-  SNR realista.
+  \item \textbf{Modelo de erro de sincronização.} Levar a estimação pelo sinal
+  direto (Seção~\ref{sec:traj_direto}) à geometria helicoidal, com refração e
+  alvo enterrado, e acrescentar a resposta relativa das cadeias $H(f)$ e a sua
+  calibração com um refletor de referência.
   \item \textbf{Aberturas parciais.} Repetir a varredura de separação e o projeto da
   trajetória com arcos de $45^\circ$, $90^\circ$, $180^\circ$ e $360^\circ$.
   \item \textbf{Domínio de validade em solos úmidos.} Calcular a profundidade máxima

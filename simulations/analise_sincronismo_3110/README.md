@@ -32,6 +32,7 @@ en `resultados/figs/` (PNG + PDF vectorial).
 | `exp5_asociacion.m` | Observabilidad del índice de pulso: stagger y número de ventanas |
 | `exp6_navegacion.m` | Acoplamiento entre el error de navegación del Tx y el sincronismo por camino directo |
 | `fig_informe.m` | Figuras adicionales del informe (escenario, señal del Rx2, reloj, cortes, resumen de conclusiones); lee los CSV |
+| `fig_tese.m` | Figuras para la tesis, en portugués, con las estrategias renombradas **M0–M3** (S0–S3 son los suelos en la tesis); lee solo los CSV (~10 s) y copia los PDF a `doc/figures/sincronismo/` |
 
 ## Estrategias de sincronismo comparadas (`lib/sincroniza.m`)
 
