@@ -73,6 +73,8 @@
 \newcommand{\Real}{\mathbb{R}}
 \newcommand{\dB}{\,\mathrm{dB}}
 \newcommand{\citar}[1]{[\ref{ref:#1}]}
+% Nível de evidência: \ev{A} analítico, \ev{S} simulado, \ev{E} experimental
+\newcommand{\ev}[1]{\textsf{\small[#1]}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 %% ─── Teoremas ────────────────────────────────────────────────────────────────
@@ -113,7 +115,7 @@
   \vspace{0.4cm}
   {\normalsize Orientador: Prof.\ Dr.\ Hugo E.\ Hernández-Figueroa\par}
   \vspace{0.4cm}
-  {\normalsize Campinas, 2026\par}
+  {\normalsize Campinas, 2027\par}
 \end{titlepage}
 
 %%─── Dedicatória ──────────────────────────────────────────────────────────────
@@ -151,39 +153,47 @@ contribuição.
 A investigação partiu da hipótese de que posicionar o receptor de modo que o
 raio refratado incida na interface ar--solo no ângulo de Brewster maximizaria a
 potência recebida e, por consequência, a qualidade da imagem. Essa hipótese foi
-refutada. Demonstra-se que a transmitância de Brewster acrescenta cerca de
-$1\dB$ ao enlace, valor dominado pela perda geométrica de propagação, e que a
-potência média recebida, quando promediada sobre a orientação desconhecida do
-alvo, é estatisticamente a mesma em qualquer posição biestática e na
-configuração monoestática. O ângulo de pseudo-Brewster de um solo com perdas é
-um mínimo largo, porém raso, que só suprime a reflexão especular coerente, e
-esta só alcança o receptor na geometria diametral, inútil para imageamento.
+refutada em simulação: a transmitância de Brewster acrescenta cerca de $1\dB$ ao
+enlace, valor dominado pela perda geométrica de propagação, e a potência média
+recebida, quando promediada sobre a orientação desconhecida do alvo, é
+estatisticamente a mesma em qualquer posição biestática e na configuração
+monoestática. O ângulo de pseudo-Brewster de um solo com perdas é um mínimo
+largo, porém raso, que só suprime a reflexão especular coerente, e esta só
+alcança o receptor na geometria diametral, inútil para imageamento.
 
 O ganho do canal biestático é geométrico e aparece na reconstrução. Derivam-se
 expressões fechadas da resolução tridimensional para geometrias Tx--Rx
-arbitrárias com refração, que reproduzem a imagem com erro inferior a $1,6\,\%$,
-e prova-se que um receptor à mesma altura do transmissor nunca melhora a
-resolução a $-3\dB$. Em contrapartida, separações azimutais entre $60^\circ$ e
-$150^\circ$ preenchem o disco horizontal do espaço de números de onda: a fusão
-coerente normalizada reduz a razão integrada de lóbulos laterais em até
-$7,7\dB$, o pico de lóbulo lateral em até $5,2\dB$ e eleva o contraste em até
-$5,5\dB$, à custa de um lóbulo principal $16$ a $30\,\%$ mais largo. Com alvos
-condutores anisotrópicos e orientação aleatória, a melhoria de contraste
-(${+}1,8$ a ${+}2,7\dB$ em $90$ a $98\,\%$ das orientações) só se mantém com um
-receptor de dupla polarização alinhado ao campo do transmissor; um receptor TM
-co-polar perde cerca de $20\dB$ a $90^\circ$ por descasamento geométrico de
-polarização. Identifica-se, ainda, um nulo biestático do espalhamento difuso
-em polarização vertical, cuja posição se obtém em forma fechada
-($\Delta\phi^\ast\approx140^\circ$) e que eleva a relação alvo--clutter de
-alvos reais em $8$ a $20\dB$ quando o canal biestático é usado isoladamente.
-Por fim, estabelecem-se os requisitos de sincronização: a fusão coerente exige
-a calibração de uma fase entre canais com erro inferior a $30^\circ$, e uma
-deriva de relógio superior a $1\,$ns ao longo da abertura anula o ganho.
+arbitrárias com refração, que reproduzem a imagem simulada com erro inferior a
+$1,6\,\%$, e prova-se analiticamente que um receptor à mesma altura do
+transmissor nunca melhora a resolução a $-3\dB$. Nas simulações, separações
+azimutais entre $60^\circ$ e $150^\circ$ preenchem o disco horizontal do espaço
+de números de onda: a fusão coerente normalizada reduz a razão integrada de
+lóbulos laterais em até $7,7\dB$, o pico de lóbulo lateral em até $5,2\dB$ e
+eleva o contraste em até $5,5\dB$, à custa de um lóbulo principal $16$ a
+$30\,\%$ mais largo. Com alvos condutores anisotrópicos e orientação aleatória,
+a melhoria de contraste simulada (${+}1,8$ a ${+}2,7\dB$ em $90$ a $98\,\%$ das
+orientações) só se mantém com um receptor de dupla polarização alinhado ao
+campo do transmissor; um receptor TM co-polar perde cerca de $20\dB$ a
+$90^\circ$ por descasamento geométrico de polarização. Identifica-se, ainda, um
+nulo biestático do espalhamento difuso em polarização vertical, cuja posição se
+obtém em forma fechada ($\Delta\phi^\ast\approx140^\circ$); num modelo de
+espalhamento de primeira ordem, o canal biestático isolado ganha $8$ a $20\dB$
+de relação alvo--clutter nesse nulo, valor que deve ser lido como cota
+otimista. Por fim, estimam-se por simulação os requisitos de sincronização: a
+fusão coerente exige a calibração de uma fase entre canais com erro inferior a
+$30^\circ$, e uma deriva de relógio superior a $1\,$ns ao longo da abertura anula
+o ganho.
 
-Propõem-se dois modos de operação do receptor --- separação varrida de
-$60^\circ$ a $150^\circ$ com fusão coerente, para imageamento, e separação fixa
-próxima de $140^\circ$ em polarização TM, para detecção limitada por clutter
----, e um protocolo de validação experimental com dados reais.
+Desses resultados decorrem dois modos de operação do receptor, selecionados sob
+restrições de voo --- separação varrida de $60^\circ$ a $150^\circ$ com fusão
+coerente, para imageamento, e separação fixa próxima de $140^\circ$ em
+polarização TM, para detecção limitada por clutter ---, e três hipóteses
+experimentais: imageamento (H1), supressão do clutter (H2) e coerência entre os
+canais (H3). Cada afirmação da tese é identificada pelo seu nível de evidência
+(analítico, simulado ou experimental), e a validação experimental de H1 a H3 com
+dados reais, em aquisições pareadas e repetidas, é o objeto do último capítulo.
+% TODO (após o data lock de 15/06/2027): incluir no Resumo o resultado
+%       experimental de H1--H3.
 
 \vspace{1em}
 \noindent\textbf{Palavras-chave:} SAR biestático; SAR multiestático;
@@ -207,8 +217,9 @@ maximize that contribution.
 The investigation started from the hypothesis that placing the receiver so
 that the refracted ray meets the air--soil interface at the Brewster angle
 would maximize the received power and hence the image quality. This hypothesis
-is refuted. The Brewster transmittance adds about $1\dB$ to the link, an amount
-dominated by geometric spreading loss, and the mean received power, averaged
+is refuted in simulation: the Brewster transmittance adds about $1\dB$ to the
+link, an amount dominated by geometric spreading loss, and the mean received
+power, averaged
 over the unknown target orientation, is statistically the same at every
 bistatic position and in the monostatic configuration. The pseudo-Brewster
 angle of a lossy soil is a broad but shallow minimum that only suppresses the
@@ -217,29 +228,34 @@ diametral geometry, useless for imaging.
 
 The gain of the bistatic channel is geometric and appears in the
 reconstruction. Closed-form expressions of the 3D resolution are derived for
-arbitrary Tx--Rx geometries with refraction; they reproduce the image within
-$1.6\,\%$, and they prove that a receiver at the transmitter altitude never
-improves the $-3\dB$ resolution. Azimuthal separations between $60^\circ$ and
-$150^\circ$ instead fill the horizontal disk of the wavenumber domain: the
-normalized coherent fusion lowers the integrated sidelobe ratio by up to
-$7.7\dB$ and the peak sidelobe ratio by up to $5.2\dB$, and raises the contrast
-by up to $5.5\dB$, at the cost of a $16$--$30\,\%$ wider main lobe. With
-anisotropic conducting targets in random orientation, the contrast gain
-($+1.8$ to $+2.7\dB$ in $90$--$98\,\%$ of the orientations) holds only with a
-dual-polarized receiver aligned with the transmitter field; a co-polar TM
-receiver loses about $20\dB$ at $90^\circ$ through a geometric polarization
-mismatch. A bistatic null of the vertically polarized diffuse surface return
-is also identified, located in closed form ($\Delta\phi^\ast\approx140^\circ$);
-used as a stand-alone channel it raises the signal-to-clutter ratio of real
-targets by $8$--$20\dB$. Finally, synchronization requirements are
-established: coherent fusion needs one calibrated inter-channel phase with
-error below $30^\circ$, and a clock drift above $1\,$ns over the aperture
-cancels the gain.
+arbitrary Tx--Rx geometries with refraction; they reproduce the simulated image
+within $1.6\,\%$, and they prove analytically that a receiver at the
+transmitter altitude never improves the $-3\dB$ resolution. In simulation,
+azimuthal separations between $60^\circ$ and $150^\circ$ fill the horizontal
+disk of the wavenumber domain: the normalized coherent fusion lowers the
+integrated sidelobe ratio by up to $7.7\dB$ and the peak sidelobe ratio by up
+to $5.2\dB$, and raises the contrast by up to $5.5\dB$, at the cost of a
+$16$--$30\,\%$ wider main lobe. With anisotropic conducting targets in random
+orientation, the simulated contrast gain ($+1.8$ to $+2.7\dB$ in $90$--$98\,\%$
+of the orientations) holds only with a dual-polarized receiver aligned with the
+transmitter field; a co-polar TM receiver loses about $20\dB$ at $90^\circ$
+through a geometric polarization mismatch. A bistatic null of the vertically
+polarized diffuse surface return is also identified, located in closed form
+($\Delta\phi^\ast\approx140^\circ$); under a first-order scattering model the
+stand-alone bistatic channel gains $8$--$20\dB$ of signal-to-clutter ratio at
+this null, a value to be read as an optimistic bound. Finally, synchronization
+requirements are estimated by simulation: coherent fusion needs one calibrated
+inter-channel phase with error below $30^\circ$, and a clock drift above
+$1\,$ns over the aperture cancels the gain.
 
-Two receiver operating modes are proposed --- a separation swept from
-$60^\circ$ to $150^\circ$ with coherent fusion for imaging, and a fixed
-separation near $140^\circ$ in TM polarization for clutter-limited detection
---- together with a protocol for experimental validation with real data.
+These results lead to two receiver operating modes, selected under flight
+constraints --- a separation swept from $60^\circ$ to $150^\circ$ with coherent
+fusion for imaging, and a fixed separation near $140^\circ$ in TM polarization
+for clutter-limited detection --- and to three experimental hypotheses: imaging
+(H1), clutter suppression (H2) and inter-channel coherence (H3). Every claim of
+the thesis is labeled with its level of evidence (analytical, simulated or
+experimental), and the experimental validation of H1 to H3 with real data,
+through paired and repeated acquisitions, is the subject of the last chapter.
 
 \vspace{1em}
 \noindent\textbf{Keywords:} bistatic SAR; multistatic SAR; SAR tomography;
@@ -544,6 +560,39 @@ A questão da potência recebida (Capítulo~\ref{cap:potencia}) foi encerrada em
 simulação e não é retestada experimentalmente, pois o seu resultado não altera
 nenhuma das três hipóteses.
 
+Para que o leitor distinga o que foi provado do que foi simulado ou medido, as
+afirmações das contribuições (Seção~\ref{sec:intro_contrib}) e da síntese final
+(Capítulo~\ref{cap:conclusoes}) levam uma marca de nível de evidência, definida
+na Tabela~\ref{tab:intro_niveis}. Uma afirmação com mais de uma marca foi
+obtida por uma via e confirmada pela outra; a marca mais forte não substitui a
+mais fraca, e um resultado só recebe \ev{E} quando foi medido com o protocolo
+do Capítulo~\ref{cap:dados_reais}.
+
+\begin{table}[H]
+\centering\small
+\caption{Níveis de evidência das afirmações.}
+\label{tab:intro_niveis}
+\begin{tabular}{@{}L{1.2cm}L{2.6cm}L{6.0cm}L{4.4cm}@{}}
+\toprule
+Marca & Nível & Significado & Alcance da conclusão \\
+\midrule
+\ev{A} & Analítico
+ & Derivado em forma fechada a partir de hipóteses de modelo explícitas
+   (proposição, expressão ou limite).
+ & Válido dentro das hipóteses do modelo. \\[2pt]
+\ev{S} & Simulado
+ & Obtido com o modelo de simulação coerente do
+   Capítulo~\ref{cap:modelo}, com os parâmetros declarados.
+ & Válido para os modelos de alvo, solo e superfície simulados; não é
+   afirmado para o sistema real. \\[2pt]
+\ev{E} & Experimental
+ & Medido com o sistema real, com repetição, calibração e incerteza
+   declaradas.
+ & Válido para a configuração testada. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Objetivos}
 \label{sec:intro_objetivos}
 
@@ -606,52 +655,83 @@ critério que o torna verificável, são:
 \section{Contribuições}
 \label{sec:intro_contrib}
 
-As contribuições originais deste trabalho são:
+As contribuições originais deste trabalho estão agrupadas pelo nível de
+evidência que as sustenta (Tabela~\ref{tab:intro_niveis}).
 
+\paragraph{Contribuições analíticas.}
 \begin{enumerate}
   \item \textbf{Resolução 3D biestática com refração em forma fechada}
   (Capítulo~\ref{cap:resolucao}). As larguras $\delta_x$, $\delta_y$ e
   $\delta_z$ são expressas em termos de dois fatores de abertura, $S$ e $q$,
-  calculados a partir da geometria vista do alvo; as expressões reproduzem a
-  imagem com erro máximo de $1,6\,\%$ em 34 geometrias. Prova-se que um
-  receptor à mesma altura do transmissor nunca melhora $\delta_{xy}$ nem
-  $\delta_z$ e que o ganho vertical máximo de qualquer geometria biestática
-  está limitado a $4,6\,\%$ pela refração. Num solo estratificado, a resolução
-  horizontal independe das camadas e a vertical depende apenas do índice da
-  camada que contém o alvo (Capítulo~\ref{cap:multicamadas}).
+  calculados a partir da geometria vista do alvo \ev{A}; as expressões
+  reproduzem a imagem simulada com erro máximo de $1,6\,\%$ em 34 geometrias
+  \ev{S}. Prova-se que um receptor à mesma altura do transmissor nunca melhora
+  $\delta_{xy}$ nem $\delta_z$ e que o ganho vertical máximo de qualquer
+  geometria biestática está limitado a $4,6\,\%$ pela refração \ev{A}. Num solo
+  estratificado, a resolução horizontal independe das camadas e a vertical
+  depende apenas do índice da camada que contém o alvo
+  (Capítulo~\ref{cap:multicamadas}) \ev{A}.
 
+  \item \textbf{Mecanismo geométrico do ganho biestático}
+  (Capítulo~\ref{cap:geometria}). À mesma altura, o canal biestático ocupa no
+  espaço de números de onda um anel horizontal de raio $|\cos(\Delta\phi/2)|$
+  vezes o monoestático, o que explica onde a fusão pode acrescentar informação
+  \ev{A}.
+
+  \item \textbf{Descasamento de polarização do receptor co-polar}
+  (Capítulo~\ref{cap:alvos}). O acoplamento entre os vetores TM do transmissor
+  e de um receptor co-polar vale $\cos^2\theta\cos\Delta\phi+\sin^2\theta$ e cai
+  cerca de $16\dB$ a $\Delta\phi=90^\circ$; o efeito é invisível para o alvo
+  pontual escalar \ev{A}.
+
+  \item \textbf{Localização do nulo biestático do clutter difuso em
+  polarização vertical} (Capítulo~\ref{cap:superficie}). Deriva-se a curva
+  fechada
+  $\cos\Delta\phi^\ast = -\varepsilon\sin^2\theta/(\varepsilon-\sin^2\theta)$,
+  que generaliza o ângulo de Brewster ao espalhamento biestático difuso de
+  primeira ordem \ev{A}.
+\end{enumerate}
+
+\paragraph{Contribuições obtidas por simulação.}
+\begin{enumerate}[resume]
   \item \textbf{Refutação documentada do critério de Brewster para o
-  posicionamento do receptor} (Capítulo~\ref{cap:potencia}). Mostra-se, por
-  três vias independentes, que a potência recebida não discrimina posições do
+  posicionamento do receptor} (Capítulo~\ref{cap:potencia}). Três vias
+  independentes indicam que a potência recebida não discrimina posições do
   receptor e que o pseudo-Brewster só atua sobre a reflexão especular da
-  geometria diametral.
+  geometria diametral \ev{A}\,\ev{S}.
 
-  \item \textbf{Fusão coerente mono+biestática normalizada e mecanismo do
-  ganho} (Capítulos~\ref{cap:modelo} e~\ref{cap:geometria}). A fusão a
-  orçamento constante de amostras isola o ganho geométrico, que se explica
-  pelo preenchimento do disco horizontal do espaço de números de onda por
-  anéis de raio $|\cos(\Delta\phi/2)|$ vezes o monoestático.
+  \item \textbf{Fusão coerente mono+biestática normalizada}
+  (Capítulos~\ref{cap:modelo} e~\ref{cap:geometria}). A fusão a orçamento
+  constante de amostras isola o ganho geométrico, que nas simulações reduz o
+  ISLR em até $7,7\dB$ e eleva o contraste em até $5,5\dB$ sem melhorar a
+  resolução a $-3\dB$ \ev{S}.
 
   \item \textbf{Regra de polarização do receptor remoto}
-  (Capítulo~\ref{cap:alvos}). Um receptor TM co-polar sofre um descasamento
-  geométrico de cerca de $20\dB$ a $\Delta\phi=90^\circ$ com alvos reais,
-  invisível para o alvo pontual escalar; um receptor de dupla polarização
-  alinhado recupera de $13$ a $28\dB$ e torna a melhoria de contraste robusta
-  à orientação.
+  (Capítulo~\ref{cap:alvos}). Com alvos anisotrópicos, o descasamento co-polar
+  é de cerca de $20\dB$ a $\Delta\phi=90^\circ$; um receptor de dupla
+  polarização alinhado recupera de $13$ a $28\dB$ e torna a melhoria de
+  contraste robusta à orientação \ev{S}.
 
-  \item \textbf{Nulo biestático do clutter difuso em polarização vertical}
-  (Capítulo~\ref{cap:superficie}). Deriva-se a curva fechada
-  $\cos\Delta\phi^\ast = -\varepsilon\sin^2\theta/(\varepsilon-\sin^2\theta)$,
-  que generaliza o ângulo de Brewster ao espalhamento biestático difuso, e
-  demonstra-se que esse nulo, ao contrário do nulo HH a $90^\circ$, sobrevive
-  com alvos reais e eleva a relação alvo--clutter em $8$ a $20\dB$.
+  \item \textbf{Ganho de relação alvo--clutter no nulo VV}
+  (Capítulo~\ref{cap:superficie}). O nulo, ao contrário do nulo HH a
+  $90^\circ$, sobrevive com alvos reais e, no modelo de superfície de primeira
+  ordem, eleva a relação alvo--clutter do canal biestático em $8$ a $20\dB$
+  \ev{S}; o valor é uma cota otimista até ser verificado com um modelo de
+  ordem superior e com dados reais.
 
-  \item \textbf{Projeto da trajetória do receptor por métricas de imagem e
+  \item \textbf{Trajetória do receptor selecionada por métricas de imagem e
   requisitos de sincronização} (Capítulo~\ref{cap:trajetoria}). Uma fronteira
   de Pareto entre qualidade de imagem, clutter e custo de voo conduz a uma
-  trajetória de separação varrida com custo cinemático quase nulo, e
-  quantificam-se as tolerâncias de fase, relógio e posição.
+  trajetória de separação varrida, selecionada sob restrições, com custo
+  cinemático quase nulo, e quantificam-se as tolerâncias de fase, relógio e
+  posição \ev{S}.
 \end{enumerate}
+
+\paragraph{Contribuições experimentais.} A validação de H1 a H3 com dados
+reais (Capítulo~\ref{cap:dados_reais}) é a contribuição de nível \ev{E} desta
+tese; os seus resultados serão incorporados a esta seção após a campanha
+experimental.
+% TODO (após o data lock de 15/06/2027): listar as contribuições [E].
 
 \section{Organização da Tese}
 \label{sec:intro_org}
@@ -3839,128 +3919,173 @@ acrescenta informação à imagem tomográfica monoestática de alvos enterrados
 a trajetória do receptor deve ser escolhida para explorar essa informação. As
 conclusões deste capítulo foram obtidas analiticamente e por simulação
 eletromagnética coerente; sua validação com dados reais é o objeto do
-Capítulo~\ref{cap:dados_reais}.
+Capítulo~\ref{cap:dados_reais}. Cada afirmação leva a marca do seu nível de
+evidência (Tabela~\ref{tab:intro_niveis}), e a
+Tabela~\ref{tab:concl_evidencia} as resume.
 
 \section{Síntese dos Resultados}
 \label{sec:concl_respostas}
 
 \subsection{O Critério de Potência}
 
-A potência recebida não determina a melhor posição do receptor. A transmitância de
-Brewster acrescenta cerca de $1\dB$ ao enlace e é dominada pela perda geométrica;
-para alvos centrados, a potência é invariante à separação azimutal; e, promediada
-sobre a orientação desconhecida do alvo, é a mesma em qualquer geometria, com
-diferenças de $-0,37$ a $+0,21\dB$ (Capítulo~\ref{cap:potencia}). O ângulo de
+Nas simulações, a potência recebida não determina a melhor posição do receptor. A
+transmitância de Brewster acrescenta cerca de $1\dB$ ao enlace e é dominada pela
+perda geométrica \ev{A}; para alvos centrados, a potência é invariante à
+separação azimutal; e, promediada sobre a orientação desconhecida do alvo, é a
+mesma em qualquer geometria, com diferenças de $-0,37$ a $+0,21\dB$
+(Capítulo~\ref{cap:potencia}) \ev{S}. O ângulo de
 Brewster deixa, assim, de ser critério de posicionamento, e a geometria do receptor
 passa a ser avaliada pelo seu efeito sobre a imagem.
 
 \subsection{Limites de Resolução}
 
 As larguras $\delta_x$, $\delta_y$ e $\delta_z$ de um SAR com refração dependem de
-dois fatores de abertura vistos do alvo, e as expressões fechadas reproduzem a
-imagem com erro inferior a $1,6\,\%$ (Capítulo~\ref{cap:resolucao}). Delas decorre
-que um receptor à mesma altura do transmissor nunca melhora a resolução a $-3\dB$ e
-que o ganho vertical de qualquer geometria biestática está limitado a $4,6\,\%$
-pela refração. Num solo estratificado, a resolução horizontal independe das
-camadas, a vertical depende apenas do índice da camada que contém o alvo, e o uso
-de um modelo homogêneo na focalização desloca e escala a imagem em profundidade da
-mesma forma nos dois canais, sem desfocalizá-la (Capítulo~\ref{cap:multicamadas}).
+dois fatores de abertura vistos do alvo \ev{A}, e as expressões fechadas
+reproduzem a imagem simulada com erro inferior a $1,6\,\%$
+(Capítulo~\ref{cap:resolucao}) \ev{S}. Delas decorre que um receptor à mesma
+altura do transmissor nunca melhora a resolução a $-3\dB$ e que o ganho vertical
+de qualquer geometria biestática está limitado a $4,6\,\%$ pela refração \ev{A}.
+Num solo estratificado, a resolução horizontal independe das camadas, a vertical
+depende apenas do índice da camada que contém o alvo \ev{A}, e o uso de um modelo
+homogêneo na focalização desloca e escala a imagem em profundidade da mesma forma
+nos dois canais, sem desfocalizá-la (Capítulo~\ref{cap:multicamadas})
+\ev{A}\,\ev{S}.
 
 \subsection{Complementaridade Geométrica e Fusão (H1)}
 
 À mesma altura e no mesmo raio, o canal biestático ocupa no espaço de números de
 onda um anel horizontal de raio $|\cos(\Delta\phi/2)|$ vezes o monoestático, com a
-mesma extensão vertical. A melhor imagem biestática isolada é a de menor separação
-viável, mas a maior complementaridade ocorre para
+mesma extensão vertical \ev{A}. A melhor imagem biestática isolada é a de menor
+separação viável, mas a maior complementaridade ocorre para
 $\Delta\phi\approx90^\circ$--$120^\circ$: o posto efetivo da matriz de aquisição
 passa de $28,4$ para $33,8$, e a área ocupada no plano $(k_x,k_y)$, de $294$ para
-$475\,$rad$^2$/m$^2$ (Capítulo~\ref{cap:geometria}). A fusão coerente a orçamento
-constante melhora os lóbulos e o contraste, e não a resolução: com o alvo pontual, o
-ISLR cai até $7,7\dB$, o PSLR até $5,2\dB$ e o contraste sobe até $5,5\dB$, enquanto o
-lóbulo principal se alarga de $16$ a $30\,\%$ e a separabilidade de alvos próximos
-diminui. A localização não muda, e todo o ganho é geométrico.
+$475\,$rad$^2$/m$^2$ (Capítulo~\ref{cap:geometria}) \ev{S}. Nas simulações, a fusão
+coerente a orçamento constante melhora os lóbulos e o contraste, e não a resolução:
+com o alvo pontual, o ISLR cai até $7,7\dB$, o PSLR até $5,2\dB$ e o contraste sobe
+até $5,5\dB$, enquanto o lóbulo principal se alarga de $16$ a $30\,\%$ e a
+separabilidade de alvos próximos diminui. A localização não muda, e todo o ganho é
+geométrico \ev{S}.
 
 Com alvos anisotrópicos em orientação aleatória, a melhoria de contraste
 ($+1,8$ a $+2,7\dB$ em $90$ a $98\,\%$ das orientações a $90^\circ$) só se mantém com um
 receptor de dupla polarização alinhado ao campo do transmissor; um receptor TM
 co-polar perde cerca de $20\dB$ por descasamento geométrico de polarização, e o
-ganho torna-se marginal (Capítulo~\ref{cap:alvos}). A trajetória selecionada sob
-restrições de voo --- separação varrida de $60^\circ$ a $150^\circ$ --- combina anéis de
-raios distintos e reduz o ISLR em $7,7\dB$ e eleva o contraste em $5,5\dB$, com custo
-de voo quase nulo (Capítulo~\ref{cap:trajetoria}). Esses resultados sustentam H1 em
-simulação, com a ressalva de que a trajetória foi selecionada com o alvo pontual.
+ganho torna-se marginal (Capítulo~\ref{cap:alvos}) \ev{A}\,\ev{S}. A trajetória
+selecionada sob restrições de voo --- separação varrida de $60^\circ$ a
+$150^\circ$ --- combina anéis de raios distintos e reduz o ISLR em $7,7\dB$ e eleva
+o contraste em $5,5\dB$, com custo de voo quase nulo
+(Capítulo~\ref{cap:trajetoria}) \ev{S}. Esses resultados sustentam H1 apenas em
+simulação, com a ressalva de que a trajetória foi selecionada com o alvo pontual;
+H1 permanece aberta até o teste decisivo com dados reais.
 
 \subsection{Supressão do Retorno da Superfície (H2)}
 
 Num solo com perdas, o pseudo-Brewster é um mínimo largo, porém raso
 ($-34,5\dB$), que só atua sobre a reflexão especular, e esta só alcança o receptor
-na configuração diametral. Impor o pseudo-Brewster à trajetória tem custo pequeno
-($\delta_z$ $+12,5\,\%$, ISLR $+1,2$ a $+1,8\dB$, SCR $-0,6$ a $-2,2\dB$), mas nenhum
-benefício, e a órbita de incidência constante é pior que a hélice em 54 de 60
-comparações de SCR (Capítulo~\ref{cap:superficie}). O mecanismo útil é o nulo
-biestático VV do espalhamento difuso, localizado em forma fechada próximo de
-$140^\circ$, que eleva de $8$ a $20\dB$ o SCR de alvos reais quando o canal biestático
-é usado isoladamente. Por derivar de um modelo de primeira ordem, esse ganho é uma
-cota otimista de H2.
+na configuração diametral \ev{A}. Impor o pseudo-Brewster à trajetória tem custo
+pequeno ($\delta_z$ $+12,5\,\%$, ISLR $+1,2$ a $+1,8\dB$, SCR $-0,6$ a $-2,2\dB$),
+mas nenhum benefício, e a órbita de incidência constante é pior que a hélice em 54
+de 60 comparações de SCR (Capítulo~\ref{cap:superficie}) \ev{S}. O mecanismo útil
+é o nulo biestático VV do espalhamento difuso, localizado em forma fechada próximo
+de $140^\circ$ \ev{A}, que nas simulações eleva de $8$ a $20\dB$ o SCR de alvos
+reais quando o canal biestático é usado isoladamente \ev{S}. Por derivar de um
+modelo de primeira ordem e de poucas realizações de superfície, esse ganho é uma
+cota otimista de H2, e não uma confirmação.
 
 \subsection{Coerência entre os Canais (H3)}
 
-A fusão coerente exige que os canais compartilhem uma referência de fase. Uma fase
-constante entre canais deve ser calibrada com erro inferior a $30^\circ$ --- um desvio
-de relógio de $1\,$ns equivale a $153^\circ$ e anula a fusão ---, a deriva de relógio
-deve permanecer muito abaixo de $1\,$ns na abertura e a deriva de posição, abaixo de
-$5\,$cm; os ruídos brancos de fase e de posição são tolerados, porque se promediam na
-abertura (Capítulo~\ref{cap:trajetoria}). Sem calibração, a fusão incoerente é a
-alternativa, com $2,0\dB$ menos de ISLR e $4,4\dB$ menos de contraste. Esses
+A fusão coerente exige que os canais compartilhem uma referência de fase. Nas
+simulações, uma fase constante entre canais deve ser calibrada com erro inferior a
+$30^\circ$ --- um desvio de relógio de $1\,$ns equivale a $153^\circ$ e anula a
+fusão ---, a deriva de relógio deve permanecer muito abaixo de $1\,$ns na abertura e
+a deriva de posição, abaixo de $5\,$cm; os ruídos brancos de fase e de posição são
+tolerados, porque se promediam na abertura (Capítulo~\ref{cap:trajetoria}) \ev{S}.
+Sem calibração, a fusão incoerente é a alternativa, com $2,0\dB$ menos de ISLR e
+$4,4\dB$ menos de contraste \ev{S}. Esses
 requisitos foram obtidos com erros idealizados; o orçamento de erro completo,
 incluindo a resposta relativa das cadeias de recepção, permanece por estabelecer.
+
+\begin{table}[H]
+\centering\small
+\caption{Síntese das afirmações da tese, com o nível de evidência atual e o
+estado em relação às hipóteses.}
+\label{tab:concl_evidencia}
+\begin{tabular}{@{}L{6.4cm}L{1.0cm}L{1.6cm}L{5.2cm}@{}}
+\toprule
+Afirmação & Hip. & Evidência & Estado \\
+\midrule
+A potência recebida não discrimina posições do receptor
+ & --- & \ev{A}\,\ev{S} & Encerrada; não é retestada. \\[2pt]
+Expressões fechadas de $\delta_x$, $\delta_y$, $\delta_z$ com refração
+ & H1 & \ev{A}\,\ev{S} & Erro $<1,6\,\%$ frente à imagem simulada. \\[2pt]
+Receptor à mesma altura não melhora a resolução a $-3\dB$
+ & H1 & \ev{A}\,\ev{S} & Não se afirma ganho de resolução. \\[2pt]
+Resolução em solo estratificado
+ & H1 & \ev{A}\,\ev{S} & Sem o retorno das interfaces internas. \\[2pt]
+Fusão normalizada reduz ISLR/PSLR e eleva o contraste
+ & H1 & \ev{S} & Alvo pontual; falta \ev{E}. \\[2pt]
+Contraste robusto só com receptor de dupla polarização alinhado
+ & H1 & \ev{A}\,\ev{S} & Depende de haver receptor dual; falta \ev{E}. \\[2pt]
+Trajetória varrida $60^\circ$--$150^\circ$
+ & H1 & \ev{S} & Selecionada sob restrições com o alvo pontual. \\[2pt]
+Posição do nulo VV ($\Delta\phi^\ast\approx140^\circ$)
+ & H2 & \ev{A} & Modelo de primeira ordem. \\[2pt]
+Ganho de SCR de $8$ a $20\dB$ no nulo VV
+ & H2 & \ev{S} & Cota otimista; falta ordem superior e \ev{E}. \\[2pt]
+Tolerâncias de fase, relógio e posição
+ & H3 & \ev{S} & Erros idealizados; falta $H(f)$ e \ev{E}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+% TODO (após o data lock de 15/06/2027): atualizar a coluna de evidência com
+%       os resultados [E] do Capítulo de dados reais.
 
 \section{Contribuições}
 \label{sec:concl_contrib}
 
 \begin{enumerate}
   \item \textbf{Resolução 3D com refração em forma fechada para geometrias
-  arbitrárias.} As expressões~\eqref{eq:delta_xy} e~\eqref{eq:delta_z}, em termos
+  arbitrárias} \ev{A}\,\ev{S}. As expressões~\eqref{eq:delta_xy} e~\eqref{eq:delta_z}, em termos
   dos fatores de abertura $S$ e $q$, reproduzem a imagem com erro inferior a
   $1,6\,\%$ em 34 geometrias, dentro e fora do eixo. As
   Proposições~\ref{prop:limite_xy} e~\ref{prop:limite_z} estabelecem que um receptor
   à mesma altura nunca melhora a resolução a $-3\dB$ e que o ganho vertical de
   qualquer geometria biestática está limitado a $4,6\,\%$ pela refração.
 
-  \item \textbf{Refutação documentada do critério de Brewster.} Três evidências
+  \item \textbf{Refutação documentada do critério de Brewster} \ev{A}\,\ev{S}. Três evidências
   independentes --- domínio do alcance sobre a transmitância, invariância azimutal
   da potência e equivalência estatística sob orientação aleatória --- mostram que a
   potência recebida não discrimina posições do receptor.
 
-  \item \textbf{Fusão coerente normalizada e mecanismo do ganho.} A fusão a
+  \item \textbf{Fusão coerente normalizada e mecanismo do ganho} \ev{A}\,\ev{S}. A fusão a
   orçamento constante separa o ganho geométrico do ganho por número de amostras; o
   ganho é explicado pelo preenchimento do disco de números de onda por anéis
   concêntricos cujos lóbulos de Bessel se cancelam parcialmente.
 
-  \item \textbf{Regra de polarização do receptor remoto.} O descasamento co-polar
+  \item \textbf{Regra de polarização do receptor remoto} \ev{A}\,\ev{S}. O descasamento co-polar
   (Proposição~\ref{prop:descasamento}) anula a complementaridade a
   $\Delta\phi\approx90^\circ$ com alvos reais; um receptor alinhado de dupla
   polarização torna a melhoria de contraste robusta à orientação.
 
-  \item \textbf{Nulo biestático do clutter difuso.} A
+  \item \textbf{Nulo biestático do clutter difuso} \ev{A}\,\ev{S}. A
   Proposição~\ref{prop:nulo_vv} generaliza o ângulo de Brewster ao espalhamento
   biestático difuso; o nulo VV resultante, ao contrário do nulo HH, sobrevive com
   alvos reais e define um modo de detecção limitado por clutter.
 
-  \item \textbf{Projeto da trajetória por métricas de imagem e requisitos de
-  sincronização.} Uma função de custo sem termo de potência, com fronteira de Pareto
+  \item \textbf{Seleção da trajetória por métricas de imagem e requisitos de
+  sincronização} \ev{S}. Uma função de custo sem termo de potência, com fronteira de Pareto
   explícita, conduz a uma trajetória de separação varrida com custo de voo quase
   nulo; quantificam-se as tolerâncias de fase ($<30^\circ$), de deriva de relógio
   ($\ll1\,$ns) e de deriva de posição ($<5\,$cm).
 
-  \item \textbf{Extensão a solos estratificados.} A
+  \item \textbf{Extensão a solos estratificados} \ev{A}\,\ev{S}. A
   Proposição~\ref{prop:k_multi} mostra que, numa pilha de camadas planas, a
   resolução horizontal independe das camadas e a vertical depende apenas do índice
   da camada do alvo, e que um modelo homogêneo de focalização produz um
   deslocamento e uma escala em profundidade comuns aos dois canais, previsíveis em
   primeira ordem.
 
-  \item \textbf{Correções ao formalismo de base.} A constante da largura de
+  \item \textbf{Correções ao formalismo de base} \ev{A}. A constante da largura de
   Bessel a $-3\dB$ é $1,1264$, e não $1,20$ ($6,5\,\%$ de superestimação); as
   contribuições de banda e de abertura à resolução vertical somam-se em quadratura;
   e a transmissão através de uma pilha com meios de entrada e de saída distintos

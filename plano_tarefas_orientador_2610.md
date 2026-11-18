@@ -63,7 +63,7 @@ diciembre o enero, sin mover el Artículo 1 (31/03).
 
 ---
 
-## Fase 0: Trámites críticos (esta semana) 🟢
+## Fase 0: Trámites críticos (esta semana) 🟢 — ⏸ fuera del plan desde el 18/11 (decisión de David; no se sigue aquí)
 
 Son camino crítico de la defensa; no dependen de la ciencia.
 
@@ -87,7 +87,7 @@ lleguen los datos, para que el Cap. 11 solo tenga que llenarse.
 
 - [x] Sustituir las hipótesis experimentales **E1–E5** del Cap. 11 (`dissertacao_tomo_sar.tex` ≈ l. 3332–3353) por **H1 Imagen, H2 Clutter y H3 Coherencia**, con la afirmación y el "teste decisivo" tal como están en el §3 del plan.
   - [x] **Eliminar E1, la invariancia de potencia**, como hipótesis experimental: el orientador la da por cerrada ("não entra no plano de voo"). Queda como resultado de simulación en el Cap. 5.
-  - [ ] Reetiquetar las estrategias de sincronismo del estudio del 31/10 (**E0–E3**) como **S0–S3**, para que no choquen con las hipótesis. Así se resuelve también la ambigüedad del "E3 duplicado". Revisar además el salto de página entre las pp. 74 y 75 del PDF.
+  - [ ] Reetiquetar las estrategias de sincronismo del estudio del 31/10 (**E0–E3**) como **M0–M3** (decisión del 18/11: S0–S3 ya son los suelos), para que no choquen con las hipótesis. Así se resuelve también la ambigüedad del "E3 duplicado". Revisar además el salto de página entre las pp. 74 y 75 del PDF.
 - [x] Añadir al Cap. 1 los **seis principios ya establecidos** (§3 del plan) y la **matriz mínima de evidencia** (afirmación × evidencia numérica × evidencia real × regla).
 - [x] Reescribir **O8** (≈ l. 494): "Projetar, executar e analisar a validação experimental…", ya no solo "definir o protocolo".
 - [x] Reescribir el objetivo general (≈ l. 462) para incluir la validación experimental.
@@ -98,10 +98,13 @@ lleguen los datos, para que el Cap. 11 solo tenga que llenarse.
 
 ### 1.2 Nivel de evidencia en cada afirmación
 
-- [ ] Definir una convención: `[A]` analítico, `[S]` simulado, `[E]` experimental, por ejemplo con una tabla al final del Cap. 1 y una columna en las tablas de síntesis.
-- [ ] Revisar el **Resumen/Abstract** (l. 150–260) y el **Cap. 12**: quitar el lenguaje definitivo sobre resultados que solo son simulados ("demonstra-se" → "a simulação indica…").
-- [ ] Separar la lista de contribuciones (§1.5, l. 497) por nivel de evidencia.
-- [ ] Cambiar "trajetória ótima/proposta" por "**selecionada sob restrições**" (regla de la matriz).
+- [x] Definir una convención: `[A]` analítico, `[S]` simulado, `[E]` experimental, por ejemplo con una tabla al final del Cap. 1 y una columna en las tablas de síntesis.
+- [x] Revisar el **Resumen/Abstract** (l. 150–260) y el **Cap. 12**: quitar el lenguaje definitivo sobre resultados que solo son simulados ("demonstra-se" → "a simulação indica…").
+- [x] Separar la lista de contribuciones (§1.5, l. 497) por nivel de evidencia.
+- [x] Cambiar "trajetória ótima/proposta" por "**selecionada sob restrições**" (regla de la matriz).
+
+> **Avance 18/11/2026 (1.2):** macro `\ev{A|S|E}` en el preámbulo; Tab. 1.3 *Níveis de evidência* en §1.4; contribuciones de §1.6 separadas en analíticas, por simulación y experimentales (estas últimas pendientes, con `TODO`); Resumen y Abstract sin lenguaje definitivo ("refutada em simulação", "cota otimista", "estimam-se por simulação") y sin "protocolo": ahora anuncian H1–H3 y la validación como objeto del último capítulo; en el Cap. 12, marcas en cada afirmación de la síntesis y de las contribuciones, y nueva Tab. 12.1 (afirmación × hipótesis × evidencia × estado). Los "ótima" que quedan se refieren a la hipótesis de Brewster refutada (Cap. 5) y son correctos. Portada → 2027. El PDF compila (124 pp.).
+> **Renombrado (1.1/1.5):** en la tesis, S0–S3 ya designan los **suelos** (Caps. 2 y 9). **Decidido 18/11: las estrategias de sincronismo se llaman M0–M3** (de *modo*).
 
 ### 1.3 Intervención por capítulo (tabla §2.4 del plan)
 
@@ -123,7 +126,7 @@ lleguen los datos, para que el Cap. 11 solo tenga que llenarse.
 
 ### 1.4 Ajustes editoriales (§2.3 del plan)
 
-- [ ] Portada: "Campinas, 2026" → **2027** (l. 127).
+- [x] Portada: "Campinas, 2026" → **2027** (l. 127).
 - [ ] Figuras con rótulos en **español** dentro de la imagen: regenerar todo `figures/relatorio_1610/` (A_…, B_…, C_…, D_…, E2_…, F_…) y `figures/relatorio_2809/` con los ejes en portugués (o en inglés, pero en un solo idioma). Lo más simple es añadir un parámetro de idioma a los scripts `exp_*_fig*.py` / `exp_*.py` de `analise_1610`.
 - [ ] Crear la **matriz del estado del arte** (tabla en el Cap. 1 o al inicio del Cap. 3): SAR biestático, TomoSAR, GPR aéreo, fusión multiestática y sincronización coherente × (geometría, banda, subsuelo sí/no, sincronización, fusión, validación real). Partir de `revision_literatura_bistatica.tex` y `doc/propuestas_estado_arte.md`.
 - [ ] Secciones de publicaciones vacías (l. 568–571 y el apéndice de l. 3805): asignar desde ya los resultados y figuras de cada manuscrito (A1/A2), aunque todavía no estén enviados.
@@ -131,8 +134,8 @@ lleguen los datos, para que el Cap. 11 solo tenga que llenarse.
 
 ### 1.5 Integrar el estudio de sincronismo del 31/10
 
-- [ ] Hacer commit de `simulations/analise_sincronismo_3110/` (hoy no está en git).
-- [ ] Nueva sección en el Cap. 10 (o en el futuro capítulo de sincronización): modelo del camino directo, CRB de retardo y fase, estrategias S0–S3, osciladores (OCXO/TCXO/XO), asociación ventana↔pulso con *stagger*, escucha discontinua y acoplamiento con la navegación.
+- [x] Hacer commit de `simulations/analise_sincronismo_3110/` (hecho en el commit 83f5ebd, 10/11).
+- [ ] Nueva sección en el Cap. 10 (o en el futuro capítulo de sincronización): modelo del camino directo, CRB de retardo y fase, estrategias M0–M3, osciladores (OCXO/TCXO/XO), asociación ventana↔pulso con *stagger*, escucha discontinua y acoplamiento con la navegación.
   - Mensajes clave: **S3 (referencia de fase por ventana) ≈ reloj ideal** con SNR del directo ≳ 20 dB. La sincronización solo por retardo pierde ≈ 3 dB (300 ps contra una tolerancia de 176 ps). El modelo de reloj solo funciona con OCXO. Con PRF fija no se pueden asociar los pulsos. El error de navegación tolera ≈ 3 cm.
 - [ ] Regenerar las figuras (`fig_informe.m`, `exp*.m`) con rótulos en portugués.
 - [ ] Declarar sus límites: sin refracción, sin subsuelo, órbita circular común y sin $H(f)$. Esto es lo que justifica la Fase 2.1.
@@ -302,3 +305,5 @@ Orden sugerido de sprints, respetando las dos frentes:
 | | Idioma de las figuras (pt o en) | Pendiente | Orientador |
 | | ¿Participa Cristian (3 semanas)? | Pendiente | Orientador |
 | | ¿Habrá receptor de doble polarización? | Pendiente | Laboratorio |
+| 18/11/2026 | Fase 0 (trámites) | Fuera de este plan; David la gestiona por su cuenta | David |
+| 18/11/2026 | Nombre de las estrategias de sincronismo | M0–M3 (S0–S3 ya son los suelos) | David |
