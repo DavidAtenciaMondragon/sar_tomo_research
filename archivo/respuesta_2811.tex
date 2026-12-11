@@ -1,0 +1,492 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ok}{RGB}{0,110,60}
+\definecolor{nuevo}{RGB}{0,80,160}
+\definecolor{pend}{RGB}{170,90,0}
+\newcommand{\hecho}{\textcolor{ok}{\textbf{Atendido}}}
+\newcommand{\nuevo}{\textcolor{nuevo}{\textbf{Atendido 28/11}}}
+\newcommand{\parcial}{\textcolor{pend}{\textbf{Parcial}}}
+\newcommand{\pend}{\textcolor{pend}{\textbf{Pendiente}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist{itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.15}
+
+\title{Respuesta a las orientaciones del 03/10/2026\\[2pt]
+\large Estado de la tesis y cambios de la revisión del 28/11/2026}
+\author{David Atencia}
+\date{28 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\noindent Prof. Hugo:
+
+\medskip
+\noindent Este documento contrasta, punto por punto, las \emph{Orientações para a próxima
+etapa da pesquisa em SAR biestático subsuperficial} (03/10/2026) con la tesis. Para cada
+punto indico si ya estaba atendido en la versión que le envié el 18/11, si lo atendí en
+esta revisión (28/11) o si sigue pendiente, dónde está en la tesis y cómo lo abordé. Las
+secciones, figuras, tablas y páginas citadas corresponden a la \textbf{versión del 28/11 de
+\texttt{dissertacao\_tomo\_sar.pdf} (132 pp.)}.
+
+\medskip
+\noindent Desde el 26/10, la tesis se organiza en las hipótesis H1 (imagen), H2 (clutter) y
+H3 (coherencia) del \emph{Plano de Conclusão}. Los experimentos A--F y las preguntas del
+03/10 quedaron repartidos entre ellas. La Tab.~6.3 de la tesis da esa correspondencia.
+
+\paragraph{Leyenda.} \hecho: ya estaba en la versión del 18/11. \nuevo: incorporado en esta
+revisión. \parcial: cubierto en parte. \pend: todavía no se hizo; la Sección~\ref{sec:pend}
+dice cómo y cuándo se hará.
+
+%=====================================================================
+\section{Resumen}
+
+\begin{itemize}
+  \item Casi todo lo que piden las orientaciones del 03/10 ya estaba en la versión del 18/11:
+        el Tx como transceptor, la comparación mono / bi / fusión con normalización
+        declarada, los experimentos A--F, las métricas, la robustez del pseudo-Brewster, la
+        función de coste con frontera de Pareto y la lista de resultados negativos.
+  \item En esta revisión completé lo que faltaba (Sección~\ref{sec:cambios}):
+        \begin{itemize}
+          \item las \textbf{cuatro figuras de la lista mínima} que faltaban o estaban
+                incompletas (3, 5, 8 y 10);
+          \item el \textbf{caso P1 de la grade de 64 puntos en cuatro profundidades}, cuyo
+                resultado cambió al corregir la métrica de separabilidad;
+          \item la \textbf{nomenclatura Ref1/Ref2}, la \textbf{métrica de error de amplitud},
+                las \textbf{22 referencias} de las orientaciones y una \textbf{tabla P0 con
+                valores absolutos} de mono, bi y fusión;
+          \item el resultado negativo que faltaba;
+          \item el \textbf{Monte Carlo en $SO(3)$ con 1000 orientaciones} para todos los
+                alvos y los dos receptores.
+        \end{itemize}
+  \item Al rehacer las figuras encontré y corregí tres defectos de la versión del 18/11
+        (Sección~\ref{sec:corr}).
+  \item Solo quedan pendientes una simulación opcional y lo que ya figura como
+        perspectiva en el plan del 26/10. Al final planteo cuatro preguntas.
+\end{itemize}
+
+%=====================================================================
+\section{Estado de cada punto de las orientaciones}
+
+\subsection{Decisión científica, contribuciones y estado del arte (§§1--3)}
+
+\begin{longtable}{@{}L{5.6cm}L{2.3cm}L{7.6cm}@{}}
+\toprule
+Orientación & Estado & Dónde y cómo \\
+\midrule\endhead
+Tx = transceptor; canal mono siempre disponible; bi complementario & \hecho &
+  §1.3 y Fig.~1.1 (geometría con transceptor, diametral e intermedia); §7.2 \\
+Comparar imagen mono, bi y mono+bi & \hecho & Caps.~7 y 8; imágenes lado a lado en la Fig.~7.9 \\
+Ref1 (diametral), Ref2 (mono), biestática intermedia, multiestática & \nuevo &
+  Definidas en §1.3 y en la leyenda de la Fig.~1.1; recordadas en §7.2 (§\ref{sec:b1}) \\
+Potencia recibida descartada como criterio & \hecho & Cap.~5 (tres evidencias) y §7.2
+  (la potencia media es la misma en los dos canales) \\
+Brewster como supresión de la superficie (SCR), no como ganancia & \hecho & Cap.~9 \\
+Rx a la misma altura; primero $\Delta\phi$, después el radio & \hecho &
+  §7.3 (barrido en $\Delta\phi$) y §10.2 (razón de radios $\kappa$) \\
+Fusión coherente normalizada, sin confundir el número de muestras & \hecho &
+  §6.5: fusión completa ($2N$) frente a fusión a presupuesto constante ($N$); los $3\,$dB
+  de SNR se declaran aparte \\
+Estado del arte de los 22 trabajos & \nuevo & Los 22 están citados. §1.1 los organiza en las
+  cinco familias de las orientaciones (§\ref{sec:b3}) \\
+\bottomrule
+\end{longtable}
+
+\subsection{Preguntas de investigación (§4)}
+
+\begin{longtable}{@{}L{6.4cm}L{2.3cm}L{6.8cm}@{}}
+\toprule
+Pregunta & Estado & Dónde \\
+\midrule\endhead
+1. Efecto de la separación sobre el soporte en $k$ y la PSF & \hecho &
+  §7.3--7.4; Figs.~7.2 (\emph{nueva}), 7.4 y 7.8 \\
+2. Mejor imagen biestática aislada & \hecho & §7.3 y Tab.~7.2: la de menor separación;
+  no hay óptimo intermedio \\
+3. Separación que más añade al mono & \hecho & §7.3 ($90^\circ$--$120^\circ$) y Cap.~10 \\
+4. Efecto de la fusión en las resoluciones, volumen, PSLR, ISLR, contraste y localización & \hecho &
+  Tabs.~7.1, 7.2, 7.4 (\emph{nueva}), 8.1 y D.1 (\emph{nueva}); Figs.~7.5--7.7 \\
+5. ¿Persiste la mejora con RCS anisótropa? & \hecho & Cap.~8: biblioteca, polarización y Monte
+  Carlo en $SO(3)$, ahora con 1000 orientaciones por alvo \\
+6. Robustez del pseudo-Brewster (pérdidas, rugosidad, error angular) & \hecho &
+  §9.3--9.5; Tab.~9.1 y Fig.~9.5 (\emph{nueva}) \\
+7. Coste en imagen de imponer el pseudo-Brewster & \hecho & §9.6 \\
+\bottomrule
+\end{longtable}
+
+\subsection{Plan experimental A--F (§5) y métricas (§6)}
+
+\begin{longtable}{@{}L{5.6cm}L{2.3cm}L{7.6cm}@{}}
+\toprule
+Orientación & Estado & Dónde y cómo \\
+\midrule\endhead
+Convenciones: señal compleja, mismo Tx y alvos, CSV, Monte Carlo por adquisición & \hecho &
+  §6.1, §8.4 y Apéndice~E \\
+A: Ref1, Ref2 y fusión: datos, PSF e imagen & \nuevo &
+  La Tab.~7.1 ya estaba. Se añadió la \textbf{Fig.~7.2}, con los cortes de la PSF (§\ref{sec:a1}) \\
+B: $\Delta\phi=0^\circ$--$180^\circ$ en pasos de $15^\circ$, sin optimizador & \hecho & §7.3 y Tab.~7.2 \\
+C: incidencias fuera del mínimo, pB, errores $0$/$\pm0{,}5$/$\pm1$/$\pm2$/$\pm5^\circ$, TM/TE,
+  $\varepsilon_r=3{,}99-j0{,}40$ y dos suelos más, rugosidad & \hecho &
+  §9.2--9.5 (suelos S0--S3, $s=0$--$4\,$cm). La figura del SCR frente al error angular se
+  añadió ahora (§\ref{sec:a3}) \\
+D, P0: punto, esfera, cubo, caja, cilindro vertical & \hecho & §8.2, Tab.~8.1 y Fig.~8.1; valores
+  absolutos en la \textbf{Tab.~D.1} (\emph{nueva}, §\ref{sec:b4}) \\
+D, P1: tubos y cilindro inclinados & \hecho & §6.4 y §8.2 \\
+D, P1: grade de 64 puntos en cuatro profundidades & \nuevo & \textbf{§7.5, Tab.~7.4 y
+  Fig.~7.11} (§\ref{sec:a4}) \\
+D, P2: varios objetos & \hecho & §8.5 \\
+E: Monte Carlo en $SO(3)$ por adquisición; 200 y después $\ge1000$ orientaciones & \nuevo &
+  §8.4, Tabs.~8.3--8.4 y Fig.~8.4: \textbf{1000 orientaciones} por alvo con los dos receptores
+  (§\ref{sec:b7}) \\
+F: coste solo después del barrido, pesos explícitos, Pareto, métricas por separado, sin
+  potencia del alvo & \hecho & §10.2--10.3; Fig.~10.1 y Tab.~10.1 \\
+Métricas: clutter/SNR, PSF, lóbulos, información, robustez, operación & \hecho & Tab.~6.1 \\
+Métrica de \emph{error de amplitud} & \nuevo & Definida en la Tab.~6.1 y medida en la
+  Tab.~7.4 (§\ref{sec:b2}) \\
+\bottomrule
+\end{longtable}
+
+\subsection{Conjunto mínimo de figuras (§7)}
+
+\begin{longtable}{@{}L{0.5cm}L{5.6cm}L{2.3cm}L{6.4cm}@{}}
+\toprule
+\# & Figura pedida & Estado & En la tesis \\
+\midrule\endhead
+1 & Geometría con Tx, Rx, Ref1, Ref2 e intermedia & \hecho & Fig.~1.1 \\
+2 & Soporte en $k$: Ref2, Ref1 y tres intermedias & \hecho & Fig.~7.4 \\
+3 & PSF y cortes en $x$, $y$, $z$ para mono, bi y mono+bi & \nuevo & \textbf{Fig.~7.2} \\
+4 & Resoluciones frente a $\Delta\phi$ & \hecho & Fig.~7.5 \\
+5 & Volumen y anisotropía frente a $\Delta\phi$ & \nuevo & \textbf{Fig.~7.7} (antes solo había valores en la Tab.~7.2) \\
+6 & PSLR e ISLR frente a $\Delta\phi$ & \hecho & Fig.~7.6 \\
+7 & Reflectancia TM y TE de los suelos complejos & \hecho & Fig.~2.1 \\
+8 & SCR frente a la incidencia y al error angular & \nuevo & Fig.~9.4 (incidencia) y
+  \textbf{Fig.~9.5} (error angular) \\
+9 & Mono, bi y fusión lado a lado con la misma escala & \hecho & Fig.~7.9 \\
+10 & Métricas de la fusión frente al mono por clase de alvo & \nuevo & Tab.~8.1 y \textbf{Fig.~8.2} \\
+11 & Frontera de Pareto & \hecho & Fig.~10.1 \\
+12 & Trayectoria final frente a Ref1 y Ref2 & \hecho & Fig.~10.2 \\
+\bottomrule
+\end{longtable}
+
+\subsection{Entregas, cuidados metodológicos y contribución (§§10--13)}
+
+\begin{longtable}{@{}L{5.6cm}L{2.3cm}L{7.6cm}@{}}
+\toprule
+Orientación & Estado & Dónde y cómo \\
+\midrule\endhead
+Código ejecutable, parámetros por experimento, CSV & \hecho & Apéndice~E (Tab.~E.1) y Tab.~6.3 \\
+Figuras vectoriales y legibles en un solo idioma & \nuevo & Todas en portugués. Se corrigieron
+  los rótulos que habían quedado en español (§\ref{sec:corr}) \\
+Tabla mono / bi / fusión para todos los casos P0 & \nuevo & \textbf{Apéndice~D, Tab.~D.1}
+  (§\ref{sec:b4}) \\
+Lista explícita de resultados negativos & \nuevo & §12.3, ahora con 12 ítems (§\ref{sec:b6});
+  el resultado negativo de la grade en profundidad está en las conclusiones del Cap.~7 \\
+``Supresión'' y no ``eliminación''; la potencia no es criterio; orientación fija por adquisición;
+  barrido antes de optimizar; misma escala; sin atribuir a la geometría el doble de muestras & \hecho &
+  Revisado en todo el texto \\
+Documentar sincronización y calibración de fase & \hecho & §10.4--10.5 (estrategias M0--M3) \\
+Formulación de la contribución (\emph{Physics-aware receiver-trajectory design\ldots}) & \parcial &
+  El título y el Resumen siguen el \emph{Plano de Conclusão} (fusión coherente
+  mono--biestática). Pregunta D1 \\
+\bottomrule
+\end{longtable}
+
+%=====================================================================
+\section{Cambios de esta revisión: dónde están y cómo se hicieron}
+\label{sec:cambios}
+
+\subsection{Cortes de la PSF de las configuraciones de referencia (figura mínima 3)}
+\label{sec:a1}
+\textbf{Dónde:} §7.2, \textbf{Fig.~7.2} (p.~46), después de la Tab.~7.1, y el párrafo
+que la interpreta.
+
+\noindent\textbf{Cómo:} la figura sale del Exp.~A (alvo isotrópico de $1\,$m$^2$ a $2\,$m de
+profundidad, suelo S1). Muestra los cortes en $x$, $y$ y $z$ por el pico de cuatro imágenes:
+mono (Ref2), diametral (Ref1), fusión completa y fusión a presupuesto constante. Todas usan la
+misma escala (pico mono $=0\,$dB) y van con la línea de $-3\,$dB. El texto añadido dice dónde
+se pierde el soporte. En $x$ y en $y$, la respuesta diametral es plana en toda la ventana de
+$\pm1\,$m. Por eso la fusión hereda un pedestal de unos $-4\,$dB que reemplaza los lóbulos del
+mono, que estaban en $-8\,$dB. En $z$, las curvas coinciden.
+
+\subsection{Volumen y anisotropía de la PSF frente a $\Delta\phi$ (figura mínima 5)}
+\label{sec:a2}
+\textbf{Dónde:} §7.3, \textbf{Fig.~7.7} (p.~49), y el párrafo final de §7.3.
+
+\noindent\textbf{Cómo:} la figura sale de las métricas del Exp.~B, que ya estaban en la
+Tab.~7.2: volumen del lóbulo de $-3\,$dB y anisotropía $\sqrt{\lambda_{\max}/\lambda_{\min}}$
+del tensor de segundo momento. El texto nuevo advierte algo que la figura deja ver. La
+anisotropía del bi aislado baja de $8{,}9$ a $1{,}2$ ($165^\circ$) solo porque el lóbulo
+horizontal crece hasta igualar al vertical, y el volumen sube de $19$ a $1118\,$l. Una PSF
+menos anisótropa no es necesariamente mejor. Por eso la función de coste del Cap.~10 penaliza
+el volumen y no usa la anisotropía como objetivo.
+
+\subsection{SCR frente al error angular en torno al pseudo-Brewster (figura mínima 8)}
+\label{sec:a3}
+\textbf{Dónde:} §9.5.1, \textbf{Fig.~9.5} (p.~71), y el párrafo sobre el error angular.
+
+\noindent\textbf{Cómo:} la figura se generó a partir de los resultados ya simulados del Exp.~C:
+órbita de incidencia constante en $\theta_{pB}$ de S1, $s=2\,$cm, tres realizaciones, errores
+de $0$, $\pm0{,}5$, $\pm1$, $\pm2$ y $\pm5^\circ$, en TM y TE. Muestra que el SCR del mono, del
+bi a $135^\circ$ y de la fusión varía unos $\pm3\,$dB sin tendencia. Solo la diametral en TM
+depende del error: pasa de $-41{,}5\,$dB a $-53$ y $-56\,$dB con $\mp5^\circ$. Aun en el mínimo
+queda $44\,$dB por debajo del mono, así que el mínimo de Brewster no salva la geometría
+diametral.
+
+\subsection{Grade de 64 puntos en cuatro profundidades (Exp.~D, P1)}
+\label{sec:a4}
+\textbf{Dónde:} §7.5, \textbf{Tab.~7.4} y \textbf{Fig.~7.11} (pp.~53--54), y las
+conclusiones del Cap.~7 (§7.6).
+
+\noindent\textbf{Cómo:} la grade tiene $4\times4$ puntos con paso horizontal de $1\,$m, en
+$z=-1$; $-2{,}5$; $-4$ y $-5{,}5\,$m, es decir, con paso vertical de $1{,}5\,$m. Se simuló en el
+suelo sin pérdidas S0 para que la atenuación no oculte la dinámica en profundidad. Se
+calcularon los canales mono, bi y las dos fusiones para $\Delta\phi=45^\circ$, $90^\circ$,
+$135^\circ$ y $180^\circ$.
+
+\noindent\textbf{Corrección del método.} La primera corrida (octubre) daba ``100\,\% de puntos
+resueltos'' con un error de localización medio de $0{,}35\,$m, un valor alto frente a
+$\delta_x=0{,}16\,$m. Lo revisé antes de incluirlo:
+\begin{enumerate}
+  \item Un punto aislado en cada profundidad se localiza sin error ($<10^{-13}\,$m), con
+        $\delta_z=1{,}36\,$m. El motor de imagen está bien.
+  \item El criterio de separabilidad comparaba cada punto solo con sus vecinos \emph{más
+        cercanos}. En esta grade son los horizontales, a $1\,$m. La dirección vertical
+        \emph{nunca se probaba}.
+  \item El error de $0{,}35\,$m era un sesgo enteramente vertical: los picos se desplazan hacia
+        el centro de la pila porque las capas interfieren.
+\end{enumerate}
+Implementé una métrica por dirección, que compara con los vecinos horizontales (misma $z$) y
+con los verticales (misma $x,y$) y separa el error horizontal del vertical. Después volví a
+correr el experimento.
+
+\noindent\textbf{Resultado.} En horizontal, todos los canales resuelven el 100\,\% de los
+puntos, salvo la diametral y su fusión (0\,\%); el error horizontal queda en el paso de la grade
+($3$--$6\,$cm). En vertical, \textbf{ningún canal separa las capas (0\,\%)}: el paso de
+$1{,}5\,$m es solo $1{,}1\,\delta_z$, y las cuatro capas se funden en un lóbulo alargado en $z$.
+La fusión no cambia esto, porque con el receptor a la misma altura la extensión en $k_z$ es la
+misma en todos los canales. Es coherente con el resultado negativo de que la separación azimutal
+no aporta resolución vertical, y lo añadí a las conclusiones del Cap.~7. La separabilidad
+volumétrica depende de la banda y de la excursión de incidencia.
+
+\subsection{Métricas de la fusión frente al mono por clase de alvo (figura mínima 10)}
+\label{sec:a5}
+\textbf{Dónde:} §8.2, \textbf{Fig.~8.2} (p.~58), después de la Tab.~8.1, y el párrafo que
+la introduce.
+
+\noindent\textbf{Cómo:} la figura sale del Exp.~D (biblioteca P0 y P1 en orientación nominal,
+receptor TM co-polar). Para los ocho alvos y para $\Delta\phi=45^\circ$, $90^\circ$, $135^\circ$
+y $180^\circ$ muestra la diferencia entre la fusión a presupuesto constante y el mono en
+volumen, PSLR, contraste y energía en la región del objeto. La figura amplía la Tab.~8.1, que
+solo daba $90^\circ$ y $135^\circ$. A $45^\circ$ el bi es casi un segundo canal mono: las
+diferencias quedan bajo $1\,$dB en volumen, $0{,}6\,$dB en PSLR y $1{,}3\,$dB en contraste. A
+$180^\circ$ la fusión es peor para todos los alvos.
+
+\subsection{Nomenclatura Ref1/Ref2}
+\label{sec:b1}
+\textbf{Dónde:} §1.3 (p.~4), leyenda de la Fig.~1.1 y §7.2.
+
+\noindent\textbf{Cómo:} preferí no renombrar las configuraciones en toda la tesis, porque
+``diametral'' es más descriptivo. En su lugar, la notación de las orientaciones se define donde
+aparece por primera vez: en §1.3 y en la leyenda de la Fig.~1.1, que ya rotulaba Ref1 y Ref2.
+Allí también se definen la biestática intermedia y la multiestática propuesta. En §7.2, una
+frase la recuerda, y las Figs.~7.2, 7.7 y 9.5 la usan en sus leyendas.
+
+\subsection{Métrica de error de amplitud}
+\label{sec:b2}
+\textbf{Dónde:} Tab.~6.1 (p.~42) y §7.5.
+
+\noindent\textbf{Cómo:} añadí a la Tab.~6.1 la fila \emph{Erro de amplitude}: la dispersión, en
+dB, entre el mayor y el menor pico de alvos de igual RCS en una grade. Ya se calculaba en el
+Exp.~D, así que no hubo que simular nada. En la grade de 64 puntos vale $2\,$dB en el mono y en
+la fusión a $90^\circ$, $8\,$dB en el bi aislado a $90^\circ$ y $5{,}5\,$dB en la fusión a
+$135^\circ$. También dejé explícito en la Tab.~6.1 que, en grades 3D, la separabilidad se evalúa
+por separado en horizontal y en vertical (§\ref{sec:a4}).
+
+\subsection{Estado del arte: las 22 referencias y las cinco familias}
+\label{sec:b3}
+\textbf{Dónde:} §1.1 (p.~1), §2.3, §3.1, §5.1 y §10.2.
+
+\noindent\textbf{Cómo:} había dos referencias en la bibliografía que no se citaban en ningún
+lugar:
+\begin{itemize}
+  \item \textbf{Chen et al.\ 2022} (restricciones de configuración en BiSAR aerotransportado).
+        Ahora se cita en §3.1, junto a Homer et al.\ y Garza y Qiao, como la traducción de la
+        resolución en una envolvente de posiciones Tx--Rx compatible con el vuelo. También se
+        cita en §10.2: la separación mínima de $15\,$m y la razón de velocidades del coste de
+        vuelo definen justamente esa envolvente.
+  \item \textbf{Ouchi y Yang 2018} (Brewster en TerraSAR-X). Ahora se cita junto a 2017 en
+        §2.3 y §5.1.
+\end{itemize}
+Además añadí a §1.1 un párrafo que ordena la literatura en las cinco familias de las
+orientaciones: geometría y resolución; formación de imagen; tomografía 3D; sistemas con VANT;
+Brewster y GPR. Cada familia lleva la lección que la tesis extrae de ella. Comprobé que los 22
+trabajos estén citados y que toda entrada de la bibliografía se cite al menos una vez. La
+Tab.~1.1 no creció.
+
+\subsection{Tabla P0 con valores absolutos de mono, bi y fusión}
+\label{sec:b4}
+\textbf{Dónde:} nuevo \textbf{Apéndice~D}, \textbf{Tab.~D.1} (p.~102), referido desde §8.2.
+
+\noindent\textbf{Cómo:} la Tab.~8.1 da la fusión como diferencia respecto del mono. La nueva
+Tab.~D.1 da los valores absolutos de $\delta_x$, $\delta_z$, volumen, PSLR, ISLR, contraste y SNR
+para el mono, el bi aislado y la fusión a presupuesto constante. Cubre los cinco alvos P0
+(punto, esfera, cubo, caja y cilindro vertical) a $90^\circ$ y $135^\circ$. Los valores salen
+directamente de los resultados del Exp.~D, sin simular nada nuevo. La tabla la genera un script
+desde el CSV; no está transcrita a mano. Sus diferencias coinciden con la Tab.~8.1. Muestra los
+dos regímenes del Cap.~8:
+\begin{itemize}
+  \item a $90^\circ$, el bi de los objetos con caras planas es $10$ a $19\,$dB más débil en
+        SNR, y la fusión queda cerca del mono;
+  \item a $135^\circ$, el bi del cubo, la caja y el cilindro vertical es más fuerte que el mono,
+        pero su lóbulo es $2{,}7$ a $3{,}4$ veces más ancho, y la fusión lo hereda.
+\end{itemize}
+
+\subsection{Resultado negativo que faltaba}
+\label{sec:b6}
+\textbf{Dónde:} §12.3 (p.~95), ítem 9.
+
+\noindent\textbf{Cómo:} añadí que el mínimo de reflectancia no justifica por sí solo una
+trayectoria. En el suelo sin pérdidas es un cero exacto que desaparece con $0{,}5^\circ$ de error
+($-190\to-42\,$dB). En el suelo con pérdidas es poco profundo ($-34{,}5\,$dB en S1) y se vuelve
+más somero con la humedad. Es el cuidado explícito de las orientaciones: un mínimo que
+desaparece con un grado de error no justifica una trayectoria real.
+
+\subsection{Monte Carlo en $SO(3)$ con 1000 orientaciones}
+\label{sec:b7}
+\textbf{Dónde:} §8.4, \textbf{Tabs.~8.3 y 8.4} (pp.~61--62) y \textbf{Fig.~8.4} (p.~63); las
+cifras del Resumo, del Abstract y de las conclusiones de los Caps.~8 y 12.
+
+\noindent\textbf{Cómo:} en la versión del 18/11 solo el cubo tenía 1000 orientaciones; la caja,
+el cilindro y el tubo tenían 200. Repetí el Exp.~E (receptor TM co-polar) y el E2 (receptor
+alineado de doble polarización) con \textbf{1000 orientaciones para los cuatro alvos}, unas
+7~h de cómputo. Cada alvo tiene ahora su propia semilla, así que puede recalcularse uno sin
+alterar los demás. Las Tabs.~8.3 y 8.4 dejaron de estar transcritas a mano: un script las genera
+desde el resumen estadístico. Con los datos de 200 orientaciones, ese script reproduce exactamente
+las tablas anteriores, lo que confirma que el cambio se debe solo al número de orientaciones.
+Actualicé todas las cifras del texto de §8.4 y regeneré la Fig.~8.4 en portugués.
+
+\noindent\textbf{Resultado:} ninguna conclusión cambia; los intervalos se estrechan.
+\begin{itemize}
+  \item \textbf{Receptor alineado a $90^\circ$:} el contraste mejora $+1{,}9$ a $+2{,}7\,$dB, con
+        probabilidad de $91$ a $99$\,\% en los cuatro alvos (antes $+1{,}8$ a $+2{,}7\,$dB y
+        $90$ a $98$\,\%). Actualicé estas cifras en el Resumo, el Abstract y las conclusiones.
+  \item \textbf{Receptor co-polar:} la ganancia de contraste a $45^\circ$--$90^\circ$ sigue siendo
+        marginal ($+0{,}3$ a $+0{,}6\,$dB) y la potencia del bi a $90^\circ$ sigue unos
+        $20\,$dB por debajo del mono.
+  \item \textbf{Mayores cambios:} la potencia del bi a $180^\circ$ queda ahora entre $-0{,}4$ y
+        $+0{,}5\,$dB del mono (antes $-2{,}9$ a $+0{,}9$; es una media, la cifra más sensible al tamaño de la
+        muestra), y el peor contraste a $180^\circ$
+        pasa de $-7{,}9$ a $-9{,}5\,$dB (tubo).
+  \item \textbf{Resolución y localización:} siguen sin mejorar. Precisé la frase de §8.4, que
+        decía que todas las diferencias eran menores que $1\,$cm: a $90^\circ$ con receptor
+        alineado, $\delta_x$ se ensancha de $2$ a $2{,}5\,$cm, y $\delta_z$ y el error de
+        localización cambian como máximo $1{,}1\,$cm.
+\end{itemize}
+
+\subsection{Trazabilidad}
+\label{sec:traz}
+Actualicé la Tab.~6.3 (la fila del Exp.~D ahora incluye la grade de 64 puntos), la Tab.~F.1
+(las Figs.~7.2, 7.7, 7.11 y 8.2 van al Artículo~1; la Fig.~9.5, al Artículo~2) y la Tab.~E.1
+(procedimiento de reproducción y scripts nuevos). La tesis compila sin referencias
+indefinidas.
+
+%=====================================================================
+\section{Correcciones encontradas durante la revisión}
+\label{sec:corr}
+
+\begin{enumerate}
+  \item \textbf{Rótulos en español en las Figs.~8.1 y 8.3} (ya estaban en la versión del 18/11).
+        Los nombres de los alvos aparecían como ``punto'', ``caja'' y
+        ``cilindro\_vertical''. Había dos causas. Los nombres internos tenían guion bajo, y
+        con matplotlib 3.9 las etiquetas fijas de los ejes usan un formateador distinto, que
+        el traductor automático no procesaba. Corregí el traductor y los rótulos, y regeneré
+        las dos figuras con los mismos datos (semillas fijas).
+  \item \textbf{Nomenclatura ``F1/F2'' en la Fig.~9.4}, que el texto llama ``família helicoidal'' y
+        ``família de incidência constante''. Regeneré la figura con los nombres del texto, a
+        partir de los mismos resultados y sin repetir la simulación.
+  \item \textbf{Tab.~8.1, fila ``todos, $180^\circ$''}: decía $\Delta V=+6$ a $+28\,$dB. Con el punto
+        isotrópico el valor es $+3\,$dB, así que la corregí a ``$+3$ (ponto) a $+28\,$dB''.
+\end{enumerate}
+
+%=====================================================================
+\section{Lo que queda pendiente}
+\label{sec:pend}
+
+\begin{enumerate}[label=C\arabic*.]
+  \item[C2.] \textbf{(Opcional) Grade volumétrica cercana a la resolución.} La grade actual
+        prueba localización y dinámica (paso horizontal de $1\,$m). Para medir la
+        separabilidad volumétrica habría que acercar el paso horizontal a la resolución
+        ($0{,}2$--$0{,}3\,$m) en las cuatro profundidades, en el suelo S1. Depende de la
+        pregunta D4.
+  \item[C3.] Lo que propuse en la respuesta del 18/10 (fusión ponderada, inversión regularizada,
+        aperturas parciales, modelo de superficie de orden superior, $\varphi(f,t)$ y $H(f)$)
+        está en las Perspectivas (§12.5) y en la Fase~2 del plan de trabajo del 26/10.
+\end{enumerate}
+
+%=====================================================================
+\section{Preguntas para la próxima reunión}
+\begin{enumerate}[label=D\arabic*.]
+  \item \textbf{Formulación de la contribución.} Las orientaciones proponen \emph{``Physics-aware
+        receiver-trajectory design for complementary monostatic-bistatic subsurface UAV-SAR
+        imaging and surface-reflection suppression''}. La tesis y el Artículo~1 hablan de
+        \emph{fusión coherente mono--biestática}, como el \emph{Plano de Conclusão}. ¿Mantengo
+        el título actual y uso su formulación en el Abstract?
+  \item \textbf{Las siete preguntas.} ¿Prefiere una tabla explícita pregunta~$\to$~sección en la
+        tesis, o le basta la correspondencia de este documento (Sección~2.2)?
+  \item \textbf{Figura mínima 10.} ¿Se quedan la Tab.~8.1 y la Fig.~8.2, o una sola?
+  \item \textbf{Separabilidad volumétrica.} ¿Vale la pena la grade cercana a la resolución (C2),
+        dado que la profundidad no depende de la separación azimutal?
+\end{enumerate}
+
+\bigskip
+\noindent Saludos,\\
+David
+
+%=====================================================================
+\appendix
+\section{Reproducción de los cambios}
+\label{app:repro}
+
+\begin{tabular}{@{}L{5.4cm}L{9.9cm}@{}}
+\toprule
+Elemento & Descripción \\
+\midrule
+\texttt{exp\_D\_rejilla64.py} & Nuevo. Grade de 64 puntos con separabilidad por dirección y
+  referencia de punto aislado. Salidas: \texttt{expD\_rejilla64.csv},
+  \texttt{expD\_rejilla64\_aislado.csv} \\
+\texttt{bisar/metrics.py} & Nueva función \texttt{separability\_axes} (vecinos horizontales y
+  verticales; error horizontal y vertical) \\
+\texttt{exp\_C\_fig\_scr.py} & Nuevo. Genera las figuras de SCR del Exp.~C desde el CSV, con
+  los nombres de familia del texto \\
+\texttt{bisar/idioma.py} & Traducción de las etiquetas fijas de los ejes (matplotlib $\ge3.5$) \\
+\texttt{exp\_D\_biblioteca.py},\newline \texttt{exp\_D3\_rx\_alineado.py} & Rótulos de los alvos sin
+  guion bajo; leyenda fuera del área de datos \\
+\texttt{exp\_E\_montecarlo.py},\newline \texttt{params/expE*.json} & 1000 orientaciones por alvo;
+  semilla independiente por alvo, para poder recalcular uno sin alterar los demás \\
+\texttt{exp\_E\_fig.py} & Nuevo. Resumen estadístico y figura del Monte Carlo, separados de la
+  simulación \\
+\texttt{tabla\_P0\_latex.py},\newline \texttt{tabla\_MC\_latex.py} & Nuevos. Generan la Tab.~D.1
+  y las Tabs.~8.3--8.4 desde los CSV, sin transcripción manual \\
+\texttt{run\_all.py},\newline \texttt{figuras\_tese.py} & Incluyen los scripts nuevos \\
+\bottomrule
+\end{tabular}
+
+\medskip
+{\raggedright\noindent Los scripts están en \texttt{simulations/analise\_1610/} y las figuras de la tesis,
+en \texttt{doc/figures/tese\_1610/}. De los CSV versionados, solo cambiaron los de la grade de
+64 puntos (Exp.~D) y los del Monte Carlo (Exp.~E y E2). Los demás no se tocaron, porque las
+regeneraciones en portugués escriben en una carpeta temporal.\par}
+
+\end{document}

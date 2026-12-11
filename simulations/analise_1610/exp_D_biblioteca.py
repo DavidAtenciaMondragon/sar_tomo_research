@@ -1,7 +1,8 @@
 """Experimento D - Biblioteca de blancos P0/P1/P2: mono vs bi vs fusion por clase de blanco.
 
-Salidas (io/analise_1610/expD): expD_objetos.csv, expD_rejilla64.csv, expD_escenaP2.csv
-Figuras: D_mip_objetos, D_fusion_vs_mono (Fig. 10), D_rejilla64, D_escenaP2
+Salidas (io/analise_1610/expD): expD_objetos.csv, expD_escenaP2.csv
+Figuras: D_mip_objetos, D_fusion_vs_mono (Fig. 10), D_escenaP2
+(La rejilla de 64 puntos esta en exp_D_rejilla64.py.)
 Uso: python exp_D_biblioteca.py
 """
 import time
@@ -87,7 +88,7 @@ for i, nm in enumerate(names):
         panels += [(f"Bi {d}°", keep[nm][d]["bi"]), (f"Mono+Bi {d}°", keep[nm][d]["fus"])]
     for j, (ti, I) in enumerate(panels):
         A = np.abs(g.cube(I))
-        im = P.show_slice(axs[i, j], g.x, g.z, A.max(axis=1), ref, f"{nm}\n{ti}" if j == 0 else ti,
+        im = P.show_slice(axs[i, j], g.x, g.z, A.max(axis=1), ref, f"{nm.replace('_', ' ')}\n{ti}" if j == 0 else ti,
                           "x [m]", "z [m]" if j == 0 else "")
         axs[i, j].tick_params(labelsize=6)
 fig.colorbar(im, ax=axs, shrink=0.4, label="MIP en y, dB re pico mono (rango 30 dB)")
@@ -109,51 +110,15 @@ for a, (col, lab, fn) in zip(axs, mets):
         a.scatter(v, yy + (k - 1.5) * 0.15, color=colr, s=22, label=f"$\\Delta\\phi$={dphi}°", zorder=3)
     a.axvline(0, color=P.C["ink2"], lw=0.8)
     a.set_xlabel(lab)
-axs[0].set_yticks(yy); axs[0].set_yticklabels(names)
+axs[0].set_yticks(yy); axs[0].set_yticklabels([n.replace("_", " ") for n in names])
 axs[0].invert_yaxis()
-axs[0].legend(fontsize=7, loc="lower left")
+h, l = axs[0].get_legend_handles_labels()
+fig.legend(h, l, fontsize=8, loc="lower center", ncol=len(l), bbox_to_anchor=(0.5, -0.08), frameon=False)
 fig.suptitle("Exp. D: fusion (mismo presupuesto N) relativa a la imagen monoestatica, por blanco "
              "(volumen < 0, PSLR < 0: mejor; contraste > 0, energia > 0: mejor)", y=1.02)
 P.save(fig, "D_fusion_vs_mono", out)
 
-# =============================================================== rejilla de 64 puntos
-r64 = p["rejilla64"]
-sys0 = scene.System(p, soil=p["suelos"][r64["suelo"]]["eps_r"])
-pts = np.array([[x, y, z] for z in r64["z"] for x in r64["xy"] for y in r64["xy"]])
-gm = r64["malla"]
-g64 = imaging.Grid(np.arange(-gm["hx"], gm["hx"] + 1e-9, gm["dx"]), np.arange(-gm["hx"], gm["hx"] + 1e-9, gm["dx"]),
-                   np.arange(gm["z_lo"], gm["z_hi"] + 1e-9, gm["dz"]))
-tg = [(q, None, 1.0) for q in pts]
-s_m = scene.multi_target_echo(sys0, Ptx, Ptx, tg)
-I_m = runner.bp(sys0, Ptx, Ptx, s_m, g64.vox)
-I_mo = runner.bp(sys0, Ptx, Ptx, s_m, g64.vox, odd)
-rows64, keep64 = [], {}
-for dphi in p["dphi_list"]:
-    Prx = geometry.rx_from_tx(Ptx, dphi)
-    s_b = scene.multi_target_echo(sys0, Ptx, Prx, tg)
-    imgs = runner.four_images(sys0, Ptx, Prx, s_m, s_b, g64.vox, I_m, I_mo)
-    keep64[dphi] = imgs
-    for ch in ["mono", "bi", "fus", "fusN"]:
-        s = metrics.separability(g64, imgs[ch], pts)
-        per_depth = {f"resueltos_z{z:g}": float(s["resolved"][pts[:, 2] == z].mean()) for z in r64["z"]}
-        rows64.append({"dphi": dphi, "canal": ch, "frac_resueltos": s["frac_resolved"],
-                       "loc_err_medio_m": s["loc_err_mean"], "disp_amplitud_dB": s["amp_spread_dB"], **per_depth})
-    print(f"rejilla64 dphi={dphi}", flush=True)
-d64 = pd.DataFrame(rows64)
-d64.to_csv(f"{out}/expD_rejilla64.csv", index=False)
-fig, axs = plt.subplots(2, 4, figsize=(12.5, 6.2))
-fig.subplots_adjust(wspace=0.4, hspace=0.45)
-ref = np.abs(I_m).max()
-iy = np.argmin(np.abs(g64.y - 0.5))
-for j, (ti, I) in enumerate([("Mono", I_m), ("Bi 90°", keep64[90]["bi"]), ("Mono+Bi 90°", keep64[90]["fus"]),
-                             ("Mono+Bi 135°", keep64[135]["fus"])]):
-    A = np.abs(g64.cube(I))
-    im = P.show_slice(axs[0, j], g64.x, g64.y, A.max(axis=2), ref, ti + "\nMIP en z")
-    P.show_slice(axs[1, j], g64.x, g64.z, A[:, iy, :], ref, "corte y = 0.5 m", "x [m]", "z [m]")
-    for z in r64["z"]:
-        axs[1, j].axhline(z, color=P.C["s8"], lw=0.4, ls=":")
-fig.colorbar(im, ax=axs, shrink=0.5, label="dB re pico mono (rango 30 dB)")
-P.save(fig, "D_rejilla64", out)
+# La rejilla de 64 puntos (P1) esta en exp_D_rejilla64.py, con separabilidad por direccion.
 
 # =============================================================== escena P2
 objs = []

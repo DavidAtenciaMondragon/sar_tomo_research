@@ -1,0 +1,4 @@
+enfoque,archivo,psi0_deg,N,potencia_media_dBm,delta_xy_media_cm,delta_z_media_cm,costo_medio
+Solo Rx (línea base),io\plan_vuelo\optimizacion_20260911_100959.mat,57.9803,268,-33.3055,670.0406,134.5950,6.330553
+Tx+Rx (ecuación radar),io\otimiza_tx\otimiza_tx_20261116_183409.mat,53.3934,254,-35.2949,27.5327,117.5673,4.422809
+Tx+Rx (transmitancia pura),io\otimiza_tx_brewster_puro\otimiza_tx_brewster_puro_20261116_183442.mat,60.5685,275,-36.7768,Inf,136.9384,0.005989

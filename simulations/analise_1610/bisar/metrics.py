@@ -208,3 +208,42 @@ def separability(grid, I, targets, tol_h=0.15, tol_z=0.5, dip_db=3.0):
     return {"frac_resolved": float(res.mean()), "loc_err_mean": float(np.mean(err)),
             "amp_spread_dB": float(20 * np.log10(amp.max() / max(amp.min(), 1e-300))),
             "resolved": res, "peaks": peaks, "amps": amp}
+
+
+def separability_axes(grid, I, targets, tol_h=0.15, tol_z=0.5, dip_db=3.0):
+    """Separabilidad de una rejilla 3D evaluada por direccion.
+
+    `separability` solo prueba los vecinos mas cercanos; en una rejilla con paso
+    horizontal menor que el vertical eso deja sin probar la direccion z. Aqui se prueban
+    por separado los vecinos horizontales (misma z, distancia horizontal minima) y los
+    verticales (misma x, y; distancia vertical minima). El error de localizacion se
+    separa en sus componentes horizontal y vertical."""
+    base = separability(grid, I, targets, tol_h, tol_z, dip_db)
+    A = np.abs(grid.cube(I))
+    from scipy.interpolate import RegularGridInterpolator
+    f = RegularGridInterpolator((grid.x, grid.y, grid.z), A, bounds_error=False, fill_value=0.0)
+    T = np.asarray(targets)
+    pk, amp = base["peaks"], base["amps"]
+
+    def dip_ok(i, j):
+        seg = pk[i][None] + np.linspace(0, 1, 61)[:, None] * (pk[j] - pk[i])[None]
+        return 20 * np.log10(f(seg).min() / min(amp[i], amp[j]) + 1e-300) <= -dip_db
+
+    same_z = np.isclose(T[:, None, 2], T[None, :, 2])
+    same_xy = np.all(np.isclose(T[:, None, :2], T[None, :, :2]), axis=2)
+    dh = np.linalg.norm(T[:, None, :2] - T[None, :, :2], axis=2)
+    dv = np.abs(T[:, None, 2] - T[None, :, 2])
+    res_h, res_v = [], []
+    for i in range(len(T)):
+        mh = same_z[i] & (dh[i] > 0)
+        mv = same_xy[i] & (dv[i] > 0)
+        nh = np.where(mh & (dh[i] <= dh[i][mh].min() * 1.01))[0]
+        nv = np.where(mv & (dv[i] <= dv[i][mv].min() * 1.01))[0]
+        res_h.append(all(dip_ok(i, j) for j in nh))
+        res_v.append(all(dip_ok(i, j) for j in nv))
+    d = pk - T
+    return {**base, "resolved_h": np.array(res_h), "resolved_v": np.array(res_v),
+            "frac_resolved_h": float(np.mean(res_h)), "frac_resolved_v": float(np.mean(res_v)),
+            "loc_err_h_mean": float(np.linalg.norm(d[:, :2], axis=1).mean()),
+            "loc_err_z_mean": float(np.abs(d[:, 2]).mean()),
+            "bias_z": d[:, 2]}

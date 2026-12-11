@@ -96,6 +96,11 @@
   },
   "upsample": 32,
   "semilla": 20261016,
+  "ventana_espectral": "rect",
+  "ventana_rango_m": [
+    -30.0,
+    60.0
+  ],
   "dphi_list": [
     0,
     15,

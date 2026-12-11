@@ -1,0 +1,357 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ok}{RGB}{0,110,60}
+\definecolor{pa}{RGB}{0,80,160}
+\definecolor{pend}{RGB}{170,90,0}
+\newcommand{\si}{\textcolor{ok}{\textbf{Hecho}}}
+\newcommand{\ya}{\textcolor{ok}{\textbf{Ya estaba}}}
+\newcommand{\pa}{\textcolor{pa}{\textbf{Parcial}}}
+\newcommand{\no}{\textcolor{pend}{\textbf{Pendiente}}}
+\newcommand{\bloq}{\textcolor{pend}{\textbf{Bloqueado}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\dB}{\,\mathrm{dB}}
+\newcommand{\ev}[1]{\textsf{\small[#1]}}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\setlist{itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.15}
+
+\title{Respuesta a las orientaciones de consolidación del 26/11/2026\\[2pt]
+\large Qué se corrigió en la tesis y qué queda pendiente}
+\author{David Atencia}
+\date{28 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\noindent Prof. Hugo:
+
+\medskip
+\noindent La tabla de la Sección~\ref{sec:tabla} resume, punto por punto, qué atendí de sus
+orientaciones del 26/11 y qué no. Las secciones, tablas y páginas citadas corresponden a la
+\textbf{versión del 28/11 de \texttt{dissertacao\_tomo\_sar.pdf} (136 pp.)}. Los anexos traen
+las entregas 1 y 4 de su Sección~9: la lista de frases corregidas, con la redacción anterior y la
+nueva (Anexo~\ref{app:frases}), y el plan de extensión de M3 a la hélice
+(Anexo~\ref{app:m3}). La entrega~2, la tabla comparativa de la sincronización, está en la propia
+tesis (Tab.~10.5).
+
+\medskip
+\noindent \textbf{En resumen:}
+\begin{itemize}
+  \item \textbf{Hechas:} todas las correcciones obligatorias de su Sección~3, salvo la
+        probabilidad de detección del punto 3.7. También el posicionamiento de originalidad de
+        M3 (4.2) y las dos referencias que pidió incorporar (6.1).
+  \item \textbf{Bloqueado:} lo que depende del sistema RADAZ, porque esa información todavía no
+        está disponible. Son la página de I/Q, clocks, LO, ADC y demás (entrega~3), la Tab.~11.1
+        con parámetros reales (entrega~5) y el programa experimental P0--P3.
+  \item \textbf{Pendiente:} el modelo de M3 en la hélice (4.3), la estadística ampliada del
+        sincronismo (4.4), la ampliación por bloques del estado del arte (6) y el índice
+        detallado de los dos artículos (entrega~6).
+\end{itemize}
+
+\noindent El control de las métricas de H1 (3.7) cambió un resultado.
+\begin{itemize}
+  \item A $90^\circ$, a $105^\circ$ y en la trayectoria barrida, la ganancia de lóbulos
+        sobrevive a una región de exclusión común: el ISLR baja de $4{,}4$ a $7{,}6$\,dB.
+  \item A $135^\circ$ no sobrevive: allí, la mejora aparente del ISLR venía del lóbulo
+        principal más ancho.
+\end{itemize}
+Lo agregué a la tesis como resultado negativo.
+
+%=====================================================================
+\section{Estado de cada orientación}
+\label{sec:tabla}
+
+\begin{longtable}{@{}L{0.8cm}L{3.1cm}L{2.0cm}L{9.4cm}@{}}
+\toprule
+§ & Orientación & Estado & Dónde y cómo \\
+\midrule\endhead
+\bottomrule\endfoot
+1--2 & Prioridades y principios congelados & \ya &
+  Los cinco principios coinciden con los de §1.4 (Tab.~1.2 y matriz de evidencia, Tab.~1.3). No
+  reabrí la potencia ni Brewster. \\
+\midrule
+3.1 & Receptor a la misma altura & \si &
+  Resumo, Abstract, §1.6, §3.7, §3.10, §12.1.2, Tab.~12.1, §12.2 y §12.3 (p.~9, 24--26, 94--99).
+  Usé la redacción que usted propuso. En §3.7 añadí que el Corolario~3.1 exige misma altura
+  \emph{y} mismo radio, con el contraejemplo $\kappa=1{,}3$ de la Tab.~3.1. Al revisar encontré
+  otro error del mismo tipo: §12.3 decía que el radio no mejora $\delta_z$, pero con
+  $\kappa=0{,}2$ mejora $1{,}7$\,\%, a costa de $\delta_{xy}$ un $50$\,\% peor. Lo corregí. \\
+\midrule
+3.2 & Límite vertical de 4,6\,\% & \si &
+  §1.6, §3.7, §3.10, §12.1.2, Tab.~12.1 y §12.2. La cota general es el resultado y el 4,6\,\%
+  queda como su valor ``para la geometría y el suelo de referencia''. El Resumo no citaba el
+  4,6\,\%. \\
+\midrule
+3.3 & Equivalencia de la potencia & \si &
+  Resumo, Abstract, §1.1, §1.6, §5.5, §12.1.1, Tab.~12.1 y §12.2, con su formulación
+  condicional. \\
+\midrule
+3.4 & ``Alvos reais'' & \si &
+  Título del Cap.~8 (``Alvos de Geometria Realista''), §9.7 y 17 pasajes más. La expresión
+  queda solo en el test decisivo de H2 (Tab.~1.2), que es experimental. \\
+\midrule
+3.5 & Afirmaciones absolutas del sincronismo & \si &
+  §1.6, Tab.~10.4, §10.5, §10.7, §12.1.5, Tab.~12.1 y §12.2. Ahora dicen ``en las cuatro clases de
+  oscilador y en el modelo de ruido considerados'', ``100\,\% de acierto en los 200 ensayos'' y
+  ``pérdida inferior a 0,02\,dB frente al reloj ideal con el mismo patrón de muestreo''. §10.5
+  declara cuántas realizaciones tiene cada barrido. El informe del 31/10 no lo modifiqué; queda
+  reemplazado por la versión consolidada del Cap.~10. \\
+\midrule
+3.6 & Significado del 1\,\% de los pulsos & \si &
+  §10.5 y leyenda de la Fig.~10.5 (p.~85). Separé los dos efectos con resultados que ya
+  existían, sin simular nada nuevo.
+  \begin{itemize}[leftmargin=*]
+    \item \emph{Sincronismo} (M3 frente al reloj ideal con el mismo subconjunto de pulsos):
+          menos de 0,02\,dB.
+    \item \emph{Muestreo} (subconjunto frente a la apertura completa): el PSLR sube 2--3\,dB con
+          escucha aleatoria del 1\,\% o en ráfagas.
+  \end{itemize}
+  El texto dice explícitamente que una imagen con el 1\,\% de las PRT no equivale a la de
+  apertura completa. \\
+\midrule
+3.7 & Métricas de H1 y posible favorecimiento de la fusión & \pa &
+  Nueva \textbf{§7.5} con la \textbf{Tab.~7.3} (p.~53--54), calculada con un script nuevo sobre el
+  blanco en el eje.
+  \begin{itemize}[leftmargin=*]
+    \item \emph{Región física común:} la ganancia se mantiene a $90^\circ$--$105^\circ$ y en la
+          trayectoria barrida (ISLR $-4{,}4$ a $-7{,}6$\,dB, contraste $+2{,}9$ a $+5{,}8$\,dB),
+          pero desaparece a $135^\circ$ (ISLR $-0{,}4$\,dB, contraste $0$).
+    \item \emph{Energía fuera de un radio fijo:} baja de 1,0 a 3,6\,dB en esos mismos casos y
+          sube 0,6\,dB a $135^\circ$.
+    \item \emph{Igual resolución:} el mono no puede degradarse coherentemente a la resolución
+          de la fusión. Su soporte horizontal es un anillo delgado, y la banda es del 12\,\%.
+          Por eso usé un promedio incoherente de su intensidad, y la fusión conserva la
+          ventaja.
+    \item \emph{Métricas de tarea:} separabilidad, localización y contraste multi-objeto ya
+          estaban (§7.6 y §8.5).
+  \end{itemize}
+  Lo propagué al Resumo, §1.6, §7.7, §10.7, §12.1.3, Tab.~12.1, §12.2 y §12.3 (nuevo resultado
+  negativo a $135^\circ$). §11.7 incorpora los cuatro controles como condición para aceptar
+  H1.
+
+  \emph{Falta} la probabilidad de detección a tasa de falsa alarma fija, que necesita la
+  estadística del clutter, y repetir los controles con alvos anisotrópicos. \\
+\midrule
+3.8 & Conclusiones y marcas de evidencia & \si &
+  La introducción del Cap.~12 dice ahora que ninguna afirmación tiene nivel \ev{E} y que H1--H3
+  siguen abiertas. Las contribuciones de §1.6 y §12.2 conservan sus marcas. \\
+\midrule
+3.9 & Ajustes editoriales & \si &
+  ``Sumário'' en lugar de ``Conteúdo''. Las referencias pasan a ir \emph{antes} de los
+  apéndices (orden ABNT) y tienen su propio encabezado. La tesis ya usaba solo M0--M3. Revisé
+  ``sempre'', ``nunca'', ``qualquer'', ``indistinguível'' y ``ótimo'': corregí los que eran
+  afirmaciones de resultado y dejé los que describen la arquitectura (el mono siempre
+  disponible), una regla metodológica o una proposición con hipótesis explícitas. \\
+\midrule
+4.1 & Preservar la cadena del sincronismo & \ya & §10.4--10.5. \\
+\midrule
+4.2 & Originalidad de M3 & \si &
+  Nueva \textbf{§10.5.1} con la \textbf{Tab.~10.5} (p.~86--87): López-Dekker 2008, Kanz et al.\
+  2025 y M3. La originalidad queda restringida a SAR pulsado de baja frecuencia, aplicación
+  subsuperficial, referencia de fase por ventana, asociación por \emph{stagger} y análisis en la
+  imagen. Contribución 10 (§1.6) y 7 (§12.2) reescritas. Dos filas nuevas en la matriz del
+  estado del arte (Tab.~1.1). \\
+\midrule
+4.3 & Efectos ausentes del modelo de M3 & \no &
+  Plan y orden de implementación en el Anexo~\ref{app:m3} (entrega~4). Cinco de los nueve
+  efectos se pueden simular ya; los otros cuatro necesitan datos del RADAZ. \\
+\midrule
+4.4 & Estadística mínima & \no &
+  Requiere nuevas corridas: al menos 100 realizaciones por punto y 1000 ensayos de asociación en
+  las transiciones. Por ahora la tesis declara la estadística actual (§10.5 y §12.4). Conviene
+  hacerlo junto con la hélice (4.3), no en el escenario circular. \\
+\midrule
+5 & Programa experimental P0--P3 & \bloq &
+  Depende del hardware y de la información del RADAZ. \\
+\midrule
+6 & Estado del arte por bloques & \pa &
+  Agregué las dos referencias de 6.1 (son 51 en total). Falta la ampliación por bloques (BiSAR
+  y multiestático, TomoSAR subsuperficial, camino directo y radar pasivo, relojes, UAV
+  coherentes, calibración, IEM/AIEM, métricas de fusión, incertidumbre); el plazo es el 15/12. \\
+\midrule
+6.1 & Referencias inmediatas & \pa &
+  Agregué Kanz et al., \emph{IEEE TRS} 2025 (doi 10.1109/TRS.2025.3593818) y López-Dekker et
+  al., \emph{IEEE TGRS} 2008. El artículo de TRS es un trabajo distinto del preprint de Ulm que
+  ya citaba la tesis (arXiv:2507.20792, sistema OFDM en banda L), así que mantuve ambos. No
+  encontré una versión publicada de ese preprint; queda por verificar, igual que la literatura
+  que citan esos trabajos. \\
+\midrule
+7 & Estrategia de los dos artículos & \si &
+  §1.8 y Tab.~F.1: A2 pasa a ser el artículo de sincronismo (TAES o TRS), y H2 entra solo si
+  la validación es convincente. A1 ya exigía los datos reales de H1. \\
+\midrule
+8 & Cronograma vinculante & \si & Registrado en el plan de trabajo. \\
+\midrule
+9.1 & Frases corregidas & \si & Anexo~\ref{app:frases}. \\
+9.2 & Tabla comparativa del sincronismo & \si & Tab.~10.5 de la tesis. \\
+9.3 & Página con información del RADAZ & \bloq & Información aún no disponible. \\
+9.4 & Plan de extensión de M3 a la hélice & \si & Anexo~\ref{app:m3}. \\
+9.5 & Tab.~11.1 con parámetros reales & \bloq & Depende del RADAZ. \\
+9.6 & Índice detallado de los dos artículos & \no &
+  La Tab.~F.1 ya asigna figuras y tablas a cada artículo; falta el índice con la contribución de
+  cada una. \\
+\end{longtable}
+
+%=====================================================================
+\appendix
+\section{Frases corregidas: redacción anterior y nueva (entrega 1)}
+\label{app:frases}
+
+{\small
+\noindent Entre paréntesis, el punto de sus orientaciones. La nueva §7.5 y el texto de
+§10.5.1 no se transcriben porque son secciones nuevas (Tabla de la Sección~\ref{sec:tabla}).
+
+\begin{longtable}{@{}L{1.9cm}L{6.6cm}L{7.2cm}@{}}
+\toprule
+Lugar & Antes & Ahora \\
+\midrule\endhead
+\bottomrule\endfoot
+Resumo (3.3) & recebida, quando promediada sobre a orientação desconhecida do alvo, é estatisticamente a mesma em qualquer posição biestática e na configuração monoestática. & recebida, quando promediada sobre a orientação desconhecida do alvo, não discrimina as geometrias monoestática e biestáticas nos modelos de alvo, polarização e distribuição de orientações considerados. \\
+\midrule
+Resumo (3.1) & $1,6$\,\%, e prova-se analiticamente que um receptor à mesma altura do transmissor nunca melhora a resolução a $-3\dB$. Nas simulações, separações & $1,6$\,\%, e prova-se analiticamente que, quando transmissor e receptor percorrem a mesma trajetória radial e vertical, diferindo apenas pela separação azimutal, o canal biestático não melhora a resolução a $-3\dB$. Nas simulações, separações \\
+\midrule
+Resumo (3.7) & eleva o contraste em até $5,5\dB$, à custa de um lóbulo principal $16$ a $30$\,\% mais largo. Com alvos condutores anisotrópicos & eleva o contraste em até $5,5\dB$, à custa de um lóbulo principal $16$ a $30$\,\% mais largo; o ganho de lóbulos se mantém quando as imagens são comparadas com a mesma região de exclusão, exceto a $135^\circ$. Com alvos condutores anisotrópicos \\
+\midrule
+Abstract (3.3) & power, averaged over the unknown target orientation, is statistically the same at every bistatic position and in the monostatic configuration. & power, averaged over the unknown target orientation, does not discriminate between the monostatic and bistatic geometries for the target models, polarizations and orientation distributions considered. \\
+\midrule
+Abstract (3.1) & within $1.6$\,\%, and they prove analytically that a receiver at the transmitter altitude never improves the $-3\dB$ resolution. & within $1.6$\,\%, and they prove analytically that, when transmitter and receiver follow the same radial and vertical trajectory and differ only in azimuthal separation, the bistatic channel does not improve the $-3\dB$ resolution. \\
+\midrule
+Abstract (3.7) & $16$--$30$\,\% wider main lobe. With anisotropic & $16$--$30$\,\% wider main lobe; the sidelobe gain persists when both images are compared with the same exclusion region, except at $135^\circ$. With anisotropic \\
+\midrule
+§1.1 (3.3) & considera a orientação desconhecida de alvos anisotrópicos, a potência média recebida é estatisticamente a mesma em qualquer posição biestática e na configuração monoestática. & considera a orientação desconhecida de alvos anisotrópicos, a potência média recebida não discrimina as geometrias monoestática e biestáticas nos modelos de alvo, polarização e distribuição de orientações considerados. \\
+\midrule
+§1.6 (3.1/3.2) & \ev{S}. Prova-se que um receptor à mesma altura do transmissor nunca melhora $\delta_{xy}$ nem $\delta_z$ e que o ganho vertical máximo de qualquer geometria biestática está limitado a $4,6$\,\% pela refração \ev{A}. & \ev{S}. Prova-se que, quando transmissor e receptor percorrem a mesma trajetória radial e vertical, diferindo apenas pela separação azimutal, o canal biestático não melhora a resolução a $-3\dB$; no caso particular de mesma altura e mesmo raio, $\delta_{xy}$ piora pelo fator $1/|\cos(\Delta\phi/2)|$ e $\delta_z$ permanece inalterada \ev{A}. Deriva-se ainda uma cota geral para o ganho vertical de qualquer geometria biestática, fixada pela refração; para a geometria e o solo de referência, ela corresponde a uma melhoria vertical máxima de $4,6$\,\% \ev{A}. \\
+\midrule
+§1.6 (3.3) & posicionamento do receptor (Capítulo~5). Três vias independentes indicam que a potência recebida não discrimina posições do receptor e & posicionamento do receptor (Capítulo~5). Três vias independentes indicam que, nos modelos de alvo, polarização e distribuição de orientações considerados, a potência recebida não discrimina posições do receptor e \\
+\midrule
+§1.6 (3.7) & constante de amostras isola o ganho geométrico, que nas simulações reduz o ISLR em até $7,7\dB$ e eleva o contraste em até $5,5\dB$ sem melhorar a resolução a $-3\dB$ \ev{S}. & constante de amostras isola o ganho geométrico, que nas simulações reduz o ISLR em até $7,7\dB$ e eleva o contraste em até $5,5\dB$ sem melhorar a resolução a $-3\dB$; o ganho se mantém com uma região de exclusão comum às imagens e com a energia fora de um raio fixo, exceto a $135^\circ$ \ev{S}. \\
+\midrule
+§1.6 (3.4) & $90^\circ$, sobrevive com alvos reais e, no modelo de superfície de primeira & $90^\circ$, sobrevive com os modelos de alvos anisotrópicos e, no modelo de superfície de primeira \\
+\midrule
+§1.6 (3.5/4.2) & $\bullet$ \textbf{Sincronização de um receptor passivo pelo sinal direto} (Capítulo~10). Num cenário simplificado, a fase portadora do sinal direto, usada como referência em cada janela, dispensa referência externa de tempo e produz imagens equivalentes às do relógio ideal com qualquer oscilador; identificam-se os requisitos de SNR do sinal direto, de \emph{stagger} de emissão e de navegação \ev{A}\,\ev{S}. & $\bullet$ \textbf{Sincronização de um SAR pulsado subsuperficial pelo sinal direto} (Capítulo~10). O uso do sinal direto como referência de tempo e de fase já foi demonstrado em BiSAR e em SAR multiestático com VANTs (Seção~10.5.1); a contribuição restringe-se à sua aplicação a um SAR pulsado de baixa frequência para imageamento subsuperficial, com referência de fase por janela, associação dos pulsos por \emph{stagger} e análise do efeito na imagem. Num cenário simplificado (órbita circular comum, espaço livre, refletores pontuais), nas quatro classes de oscilador e no modelo de ruído considerados, a perda de sincronismo é inferior a $0,02\dB$ em relação ao relógio ideal com o mesmo padrão de amostragem; identificam-se os requisitos de SNR do sinal direto, de \emph{stagger} de emissão e de navegação \ev{A}\,\ev{S}. A extensão à hélice e a validação no sistema real estão por fazer. \\
+\midrule
+§3.7 (3.2) & Para $\psi_T=53,2^\circ$ e $n=2$, a cota vertical é $1,046$: a refração concentra os raios no solo em torno da vertical ($\cos\theta_t\ge0,92$), e nenhuma posição do receptor pode melhorar o termo de banda em mais de $4,6$\,\%. & A cota é geral; o seu valor numérico depende da geometria e do solo. Para a geometria e o solo de referência ($\psi_T=53,2^\circ$ e $n=2$), ela vale $1,046$: a refração concentra os raios no solo em torno da vertical ($\cos\theta_t\ge0,92$), e a cota analítica corresponde a uma melhoria vertical máxima de $4,6$\,\% do termo de banda. Com incidências do transmissor ou índices diferentes, o valor deve ser recalculado pela expressão acima. \\
+\midrule
+§3.7 (3.1) & As condições das Proposições~3.1 e~3.2 são opostas & O Corolário exige mesma altura \emph{e} mesmo raio: à mesma altura, um raio maior eleva a incidência e melhora $\delta_{xy}$ (cerca de $4$\,\% com $\kappa=1,3$ na Tabela~3.1), à custa de $\delta_z$. As condições das Proposições~3.1 e~3.2 são opostas \\
+\midrule
+§3.10 (3.1/3.2) & mostram que a resolução não pode ser o objetivo do canal biestático: à mesma altura, ele piora a resolução horizontal como $1/|\cos(\Delta\phi/2)|$ e preserva a vertical; em qualquer geometria, o ganho vertical está limitado a poucos por cento pela refração. & mostram que a resolução não pode ser o objetivo do canal biestático: na mesma trajetória radial e vertical do transmissor, ele piora a resolução horizontal como $1/|\cos(\Delta\phi/2)|$ e preserva a vertical; mudar o raio ou a altura troca resolução horizontal por vertical; e o ganho vertical tem uma cota fixada pela refração, de $4,6$\,\% na geometria e no solo de referência. \\
+\midrule
+§5.5 (3.3) & é invariante à separação azimutal para alvos centrados e, promediada sobre a orientação desconhecida do alvo, é a mesma em qualquer geometria. O ângulo de & é invariante à separação azimutal para alvos centrados e, promediada sobre a orientação desconhecida do alvo, não discrimina as geometrias monoestática e biestáticas nos modelos de alvo, polarização e distribuição de orientações considerados. O ângulo de \\
+\midrule
+Tab. 8.1 (3.9) & fusão sempre pior: $\Delta V$ & fusão pior nos cinco alvos: $\Delta V$ \\
+\midrule
+§9.8 (3.9) & diametral deve ser evitada em qualquer modo de operação. & diametral deve ser evitada nos dois modos de operação considerados. \\
+\midrule
+Tab. 10.4 (3.5) & M2, retardo por janela \textbar{} $2\pi f_c\hat\delta_j$ \textbar{} $\approx-3\dB$ com qualquer oscilador M3, fase por janela \textbar{} fase portadora do direto \textbar{} $<0,02\dB$ com qualquer oscilador & M2, retardo por janela \textbar{} $2\pi f_c\hat\delta_j$ \textbar{} $\approx-3\dB$ nas quatro classes de oscilador M3, fase por janela \textbar{} fase portadora do direto \textbar{} $<0,02\dB$ nas quatro classes de oscilador \\
+\midrule
+Tab. 10.4 (3.5) & (perda de pico frente ao relógio ideal, SNR do direto de $30\dB$). & (perda de pico frente ao relógio ideal com o mesmo padrão de amostragem, SNR do direto de $30\dB$; quatro classes de oscilador: OCXO, TCXO, XO e XO de baixo custo). \\
+\midrule
+Fig. 10.5 (3.6) & janelas $J$. (d)~Escuta descontínua: perda por sincronização (barras; as de M3 são nulas) e variação do PSLR pela amostragem da abertura (linha). & janelas $J$. (d)~Escuta descontínua, com os dois efeitos separados: perda por sincronização frente ao relógio ideal com exatamente o mesmo subconjunto de pulsos (barras; as de M3 são inferiores a $0,02\dB$) e variação do PSLR pela amostragem da abertura frente à abertura completa (linha), que independe do sincronismo. \\
+\midrule
+§10.5 (3.5/3.6) & $\bullet$ M3 produz imagens equivalentes às do relógio ideal (perda inferior a $0,02\dB$, deslocamento inferior a $1\,$mm) com qualquer oscilador e com qualquer padrão de escuta, até $1$\,\% dos pulsos, desde que o sinal direto chegue com SNR acima de cerca de $20\dB$ e claramente acima dos ecos; \newline$\bullet$ com PRF fixa, as janelas não podem ser associadas aos pulsos; com \emph{stagger} de pelo menos $1\,\mu$s e oito janelas com sinal direto, a associação acerta sempre; & $\bullet$ nas quatro classes de oscilador e no modelo de ruído considerados, a perda de sincronismo de M3 é inferior a $0,02\dB$ (deslocamento inferior a $1\,$mm) em relação ao relógio ideal com o mesmo padrão de amostragem, desde que o sinal direto chegue com SNR acima de cerca de $20\dB$ e claramente acima dos ecos; \newline$\bullet$ a escuta descontínua tem dois efeitos, que devem ser separados. A perda por sincronismo, medida contra o relógio ideal com exatamente o mesmo subconjunto de pulsos, permanece inferior a $0,02\dB$ nos padrões testados, até $1$\,\% das PRT. A perda por amostragem da abertura, medida contra a abertura completa, não depende do sincronismo: com escuta periódica, os lóbulos na região de medida mudam menos de $0,5\dB$, mas surgem anéis espúrios fora dela; com escuta aleatória muito escassa ($1$\,\%) ou em rajadas curtas, o PSLR sobe de $2$ a $3\dB$. Uma imagem formada com $1$\,\% das PRT não equivale, portanto, à de abertura completa; \newline$\bullet$ com PRF fixa, as janelas não podem ser associadas aos pulsos; com \emph{stagger} de pelo menos $1\,\mu$s e oito janelas com sinal direto, a associação acertou em $100$\,\% dos $200$ ensaios realizados por ponto, o que não equivale a uma probabilidade unitária; \\
+\midrule
+§10.5 (4.4) & ditar o requisito de navegação. & ditar o requisito de navegação. As varreduras usaram de três a quatro realizações por ponto, e a associação, $200$ ensaios; esses números bastam para mostrar tendências, mas não sustentam afirmações universais. \\
+\midrule
+§10.5 (4.2) & um receptor sem referência externa pode atingir a coerência que a fusão exige nos termos de relógio, desde que grave o sinal direto e que o transmissor emita com \emph{stagger}; falta verificá-lo na geometria helicoidal, com refração e alvo enterrado, e acrescentar $H(f)$. & no cenário simplificado, um receptor sem referência externa pode atingir a coerência que a fusão exige nos termos de relógio, desde que grave o sinal direto e que o transmissor emita com \emph{stagger}; falta verificá-lo na geometria helicoidal, com refração e alvo enterrado, e acrescentar $H(f)$. \textit{[Sigue la nueva §10.5.1 con la Tab.~10.5.]} \\
+\midrule
+§10.7 (3.5) & separado, em órbita circular e espaço livre, a referência de fase por janela pelo sinal direto (M3) produziu imagens equivalentes às do relógio ideal com qualquer oscilador, desde que & separado, em órbita circular e espaço livre, a referência de fase por janela pelo sinal direto (M3) teve perda de sincronismo inferior a $0,02\dB$ frente ao relógio ideal com o mesmo padrão de amostragem, nas quatro classes de oscilador consideradas, desde que \\
+\midrule
+§10.7 (3.7) & $150^\circ$ --- reduz o ISLR em $7,7\dB$ e eleva o contraste em $5,5\dB$ frente ao monoestático, com custo de voo quase nulo e sem ganho de resolução. & $150^\circ$ --- reduz o ISLR em $7,7\dB$ e eleva o contraste em $5,5\dB$ frente ao monoestático, com custo de voo quase nulo e sem ganho de resolução; com o alvo no eixo, esse ganho se mantém quando as duas imagens excluem a mesma região física (Seção~7.5). \\
+\midrule
+§7.7 (3.7) & reduz o ISLR em $5,3\dB$, melhora o PSLR em até $5,2\dB$ e eleva o contraste em $4\dB$, com um lóbulo principal $16$ a $30$\,\% mais largo. Esse é o fundamento geométrico da hipótese H1. & reduz o ISLR em $5,3\dB$, melhora o PSLR em até $5,2\dB$ e eleva o contraste em $4\dB$, com um lóbulo principal $16$ a $30$\,\% mais largo. O ganho se mantém quando as duas imagens excluem a mesma região física e com a energia fora de um raio fixo; a $135^\circ$, ao contrário, a redução do ISLR resulta do alargamento do lóbulo (Seção~7.5). Esse é o fundamento geométrico da hipótese H1. \\
+\midrule
+§11.7 (3.7) & orçamento constante e se, conforme H3, a melhoria desaparecer quando a fase entre canais não for calibrada. & orçamento constante e se, conforme H3, a melhoria desaparecer quando a fase entre canais não for calibrada. Para que as métricas não favoreçam a fusão pelo alargamento do lóbulo principal (Seção~7.5), H1 é avaliada com quatro controles: (i)~a mesma região física de exclusão nas imagens monoestática, biestática e fundida; (ii)~a energia fora de um raio fixo em torno de cada alvo; (iii)~a comparação com o monoestático levado à mesma resolução da fusão; e (iv)~métricas orientadas à tarefa --- probabilidade de detecção a taxa de falso alarme fixa, contraste entre vários alvos, erro de localização e separabilidade. H1 só é aceita se a melhoria pareada exceder a incerteza entre repetições nessas métricas, e não apenas no ISLR calculado com a região própria de cada imagem. \\
+\midrule
+Cap. 12 (intro.) (3.8) & Capítulo~11. Cada afirmação leva a marca do seu nível de evidência (Tabela~1.4), e a Tabela~12.1 as resume. & Capítulo~11. Cada afirmação leva a marca do seu nível de evidência (Tabela~1.4), e a Tabela~12.1 as resume. Nenhuma afirmação deste capítulo tem, por enquanto, nível \ev{E}: as hipóteses H1, H2 e H3 permanecem abertas até a campanha experimental, e as conclusões abaixo são previsões analíticas e de simulação. \\
+\midrule
+§12.1.1 (3.3) & separação azimutal; e, promediada sobre a orientação desconhecida do alvo, é a mesma em qualquer geometria, com diferenças de $-0,37$ a $+0,21\dB$ & separação azimutal; e, promediada sobre a orientação desconhecida do alvo, não discrimina as geometrias nos modelos de alvo, polarização e distribuição de orientações considerados, com diferenças de $-0,37$ a $+0,21\dB$ \\
+\midrule
+§12.1.2 (3.1/3.2) & (Capítulo~3) \ev{S}. Delas decorre que um receptor à mesma altura do transmissor nunca melhora a resolução a $-3\dB$ e que o ganho vertical de qualquer geometria biestática está limitado a $4,6$\,\% pela refração \ev{A}. & (Capítulo~3) \ev{S}. Delas decorre que, quando transmissor e receptor percorrem a mesma trajetória radial e vertical, diferindo apenas pela separação azimutal, o canal biestático não melhora a resolução a $-3\dB$: no caso particular de mesma altura e mesmo raio, a resolução horizontal piora pelo fator $1/|\cos(\Delta\phi/2)|$ e a vertical permanece inalterada \ev{A}. Um receptor à mesma altura, mas em outro raio, troca resolução horizontal por vertical \ev{A}\,\ev{S}. O ganho vertical de qualquer geometria biestática tem uma cota analítica fixada pela refração; para a geometria e o solo de referência, ela corresponde a uma melhoria vertical máxima de $4,6$\,\% \ev{A}. \\
+\midrule
+§12.1.3 (3.7) & separabilidade de alvos próximos diminui. A localização não muda, e todo o ganho é geométrico \ev{S}. & separabilidade de alvos próximos diminui. A localização não muda, e todo o ganho é geométrico \ev{S}. Recalculadas com a mesma região física excluída nas duas imagens e com a energia fora de um raio fixo, as melhorias de lóbulos a $90^\circ$--$105^\circ$ e na separação varrida se mantêm, mas a de $135^\circ$ desaparece: ali, o ganho aparente de ISLR resultava do lóbulo principal mais largo \ev{S}. \\
+\midrule
+§12.1.5 (3.5) & (estratégia M3): a imagem é equivalente à do relógio ideal com qualquer oscilador, com SNR & (estratégia M3): nas quatro classes de oscilador e no modelo de ruído considerados, a perda de sincronismo é inferior a $0,02\dB$ frente ao relógio ideal com o mesmo padrão de amostragem, com SNR \\
+\midrule
+Tab. 12.1 (3.1/3.2) & Receptor à mesma altura não melhora a resolução a $-3\dB$ extbar{} H1 \textbar{} \ev{A}\,\ev{S} \textbar{} Não se afirma ganho de resolução. & Receptor na mesma trajetória radial e vertical do transmissor (só $\Delta\phi$ distinto) não melhora a resolução a $-3\dB$ extbar{} H1 \textbar{} \ev{A}\,\ev{S} \textbar{} Não se afirma ganho de resolução. Cota do ganho vertical fixada pela refração extbar{} H1 \textbar{} \ev{A} \textbar{} $4,6$\,\% na geometria e no solo de referência. \\
+\midrule
+Tab. 12.1 (3.7) & Fusão normalizada reduz ISLR/PSLR e eleva o contraste extbar{} H1 \textbar{} \ev{S} \textbar{} Alvo pontual; falta \ev{E}. & Fusão normalizada reduz ISLR/PSLR e eleva o contraste extbar{} H1 \textbar{} \ev{S} \textbar{} Alvo pontual; mantém-se com região de exclusão comum a $90^\circ$--$105^\circ$ e na varredura, não a $135^\circ$; falta \ev{E}. \\
+\midrule
+Tab. 12.1 (3.3) & A potência recebida não discrimina posições do receptor extbar{} --- \textbar{} \ev{A}\,\ev{S} \textbar{} Encerrada; não é retestada. & A potência recebida não discrimina posições do receptor (nos modelos considerados) extbar{} --- \textbar{} \ev{A}\,\ev{S} \textbar{} Encerrada; não é retestada. \\
+\midrule
+Tab. 12.1 (3.5) & Sinal direto com referência de fase por janela (M3) $\approx$ relógio ideal & Sinal direto com referência de fase por janela (M3): perda $<0,02\dB$ frente ao relógio ideal com a mesma amostragem \\
+\midrule
+§12.2 (3.1/3.2) & $1,6$\,\% em 34 geometrias, dentro e fora do eixo. As Proposições~3.1 e~3.2 estabelecem que um receptor à mesma altura nunca melhora a resolução a $-3\dB$ e que o ganho vertical de qualquer geometria biestática está limitado a $4,6$\,\% pela refração. & $1,6$\,\% em 34 geometrias, dentro e fora do eixo. As Proposições~3.1 e~3.2 e o Corolário~3.1 estabelecem que, quando transmissor e receptor percorrem a mesma trajetória radial e vertical, diferindo apenas pela separação azimutal, o canal biestático não melhora a resolução a $-3\dB$, e dão uma cota geral para o ganho vertical, que corresponde a $4,6$\,\% na geometria e no solo de referência. \\
+\midrule
+§12.2 (3.3) & da potência e equivalência estatística sob orientação aleatória --- mostram que a potência recebida não discrimina posições do receptor. & da potência e equivalência estatística sob orientação aleatória --- mostram que, nos modelos de alvo, polarização e distribuição de orientações considerados, a potência recebida não discrimina posições do receptor. \\
+\midrule
+§12.2 (3.7) & concêntricos cujos lóbulos de Bessel se cancelam parcialmente. & concêntricos cujos lóbulos de Bessel se cancelam parcialmente; o ganho de lóbulos se mantém com uma região de exclusão comum às imagens, exceto a $135^\circ$. \\
+\midrule
+§12.2 (3.5/4.2) & $\bullet$ \textbf{Sincronização pelo sinal direto} \ev{A}\,\ev{S}. A referência de fase por janela (M3) atinge os limites de Cramér--Rao e torna a imagem biestática equivalente à do relógio ideal com qualquer oscilador, sem GPS nem enlace de sincronização; & $\bullet$ \textbf{Sincronização de um SAR pulsado subsuperficial pelo sinal direto} \ev{A}\,\ev{S}. O sinal direto como referência de sincronização já foi usado em BiSAR e em SAR multiestático com VANTs (Tabela~10.5); a contribuição está na referência de fase por janela num radar pulsado de baixa frequência, na associação por \emph{stagger} e na análise do efeito na imagem. Num cenário simplificado, M3 atinge os limites de Cramér--Rao, e a perda de sincronismo é inferior a $0,02\dB$ frente ao relógio ideal com o mesmo padrão de amostragem, nas quatro classes de oscilador consideradas, sem GPS nem enlace de sincronização; \\
+\midrule
+§12.3 (3.1/3.7) & $\bullet$ A fusão não melhora a resolução a $-3\dB$ em nenhuma separação, e o receptor à mesma altura não acrescenta resolução vertical, nem pela separação nem pelo raio. & $\bullet$ A fusão não melhora a resolução a $-3\dB$ em nenhuma separação, e a separação azimutal não acrescenta resolução vertical; à mesma altura, mudar o raio do receptor só troca resolução horizontal por vertical ($\kappa=1,3$: $\delta_{xy}$ $4$\,\% melhor e $\delta_z$ $1,4$\,\% pior; $\kappa=0,2$: $\delta_z$ $1,7$\,\% melhor e $\delta_{xy}$ $50$\,\% pior). \newline$\bullet$ A $135^\circ$, a redução do ISLR da fusão resulta do alargamento do lóbulo principal e desaparece quando as imagens excluem a mesma região física. \\
+\midrule
+§12.4 (3.7/4.4) & $\bullet$ \textbf{Estatística.} O SCR na imagem foi estimado com duas a três realizações da superfície (dispersão de cerca de $\pm3\dB$); os ganhos do nulo VV superam com margem essa dispersão, mas as diferenças entre separações intermediárias não. & $\bullet$ \textbf{Estatística.} O SCR na imagem foi estimado com duas a três realizações da superfície (dispersão de cerca de $\pm3\dB$); os ganhos do nulo VV superam com margem essa dispersão, mas as diferenças entre separações intermediárias não. O estudo de sincronização usou de três a quatro realizações por ponto e $200$ ensaios de associação. \newline$\bullet$ \textbf{Métricas de tarefa.} A probabilidade de detecção a taxa de falso alarme fixa não foi simulada; os controles de forma da PSF (Seção~7.5) foram calculados apenas com o alvo no eixo. \\
+\midrule
+Caps.~1, 7--10, 12 (3.4) & ``alvos reais'' (18 pasajes más, incluidos el título del Cap.~8 y de §9.7) & ``alvos de geometria realista'' o ``modelos de alvos anisotrópicos''. Se mantiene solo en el teste decisivo de H2 (Tab.~1.2), que es experimental. \\
+\end{longtable}
+}
+
+%=====================================================================
+\section{Plan de extensión de M3 a la hélice real (entrega 4)}
+\label{app:m3}
+
+El orden va de lo que se puede simular ya y más puede cambiar la conclusión, a lo que necesita
+mediciones del RADAZ o de la bancada (P0). La estadística de 4.4 se aplica desde el paso~1: al
+menos 100 realizaciones por punto, mediana, percentiles, probabilidad de falla y 1000 ensayos de
+asociación en las transiciones, con intervalo de confianza.
+
+\begin{longtable}{@{}L{0.4cm}L{3.2cm}L{7.0cm}L{4.1cm}@{}}
+\toprule
+\# & Efecto & Cómo incorporarlo & Requiere \\
+\midrule\endhead
+\bottomrule\endfoot
+1 & Hélice real & Trayectoria seleccionada (unos 190\,s, $\Delta\phi$ de $60^\circ$ a $150^\circ$, radio
+  $0{,}85\,\rho_{Tx}$): deriva acumulada, SNR del directo, línea de base variable y asociación
+  con distancia Tx--Rx variable. & Simulación (motor de la tesis). \\
+2 & Refracción y alvo enterrado & Mismo modelo de propagación y retroproyección con refracción
+  de la tesis; el eco enterrado llega después y más débil que el directo. & Simulación. \\
+3 & Alvos anisotrópicos & Fase biestática compleja de los modelos de Óptica Física, que varía
+  con el aspecto y la polarización. & Simulación. \\
+4 & Clutter y multitrayecto & Retorno especular, superficie rugosa y reflexión del directo en
+  el suelo, que puede caer en los mismos retardos que los ecos. & Simulación. \\
+5 & Navegación & Errores RTK/IMU con espectro realista, brazos de palanca y centros de fase; el
+  directo confunde error geométrico con error de reloj. & Simulación; después, logs reales. \\
+6 & Antenas & Diagramas especificados o medidos; evaluar una antena de referencia separada, ya
+  que el Rx mira al Tx y a la escena en direcciones distintas. & Datos del RADAZ. \\
+7 & Rango dinámico & Potencia del directo frente a ecos enterrados, bits del ADC, saturación,
+  ruido y residuo tras cancelar el directo. & Datos del RADAZ y P0. \\
+8 & Fase dentro de la ventana & Ruido de fase intrapulso y diferencia entre LO y reloj de
+  muestreo: la fase del directo no corrige lo que ocurre entre su llegada y la del eco. &
+  Datos del RADAZ y P0. \\
+9 & Respuesta $H(f,t)$ & Respuesta relativa de las cadenas, deriva térmica y calibración en
+  frecuencia; M3 corrige el reloj, no las diferencias analógicas. & Medición en bancada (P0). \\
+\end{longtable}
+
+\noindent Los pasos 1 a 5 se pueden hacer ahora, y conviene hacerlos antes del 31/01 para llegar a
+P0 con el modelo listo. Los pasos 6 a 9 se completan con la información del RADAZ y las
+mediciones de bancada.
+
+\bigskip
+\noindent Saludos,\\
+David
+
+\end{document}

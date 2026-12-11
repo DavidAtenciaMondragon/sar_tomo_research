@@ -1,5 +1,5 @@
 {
-  "_descripcion": "Exp. E - Orientacion y robustez (Orientacoes §5.6): Monte Carlo POR ADQUISICION. En cada repeticion se sortea una rotacion uniforme en SO(3), se aplica al objeto durante toda la apertura y es la misma en los canales mono y bi. 200 orientaciones por objeto (depuracion) y 1000 para el cubo (ampliacion). Se usan 800 pulsos (muestreo angular suficiente para la ventana de +-1.2 m).",
+  "_descripcion": "Exp. E - Orientacion y robustez (Orientacoes §5.6): Monte Carlo POR ADQUISICION. En cada repeticion se sortea una rotacion uniforme en SO(3), se aplica al objeto durante toda la apertura y es la misma en los canales mono y bi. 1000 orientaciones por objeto (ampliacion del 28/11/2026; antes 200 y 1000 para el cubo). Semilla independiente por objeto: [semilla, indice del objeto]. Se usan 800 pulsos (muestreo angular suficiente para la ventana de +-1.2 m).",
   "c": 300000000.0,
   "fc": 425000000.0,
   "B": 50000000.0,
@@ -114,7 +114,7 @@
         0.5,
         0.3
       ],
-      "N": 200
+      "N": 1000
     },
     "cilindro": {
       "tipo": "cilindro",
@@ -122,7 +122,7 @@
         0.3,
         1.0
       ],
-      "N": 200
+      "N": 1000
     },
     "tubo": {
       "tipo": "tubo",
@@ -130,7 +130,7 @@
         0.15,
         2.0
       ],
-      "N": 200
+      "N": 1000
     }
   },
   "dphi_list": [

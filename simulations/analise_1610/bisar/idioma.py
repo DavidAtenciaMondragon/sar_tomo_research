@@ -11,7 +11,7 @@ import os
 import re
 
 import matplotlib.text as mtext
-from matplotlib.ticker import FixedFormatter
+from matplotlib.ticker import FixedFormatter, FuncFormatter
 
 # Frases: se aplican primero (las más largas antes)
 FRASES = [
@@ -77,7 +77,7 @@ PALAVRAS = {
     "separación": "separação", "acimutal": "azimutal", "soporte": "suporte",
     "dominio": "domínio", "naranja": "laranja", "union": "união",
     "volumen": "volume", "costo": "custo", "calidad": "qualidade",
-    "restriccion": "restrição", "geometría": "geometria", "familias": "famílias",
+    "restriccion": "restrição", "geometría": "geometria", "familias": "famílias", "familia": "família",
     "polarizacion": "polarização", "alineada": "alinhada",
     "orientacion": "orientação", "monoestatica": "monoestática",
     "monoestatico": "monoestático", "caja": "caixa", "cuartiles": "quartis",
@@ -168,6 +168,13 @@ def traduz_figura(fig):
             if isinstance(f, FixedFormatter):
                 f.seq = [traduz(x) for x in f.seq]
                 textos += list(f.seq)
+            elif isinstance(f, FuncFormatter) and not getattr(f, "_traduzido", False):
+                # matplotlib >= 3.5: set_*ticklabels(lista) crea un FuncFormatter, no un
+                # FixedFormatter; se envuelve para traducir cada rótulo al dibujar.
+                novo = FuncFormatter(lambda x, pos, _f=f: traduz(_f(x, pos)))
+                novo._traduzido = True
+                e.set_major_formatter(novo)
+                textos += [traduz(t.get_text()) for t in e.get_ticklabels()]
     log = os.environ.get("BISAR_LANG_LOG")
     if log:
         with open(log, "a", encoding="utf-8") as fh:

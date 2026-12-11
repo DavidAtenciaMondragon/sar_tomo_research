@@ -1,11 +1,11 @@
 {
-  "_descripcion": "Exp. E2 - Igual que el Exp. E pero con el Rx de polarizacion ALINEADA (pol = TMAL): el Tx transmite TM y el Rx (doble polarizacion) combina sus canales para recibir la componente del campo del Tx transversal a la direccion de recepcion. Motivo: en el Exp. E, con Rx TM co-polar, el canal bi a 90 deg cae ~20 dB en potencia media por desajuste geometrico de polarizacion (en el suelo los rayos son casi verticales y el vector TM es casi horizontal y radial).",
+  "_descripcion": "Exp. E2 - Igual que el Exp. E pero con el Rx de polarizacion ALINEADA (pol = TMAL): el Tx transmite TM y el Rx (doble polarizacion) combina sus canales para recibir la componente del campo del Tx transversal a la direccion de recepcion. Motivo: en el Exp. E, con Rx TM co-polar, el canal bi a 90 deg cae ~20 dB en potencia media por desajuste geometrico de polarizacion (en el suelo los rayos son casi verticales y el vector TM es casi horizontal y radial). 1000 orientaciones por objeto (28/11/2026).",
   "n_pulsos": 800,
   "objetos": {
     "cubo": {
       "tipo": "cubo",
       "dim": 1.0,
-      "N": 200
+      "N": 1000
     },
     "caja": {
       "tipo": "caja",
@@ -14,7 +14,7 @@
         0.5,
         0.3
       ],
-      "N": 200
+      "N": 1000
     },
     "cilindro": {
       "tipo": "cilindro",
@@ -22,7 +22,7 @@
         0.3,
         1.0
       ],
-      "N": 200
+      "N": 1000
     },
     "tubo": {
       "tipo": "tubo",
@@ -30,7 +30,7 @@
         0.15,
         2.0
       ],
-      "N": 200
+      "N": 1000
     }
   },
   "dphi_list": [

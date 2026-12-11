@@ -12,6 +12,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[portuguese]{babel}
+\addto\captionsportuguese{\renewcommand{\contentsname}{Sumário}}
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{geometry}
@@ -155,23 +156,23 @@ raio refratado incida na interface ar--solo no ângulo de Brewster maximizaria a
 potência recebida e, por consequência, a qualidade da imagem. Essa hipótese foi
 refutada em simulação: a transmitância de Brewster acrescenta cerca de $1\dB$ ao
 enlace, valor dominado pela perda geométrica de propagação, e a potência média
-recebida, quando promediada sobre a orientação desconhecida do alvo, é
-estatisticamente a mesma em qualquer posição biestática e na configuração
-monoestática. O ângulo de pseudo-Brewster de um solo com perdas é um mínimo
+recebida, quando promediada sobre a orientação desconhecida do alvo, não
+discrimina as geometrias monoestática e biestáticas nos modelos de alvo,
+polarização e distribuição de orientações considerados. O ângulo de pseudo-Brewster de um solo com perdas é um mínimo
 largo, porém raso, que só suprime a reflexão especular coerente, e esta só
 alcança o receptor na geometria diametral, inútil para imageamento.
 
 O ganho do canal biestático é geométrico e aparece na reconstrução. Derivam-se
 expressões fechadas da resolução tridimensional para geometrias Tx--Rx
 arbitrárias com refração, que reproduzem a imagem simulada com erro inferior a
-$1,6\,\%$, e prova-se analiticamente que um receptor à mesma altura do
-transmissor nunca melhora a resolução a $-3\dB$. Nas simulações, separações
+$1,6\,\%$, e prova-se analiticamente que, quando transmissor e receptor percorrem a mesma trajetória radial e vertical, diferindo apenas pela separação azimutal, o canal biestático não melhora a resolução a $-3\dB$. Nas simulações, separações
 azimutais entre $60^\circ$ e $150^\circ$ preenchem o disco horizontal do espaço
 de números de onda: a fusão coerente normalizada reduz a razão integrada de
 lóbulos laterais em até $7,7\dB$, o pico de lóbulo lateral em até $5,2\dB$ e
 eleva o contraste em até $5,5\dB$, à custa de um lóbulo principal $16$ a
-$30\,\%$ mais largo. Com alvos condutores anisotrópicos e orientação aleatória,
-a melhoria de contraste simulada (${+}1,8$ a ${+}2,7\dB$ em $90$ a $98\,\%$ das
+$30\,\%$ mais largo; o ganho de lóbulos se mantém quando as imagens são comparadas
+com a mesma região de exclusão, exceto a $135^\circ$. Com alvos condutores anisotrópicos e orientação aleatória,
+a melhoria de contraste simulada (${+}1,9$ a ${+}2,7\dB$ em $91$ a $99\,\%$ das
 orientações) só se mantém com um receptor de dupla polarização alinhado ao
 campo do transmissor; um receptor TM co-polar perde cerca de $20\dB$ a
 $90^\circ$ por descasamento geométrico de polarização. Identifica-se, ainda, um
@@ -220,8 +221,9 @@ would maximize the received power and hence the image quality. This hypothesis
 is refuted in simulation: the Brewster transmittance adds about $1\dB$ to the
 link, an amount dominated by geometric spreading loss, and the mean received
 power, averaged
-over the unknown target orientation, is statistically the same at every
-bistatic position and in the monostatic configuration. The pseudo-Brewster
+over the unknown target orientation, does not discriminate between the
+monostatic and bistatic geometries for the target models, polarizations and
+orientation distributions considered. The pseudo-Brewster
 angle of a lossy soil is a broad but shallow minimum that only suppresses the
 coherent specular reflection, which reaches the receiver only in the
 diametral geometry, useless for imaging.
@@ -229,14 +231,17 @@ diametral geometry, useless for imaging.
 The gain of the bistatic channel is geometric and appears in the
 reconstruction. Closed-form expressions of the 3D resolution are derived for
 arbitrary Tx--Rx geometries with refraction; they reproduce the simulated image
-within $1.6\,\%$, and they prove analytically that a receiver at the
-transmitter altitude never improves the $-3\dB$ resolution. In simulation,
+within $1.6\,\%$, and they prove analytically that, when transmitter and
+receiver follow the same radial and vertical trajectory and differ only in
+azimuthal separation, the bistatic channel does not improve the $-3\dB$
+resolution. In simulation,
 azimuthal separations between $60^\circ$ and $150^\circ$ fill the horizontal
 disk of the wavenumber domain: the normalized coherent fusion lowers the
 integrated sidelobe ratio by up to $7.7\dB$ and the peak sidelobe ratio by up
 to $5.2\dB$, and raises the contrast by up to $5.5\dB$, at the cost of a
-$16$--$30\,\%$ wider main lobe. With anisotropic conducting targets in random
-orientation, the simulated contrast gain ($+1.8$ to $+2.7\dB$ in $90$--$98\,\%$
+$16$--$30\,\%$ wider main lobe; the sidelobe gain persists when both images
+are compared with the same exclusion region, except at $135^\circ$. With anisotropic conducting targets in random
+orientation, the simulated contrast gain ($+1.9$ to $+2.7\dB$ in $91$--$99\,\%$
 of the orientations) holds only with a dual-polarized receiver aligned with the
 transmitter field; a co-polar TM receiver loses about $20\dB$ at $90^\circ$
 through a geometric polarization mismatch. A bistatic null of the vertically
@@ -391,8 +396,30 @@ introduz sincronização, erros de fase, resolução variante no espaço e
 geometrias degeneradas~\citar{horne2002}, \citar{willis1995}, \citar{krieger2006}, \citar{wu2025}.
 A miniaturização dos radares e a disponibilidade de VANTs com posicionamento
 centimétrico tornaram viáveis sistemas multiestáticos coerentes de baixo
-custo~\citar{grathwohl2023}, \citar{kanz2025}, o que coloca em primeiro plano a
+custo~\citar{grathwohl2023}, \citar{kanz2025}, \citar{kanz2025trs}, o que coloca em primeiro plano a
 pergunta de \emph{como} posicionar as plataformas.
+
+A literatura biestática que fundamenta esta tese organiza-se em cinco famílias.
+\emph{Geometria e resolução}: os fundamentos do SAR biestático aerotransportado e
+a resolução 3D em função da geometria completa, que não pode ser inferida da
+potência recebida~\citar{horne2002}, \citar{homer2005}, \citar{garza2010},
+\citar{chen2022}. \emph{Formação de imagem}: a formulação tomográfica do SAR
+biestático e os algoritmos de retroprojeção e de focalização em trajetórias
+curvas, nos quais o espaço de números de onda explica por que certas posições do
+receptor melhoram ou pioram a imagem~\citar{arikan1988}, \citar{ding2002},
+\citar{zhang2018}, \citar{wang2020}, \citar{sun2022}, \citar{zhao2025}.
+\emph{Tomografia e imageamento 3D}: a geometria biestática reduz a decorrelação e
+acrescenta informação de elevação, desde que a coerência entre passagens seja
+calibrada, e pode criar artefatos que a trajetória deve evitar~\citar{ge2019},
+\citar{chenz2024}, \citar{wu2025}, \citar{he2025}, \citar{andre2025}.
+\emph{Sistemas com VANTs}: demonstrações de SAR biestático e multiestático com
+enlace de sincronização, repetidor ou receptores coerentes, a mais próxima da
+arquitetura desta tese~\citar{liu2024}, \citar{grathwohl2023}, \citar{kanz2025}.
+\emph{Brewster e GPR}: o amortecimento de Brewster observado em imagens SAR e o
+efeito de duplo Brewster, que reduzem um mecanismo de reflexão sem aumentar o
+eco do alvo, e o GPR biestático aerotransportado de par fixo, antecedente
+subsuperficial mais próximo, mas sem abertura sintética~\citar{ouchi2017},
+\citar{ouchi2018}, \citar{thirion2018}, \citar{orfeo2019}.
 
 A Tabela~\ref{tab:intro_estado_arte} situa a tese frente aos trabalhos mais
 próximos em cinco eixos: geometria e plataforma, sensoriamento subsuperficial,
@@ -421,8 +448,10 @@ Trabalho & Geometria e plataforma & Subsolo & Sincronização & Fusão mono+bi &
  & Tomografia biestática orbital ou orbital--terrestre & não & do sistema & --- & sim \\
 \citar{krieger2006}, \citar{younis2006}
  & SAR bi e multiestático orbital & não & enlace de sincronização & --- & análise \\
-\citar{liu2024}, \citar{grathwohl2023}, \citar{kanz2025}
- & SAR biestático ou multiestático com VANTs & não & enlace bidirecional, repetidor ou receptores coerentes & --- & sim \\
+\citar{lopezdekker2008}
+ & BiSAR com transmissor orbital e receptor fixo & não & sinal direto em canal dedicado & --- & sim \\
+\citar{liu2024}, \citar{grathwohl2023}, \citar{kanz2025}, \citar{kanz2025trs}
+ & SAR biestático ou multiestático com VANTs & não & enlace bidirecional, repetidor ou receptores coerentes; sinal direto amostrado no receptor~\citar{kanz2025trs} & --- & sim \\
 \textbf{Esta tese}
  & Par de VANTs em hélice, receptor simultâneo & sim & sinal direto, referência de fase por janela \ev{S} & coerente normalizada & planejada (Cap.~\ref{cap:dados_reais}) \\
 \bottomrule
@@ -451,8 +480,8 @@ de potência aproxima o receptor do alvo em vez de buscar Brewster. Segundo,
 para um alvo sobre o eixo das hélices, a potência é rigorosamente invariante à
 separação azimutal entre transmissor e receptor. Terceiro, quando se
 considera a orientação desconhecida de alvos anisotrópicos, a potência média
-recebida é estatisticamente a mesma em qualquer posição biestática e na
-configuração monoestática. A posição do receptor não pode, portanto, ser
+recebida não discrimina as geometrias monoestática e biestáticas nos modelos de
+alvo, polarização e distribuição de orientações considerados. A posição do receptor não pode, portanto, ser
 escolhida pela potência.
 
 A pergunta foi então reformulada a partir de uma constatação de arquitetura:
@@ -483,13 +512,17 @@ fixa, projetada de antemão. O segundo transporta o receptor remoto, que
 registra o canal biestático do mesmo pulso. Os dois canais são coerentes entre
 si, de modo que podem ser combinados no domínio complexo após a formação de
 imagem por retroprojeção com refração. O produto científico é a comparação
-entre três imagens: monoestática, biestática e fundida.
+entre três imagens: monoestática, biestática e fundida. Duas configurações
+servem de referência: a monoestática (Ref2), sempre disponível, e a diametral
+(Ref1), com o receptor à mesma altura e no lado oposto do centro da cena. As
+demais separações são biestáticas intermediárias, e a fusão de uma delas com o
+canal monoestático é a configuração multiestática proposta.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{A_geometria.pdf}
-\caption{Geometria do sistema: transceptor (canal monoestático) em hélice
-cônica, receptor remoto na configuração diametral ($\Delta\phi=180^\circ$) e
+\caption{Geometria do sistema: transceptor (canal monoestático, Ref2) em hélice
+cônica, receptor remoto na configuração diametral (Ref1, $\Delta\phi=180^\circ$) e
 numa posição intermediária ($\Delta\phi=90^\circ$). À direita, o perfil radial
 comum das hélices e as linhas de incidência mínima, de pseudo-Brewster do solo
 de referência e máxima.}
@@ -705,9 +738,12 @@ evidência que as sustenta (Tabela~\ref{tab:intro_niveis}).
   $\delta_z$ são expressas em termos de dois fatores de abertura, $S$ e $q$,
   calculados a partir da geometria vista do alvo \ev{A}; as expressões
   reproduzem a imagem simulada com erro máximo de $1,6\,\%$ em 34 geometrias
-  \ev{S}. Prova-se que um receptor à mesma altura do transmissor nunca melhora
-  $\delta_{xy}$ nem $\delta_z$ e que o ganho vertical máximo de qualquer
-  geometria biestática está limitado a $4,6\,\%$ pela refração \ev{A}. Num solo
+  \ev{S}. Prova-se que, quando transmissor e receptor percorrem a mesma trajetória radial e vertical, diferindo apenas pela separação azimutal, o canal biestático não melhora a resolução a $-3\dB$; no caso particular de mesma
+  altura e mesmo raio, $\delta_{xy}$ piora pelo fator $1/|\cos(\Delta\phi/2)|$ e
+  $\delta_z$ permanece inalterada \ev{A}. Deriva-se ainda uma cota geral para o ganho
+  vertical de qualquer geometria biestática, fixada pela refração; para a geometria
+  e o solo de referência, ela corresponde a uma melhoria vertical máxima de
+  $4,6\,\%$ \ev{A}. Num solo
   estratificado, a resolução horizontal independe das camadas e a vertical
   depende apenas do índice da camada que contém o alvo
   (Capítulo~\ref{cap:multicamadas}) \ev{A}.
@@ -736,7 +772,8 @@ evidência que as sustenta (Tabela~\ref{tab:intro_niveis}).
 \begin{enumerate}[resume]
   \item \textbf{Refutação documentada do critério de Brewster para o
   posicionamento do receptor} (Capítulo~\ref{cap:potencia}). Três vias
-  independentes indicam que a potência recebida não discrimina posições do
+  independentes indicam que, nos modelos de alvo, polarização e distribuição de
+  orientações considerados, a potência recebida não discrimina posições do
   receptor e que o pseudo-Brewster só atua sobre a reflexão especular da
   geometria diametral \ev{A}\,\ev{S}.
 
@@ -744,7 +781,8 @@ evidência que as sustenta (Tabela~\ref{tab:intro_niveis}).
   (Capítulos~\ref{cap:modelo} e~\ref{cap:geometria}). A fusão a orçamento
   constante de amostras isola o ganho geométrico, que nas simulações reduz o
   ISLR em até $7,7\dB$ e eleva o contraste em até $5,5\dB$ sem melhorar a
-  resolução a $-3\dB$ \ev{S}.
+  resolução a $-3\dB$; o ganho se mantém com uma região de exclusão comum às
+  imagens e com a energia fora de um raio fixo, exceto a $135^\circ$ \ev{S}.
 
   \item \textbf{Regra de polarização do receptor remoto}
   (Capítulo~\ref{cap:alvos}). Com alvos anisotrópicos, o descasamento co-polar
@@ -754,7 +792,7 @@ evidência que as sustenta (Tabela~\ref{tab:intro_niveis}).
 
   \item \textbf{Ganho de relação alvo--clutter no nulo VV}
   (Capítulo~\ref{cap:superficie}). O nulo, ao contrário do nulo HH a
-  $90^\circ$, sobrevive com alvos reais e, no modelo de superfície de primeira
+  $90^\circ$, sobrevive com os modelos de alvos anisotrópicos e, no modelo de superfície de primeira
   ordem, eleva a relação alvo--clutter do canal biestático em $8$ a $20\dB$
   \ev{S}; o valor é uma cota otimista até ser verificado com um modelo de
   ordem superior e com dados reais.
@@ -766,12 +804,18 @@ evidência que as sustenta (Tabela~\ref{tab:intro_niveis}).
   cinemático quase nulo, e quantificam-se as tolerâncias de fase, relógio e
   posição \ev{S}.
 
-  \item \textbf{Sincronização de um receptor passivo pelo sinal direto}
-  (Capítulo~\ref{cap:trajetoria}). Num cenário simplificado, a fase portadora do
-  sinal direto, usada como referência em cada janela, dispensa referência externa
-  de tempo e produz imagens equivalentes às do relógio ideal com qualquer
-  oscilador; identificam-se os requisitos de SNR do sinal direto, de
-  \emph{stagger} de emissão e de navegação \ev{A}\,\ev{S}.
+  \item \textbf{Sincronização de um SAR pulsado subsuperficial pelo sinal direto}
+  (Capítulo~\ref{cap:trajetoria}). O uso do sinal direto como referência de tempo e
+  de fase já foi demonstrado em BiSAR e em SAR multiestático com VANTs
+  (Seção~\ref{sec:traj_direto_arte}); a contribuição restringe-se à sua aplicação a
+  um SAR pulsado de baixa frequência para imageamento subsuperficial, com referência
+  de fase por janela, associação dos pulsos por \emph{stagger} e análise do efeito na
+  imagem. Num cenário simplificado (órbita circular comum, espaço livre, refletores
+  pontuais), nas quatro classes de oscilador e no modelo de ruído considerados, a
+  perda de sincronismo é inferior a $0,02\dB$ em relação ao relógio ideal com o
+  mesmo padrão de amostragem; identificam-se os requisitos de SNR do sinal direto,
+  de \emph{stagger} de emissão e de navegação \ev{A}\,\ev{S}. A extensão à hélice e a
+  validação no sistema real estão por fazer.
 \end{enumerate}
 
 \paragraph{Contribuições experimentais.} A validação de H1 a H3 com dados
@@ -795,7 +839,7 @@ otimização por potência e resume as três evidências que a refutam. O
 \textbf{Capítulo~\ref{cap:modelo}} descreve o modelo de simulação coerente, a
 fusão normalizada, as métricas e a rastreabilidade dos resultados. Os
 \textbf{Capítulos~\ref{cap:geometria} a~\ref{cap:trajetoria}} apresentam os
-resultados: complementaridade geométrica, alvos reais e polarização, supressão
+resultados: complementaridade geométrica, alvos de geometria realista e polarização, supressão
 do retorno de superfície (H2) e projeto da trajetória com os requisitos de
 sincronização e a sincronização pelo sinal direto (H3). O
 \textbf{Capítulo~\ref{cap:dados_reais}} apresenta o projeto, a execução e a
@@ -816,9 +860,12 @@ IEEE; a correspondência com os capítulos está no Apêndice~\ref{app:pub}.
   subsurface UAV SAR tomography}, para o \textit{IEEE Transactions on Geoscience
   and Remote Sensing}: hipótese H1, com um conjunto de dados reais calibrado
   (manuscrito completo em 28/02/2027, submissão em 31/03/2027).
-  \item[A2.] \emph{Synchronization-aware bistatic clutter suppression}, para o
-  \textit{IEEE Transactions on Aerospace and Electronic Systems}: hipóteses H2 e
-  H3 (submissão em 30/06/2027).
+  \item[A2.] Sincronização de um BiSAR pulsado subsuperficial pela referência de fase
+  do sinal direto em cada janela, com associação por \emph{stagger} e validação no
+  sistema real, para o \textit{IEEE Transactions on Aerospace and Electronic
+  Systems} ou o \textit{IEEE Transactions on Radar Systems}: hipótese H3
+  (submissão em 30/06/2027). O nulo de clutter (H2) só entra no artigo se a
+  validação experimental for convincente; caso contrário, permanece na tese.
 \end{description}
 % TODO: atualizar com o estado de cada submissão.
 
@@ -896,7 +943,7 @@ Entre meios sem perdas, $r_{\text{TM}}$ anula-se num único ângulo, o ângulo d
 Brewster, $\theta_B=\arctan(n_2/n_1)$ ($63,43^\circ$ para $n_2=2$); na
 polarização TE não há zero para meios não magnéticos~\citar{bornwolf1999}. Em
 imagens SAR, o efeito aparece como \emph{redução} de um mecanismo de reflexão em
-VV~\citar{ouchi2017}, \citar{thirion2018}, e não como aumento da potência de um
+VV~\citar{ouchi2017}, \citar{ouchi2018}, \citar{thirion2018}, e não como aumento da potência de um
 alvo. Quando $\varepsilon''>0$, $r_{\text{TM}}$ não se anula para nenhum ângulo
 real: a reflectância passa por um mínimo não nulo no ângulo de
 \emph{pseudo-Brewster} $\theta_{pB}$, que se torna mais raso com as perdas e se
@@ -1141,7 +1188,10 @@ circular e espiral monoestático. No caso biestático, Homer et
 al.~\citar{homer2005} apresentam um arcabouço geral para a resolução 3D com
 transmissor, receptor e alvo não coplanares, e Garza e Qiao~\citar{garza2010}
 analisam a PSF de imagens biestáticas reconstruídas por retroprojeção filtrada.
-Wang et al.~\citar{wang2020} tratam a focalização com trajetória curva, e
+Chen et al.~\citar{chen2022} traduzem a dependência da resolução com a geometria
+em restrições de configuração para pares de plataformas aerotransportadas, isto
+é, numa envoltória de posições Tx--Rx que concilia a qualidade de imagem com o
+voo. Wang et al.~\citar{wang2020} tratam a focalização com trajetória curva, e
 Andre et al.~\citar{andre2025} analisam os artefatos de imagem multiestática 3D
 com duas trajetórias independentes. A Tabela~\ref{tab:intro_estado_arte} situa
 esses trabalhos no contexto mais amplo da tese.
@@ -1353,10 +1403,12 @@ banda é proporcional a $\bar q=Q(\psi_T)+Q(\psi_R)\le Q(\psi_T)+n$, contra
 $2Q(\psi_T)$ no monoestático.
 \end{proof}
 
-Para $\psi_T=53,2^\circ$ e $n=2$, a cota vertical é $1,046$: a refração
-concentra os raios no solo em torno da vertical ($\cos\theta_t\ge0,92$), e
-nenhuma posição do receptor pode melhorar o termo de banda em mais de
-$4,6\,\%$.
+A cota é geral; o seu valor numérico depende da geometria e do solo. Para a
+geometria e o solo de referência ($\psi_T=53,2^\circ$ e $n=2$), ela vale $1,046$: a
+refração concentra os raios no solo em torno da vertical ($\cos\theta_t\ge0,92$),
+e a cota analítica corresponde a uma melhoria vertical máxima de $4,6\,\%$ do termo
+de banda. Com incidências do transmissor ou índices diferentes, o valor deve ser
+recalculado pela expressão acima.
 
 \begin{corolario}[Receptor à mesma altura e no mesmo raio]
 \label{cor:mesma_altura}
@@ -1365,7 +1417,10 @@ $\delta_{xy}^{\text{bi}}=\delta_{xy}^{\text{mono}}/|\cos(\Delta\phi/2)|\ge\delta
 e $\delta_z^{\text{bi}}=\delta_z^{\text{mono}}$.
 \end{corolario}
 
-As condições das Proposições~\ref{prop:limite_xy} e~\ref{prop:limite_z} são
+O Corolário exige mesma altura \emph{e} mesmo raio: à mesma altura, um raio
+maior eleva a incidência e melhora $\delta_{xy}$ (cerca de $4\,\%$ com $\kappa=1,3$
+na Tabela~\ref{tab:res_verif}), à custa de $\delta_z$. As condições das
+Proposições~\ref{prop:limite_xy} e~\ref{prop:limite_z} são
 opostas --- $\psi_R>\psi_T$ para o plano horizontal e $\psi_R<\psi_T$ para o
 vertical --- e ambas requerem $\Delta\phi\approx0$, isto é, renunciar à
 diversidade angular que justifica o receptor remoto. A consequência é
@@ -1462,10 +1517,11 @@ As resoluções $\delta_x$, $\delta_y$ e $\delta_z$ de um SAR com refração, pa
 qualquer geometria Tx--Rx, são funções de dois fatores de abertura vistos do
 alvo: a média de $S$ fixa a resolução horizontal e as estatísticas de $q$ fixam
 a vertical. As expressões reproduzem a imagem com erro inferior a $1,6\,\%$ e
-mostram que a resolução não pode ser o objetivo do canal biestático: à mesma
-altura, ele piora a resolução horizontal como $1/|\cos(\Delta\phi/2)|$ e
-preserva a vertical; em qualquer geometria, o ganho vertical está limitado a
-poucos por cento pela refração. O valor do receptor remoto deve ser buscado na
+mostram que a resolução não pode ser o objetivo do canal biestático: na mesma
+trajetória radial e vertical do transmissor, ele piora a resolução horizontal como
+$1/|\cos(\Delta\phi/2)|$ e preserva a vertical; mudar o raio ou a altura troca
+resolução horizontal por vertical; e o ganho vertical tem uma cota fixada pela
+refração, de $4,6\,\%$ na geometria e no solo de referência. O valor do receptor remoto deve ser buscado na
 forma do suporte no espaço de números de onda, e não na sua extensão máxima.
 
 %%═══════════════════════════════════════════════════════════════════════════════
@@ -1912,7 +1968,7 @@ resolução tridimensional da imagem.
 Não se encontrou trabalho que combine tomografia SAR com geometria de aquisição
 guiada pelo ângulo de Brewster; os antecedentes mais próximos são o GPR
 biestático de par fixo~\citar{orfeo2019} e as observações do amortecimento de
-Brewster em imagens SAR monoestáticas~\citar{ouchi2017}, \citar{thirion2018}. Para
+Brewster em imagens SAR monoestáticas~\citar{ouchi2017}, \citar{ouchi2018}, \citar{thirion2018}. Para
 explorá-la, formulou-se uma otimização multiobjetivo que escolhe a posição do
 receptor ponderando o logaritmo da potência recebida e o do produto
 $\delta_{xy}\delta_z$; a formulação e o compromisso resultante estão no
@@ -2022,7 +2078,9 @@ especular da superfície num intervalo angular estreito.
 
 As três evidências convergem: a potência recebida depende sobretudo do alcance,
 é invariante à separação azimutal para alvos centrados e, promediada sobre a
-orientação desconhecida do alvo, é a mesma em qualquer geometria. O ângulo de
+orientação desconhecida do alvo, não discrimina as geometrias monoestática e
+biestáticas nos modelos de alvo, polarização e distribuição de orientações
+considerados. O ângulo de
 Brewster acrescenta cerca de $1\dB$ ao enlace e não determina a posição do
 receptor; a Hipótese~\ref{hip:brewster} está refutada em simulação \ev{A}\,\ev{S}.
 
@@ -2196,7 +2254,10 @@ PSLR, ISLR & Lóbulo principal definido pelo elipsoide com semieixos no primeiro
              entre a energia fora e dentro do lóbulo \\
 Contraste & Pico dividido pela potência média fora do lóbulo principal \\
 Localização & Distância entre o pico, refinado por ajuste parabólico, e a posição verdadeira \\
-Separabilidade & Fração de alvos com máximo local e queda de pelo menos $3\dB$ para cada vizinho \\
+Separabilidade & Fração de alvos com máximo local e queda de pelo menos $3\dB$ para cada vizinho,
+                 avaliada separadamente para os vizinhos horizontais e verticais em grades 3D \\
+Erro de amplitude & Dispersão, em dB, entre o maior e o menor pico de alvos de mesma RCS numa
+                    grade (razão máx./mín. das amplitudes) \\
 Suporte em $k$ & Área ocupada no plano $(k_x,k_y)$ (células de $0,25\,$rad/m) \\
 Condicionamento & Posto efetivo~\citar{roy2007} e coerência mútua da matriz de aquisição
                   linearizada $A_{iv}=e^{-\jj\vect K_i\cdot\vect r_v}$ sobre
@@ -2260,7 +2321,7 @@ Experimento & Conteúdo & Hipótese & Capítulo \\
 A & Configurações de referência e fusão & H1 & \ref{cap:geometria} \\
 B & Varredura de $\Delta\phi$ e resolução analítica & H1 & \ref{cap:resolucao}, \ref{cap:geometria} \\
 C, C2 & Pseudo-Brewster, nulos difusos, SCR & H2 & \ref{cap:superficie} \\
-D, D2, D3 & Biblioteca de alvos, separabilidade, receptor alinhado & H1 & \ref{cap:geometria}, \ref{cap:alvos} \\
+D, D2, D3 & Biblioteca de alvos, grade de 64 pontos, separabilidade, receptor alinhado & H1 & \ref{cap:geometria}, \ref{cap:alvos} \\
 E, E2 & Monte Carlo de orientação & H1 & \ref{cap:alvos} \\
 F, F2 & Trajetória, robustez e calibração de fase & H1, H3 & \ref{cap:trajetoria} \\
 Sinal direto & Sincronização sem referência externa & H3 & \ref{cap:trajetoria} \\
@@ -2302,7 +2363,8 @@ mais informação à imagem monoestática. Em todos os casos o receptor voa na m
 A configuração monoestática é a referência permanente, porque o transceptor a
 adquire sempre. A configuração diametral ($\Delta\phi=180^\circ$, mesma altura e
 mesmo raio) é a referência biestática extrema: aproximadamente especular e,
-em princípio, a de maior diversidade angular.
+em princípio, a de maior diversidade angular. Na notação da
+Seção~\ref{sec:intro_sistema}, são as configurações Ref2 e Ref1.
 
 \begin{figure}[H]
 \centering
@@ -2337,10 +2399,23 @@ Mono + bi $90^\circ$      & 0,182 & --- & 1,39 & 25,9 & $-9,9$ & 1,0 & 25,3 & 78
 \end{tabular}
 \end{table}
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{A_psf_cortes.pdf}
+\caption{Cortes da PSF pelo alvo em $x$, $y$ e $z$ para as configurações de
+referência: monoestática (Ref2), diametral (Ref1, $\Delta\phi=180^\circ$) e suas
+fusões completa ($2N$) e a orçamento constante ($N$, pontilhada, coincidente).
+Escala comum: pico monoestático em $0\dB$; linha tracejada: $-3\dB$.}
+\label{fig:geo_psf_ref}
+\end{figure}
+
 A configuração diametral reconstrói mal, como prevê o
 Capítulo~\ref{cap:resolucao}: conserva a resolução vertical ($1,39\,$m), mas perde
 toda a horizontal; o único foco lateral residual vem da curvatura da frente de
-onda ($\delta_x=17\,$m a $190\,$m de distância). Sua fusão com o canal
+onda ($\delta_x=17\,$m a $190\,$m de distância). Os cortes da
+Fig.~\ref{fig:geo_psf_ref} mostram onde o suporte se perde: em $x$ e em $y$, a
+resposta diametral é plana em toda a janela de $\pm1\,$m, enquanto em $z$ as
+três curvas coincidem. Sua fusão com o canal
 monoestático é \emph{pior} que o monoestático isolado: o canal diametral
 acrescenta um pedestal plano à PSF, eleva os lóbulos (PSLR de $-7,9$ para
 $-3,8\dB$; ISLR de $6,4$ para $11,9\dB$) e alarga o lóbulo principal em $49\,\%$.
@@ -2398,6 +2473,16 @@ fechada~\eqref{eq:dxy_eixo}.}
 (azul), fusão completa (verde) e fusão a orçamento constante (pontilhado,
 coincidente).}
 \label{fig:geo_lobulos}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{B_volumen_anisotropia.pdf}
+\caption{Volume do lóbulo a $-3\dB$ (em litros) e anisotropia 3D da PSF,
+$\sqrt{\lambda_{\max}/\lambda_{\min}}$, em função de $\Delta\phi$: monoestático
+(Ref2), canal biestático isolado e fusões completa e a orçamento constante
+(pontilhada, coincidente).}
+\label{fig:geo_vol_aniso}
 \end{figure}
 
 \begin{figure}[H]
@@ -2467,7 +2552,12 @@ Esse ganho tem um custo no lóbulo principal horizontal, que se alarga: $\delta_
 aumenta $16\,\%$ a $90^\circ$ e $30\,\%$ a $120^\circ$, e o volume, $35$ e $58\,\%$. A
 fusão não melhora, portanto, a resolução a $-3\dB$; melhora os lóbulos, o contraste
 e o condicionamento. A anisotropia 3D diminui ($8,9\to7,4$ a $90^\circ$) apenas
-porque o lóbulo horizontal se alarga. Para o alvo descentrado em
+porque o lóbulo horizontal se alarga (Fig.~\ref{fig:geo_vol_aniso}). No canal
+biestático isolado, o efeito é extremo: a anisotropia cai até $1,2$ a $165^\circ$,
+mas porque o lóbulo horizontal cresce até igualar o vertical, e o volume passa de
+$19$ para $1118\,$l. Uma PSF menos anisotrópica não é, por si só, uma PSF melhor;
+por isso a anisotropia não entra como objetivo na função de custo do
+Capítulo~\ref{cap:trajetoria}, e o volume entra como penalidade. Para o alvo descentrado em
 $(6;\,4;\,-2)\,$m, os resultados são os mesmos (diferenças inferiores a $0,3\dB$
 no PSLR): com duas voltas completas, a PSF é praticamente invariante na cena.
 
@@ -2487,6 +2577,51 @@ sem cancelamento; separações grandes produzem um anel interior tão pequeno qu
 o canal biestático se torna um pedestal. Varrer $\Delta\phi$ ao longo da
 abertura gera vários anéis e preenche o disco de forma mais uniforme, o que
 motiva a trajetória do Capítulo~\ref{cap:trajetoria}.
+
+\section{Controles das Métricas de Lóbulos}
+\label{sec:geo_controles}
+
+As métricas de lóbulos da Tabela~\ref{tab:metricas} excluem, em cada imagem, o seu
+próprio lóbulo principal, delimitado pelos primeiros nulos. Como a fusão alarga o
+lóbulo, parte da redução do ISLR poderia resultar apenas de uma região excluída
+maior. Para separar esse efeito, as métricas foram recalculadas para o alvo no eixo
+com três controles (Tabela~\ref{tab:geo_controles}): (i)~a mesma região física
+excluída nas duas imagens, o elipsoide de primeiros nulos da fusão; (ii)~a fração da
+energia fora de um elipsoide fixo, de semieixos $0,5$, $0,5$ e $1,5\,$m, que não
+depende da forma do lóbulo; e (iii)~a comparação com o monoestático levado à
+resolução horizontal da fusão.
+
+O terceiro controle exige um cuidado. O suporte horizontal do monoestático é um anel
+delgado --- a banda é de $12\,\%$ da portadora ---, e a convolução de $J_0$ com um
+núcleo isotrópico preserva a sua forma: uma apodização coerente praticamente não
+alarga o lóbulo monoestático (com um núcleo gaussiano de $0,15\,$m de desvio, a
+largura muda menos de $2\,\%$), e uma ponderação espectral o alarga no máximo cerca
+de $6\,\%$. Com os próprios dados, o monoestático não pode ser degradado
+coerentemente até a resolução da fusão. Como controle a igual resolução usou-se, por
+isso, a média incoerente da sua intensidade sobre uma célula gaussiana horizontal,
+ajustada para igualar $\delta_x$, o que equivale a integrar a energia na célula de
+resolução da fusão, como faria um detector.
+
+\input{tabla_controles_H1}
+
+A $90^\circ$, $105^\circ$ e na separação varrida, o ganho sobrevive aos três
+controles: com a região comum, o ISLR cai de $4,4$ a $7,6\dB$ e o contraste sobe de
+$2,9$ a $5,8\dB$; a energia fora do raio fixo diminui de $1,0$ a $3,6\dB$; e, frente
+ao monoestático suavizado, os ganhos de contraste são ainda maiores, porque a
+suavização alarga o lóbulo sem reduzir os lóbulos laterais. A $135^\circ$, ao
+contrário, o ganho de ISLR com a região própria ($-4,1\dB$) deve-se quase todo ao
+lóbulo principal mais largo: com a região comum restam $-0,4\dB$ de ISLR e de PSLR e
+nenhum ganho de contraste, e a energia fora do raio fixo aumenta $0,6\dB$. A
+$45^\circ$, os ganhos são pequenos em qualquer métrica \ev{S}. A melhoria de lóbulos a
+$90^\circ$--$105^\circ$ e na trajetória varrida não é, portanto, um artefato da
+definição da região principal; a de $135^\circ$ é.
+
+Esses controles tratam da forma da PSF. As métricas orientadas à tarefa ---
+separabilidade e erro de localização (Seção~\ref{sec:geo_separabilidade}) e
+contraste entre vários objetos (Seção~\ref{sec:alv_mascaramento}) --- mostram o
+outro lado do compromisso: a fusão piora a separação de alvos próximos. A
+probabilidade de detecção a taxa de falso alarme fixa exige a estatística do
+clutter e faz parte do protocolo experimental (Seção~\ref{sec:real_criterio}).
 
 \section{Separabilidade de Alvos Próximos}
 \label{sec:geo_separabilidade}
@@ -2530,6 +2665,68 @@ qualquer fusão, e a fusão a $90^\circ$--$135^\circ$ resolve de $2,7$ a $5,6$ v
 menos alvos a $s=0,30\,$m. Os lóbulos laterais mais baixos da fusão não
 compensam o alargamento quando os alvos estão próximos.
 
+A separabilidade em profundidade foi medida com uma grade de $64$ pontos
+isotrópicos: $4\times4$ pontos com espaçamento horizontal de $1\,$m em quatro
+profundidades ($z=-1$; $-2,5$; $-4$ e $-5,5\,$m, espaçamento vertical de
+$1,5\,$m), no solo sem perdas S0, para que a atenuação não mascare a dinâmica em
+profundidade. A separabilidade é avaliada por direção: cada ponto é comparado com
+seus vizinhos horizontais (mesma profundidade) e com seus vizinhos verticais
+(mesma posição horizontal), com o mesmo critério de queda de $3\dB$. Como
+referência, um ponto isolado em cada profundidade é localizado sem erro, com
+$\delta_z=1,36\,$m (Tabela~\ref{tab:geo_grade64} e Fig.~\ref{fig:geo_grade64}).
+
+\begin{table}[H]
+\centering\small
+\caption{Grade de $64$ pontos em quatro profundidades (solo S0): fração de
+pontos resolvidos dos vizinhos horizontais ($1\,$m) e verticais ($1,5\,$m), erro
+médio de localização horizontal e vertical e dispersão da amplitude dos picos.
+Fusões a orçamento constante.}
+\label{tab:geo_grade64}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Canal & Resolv. horiz. & Resolv. vert. & Erro horiz. & Erro vert. & Disp. ampl. \\
+      & [\%] & [\%] & [m] & [m] & [dB] \\
+\midrule
+Monoestático            & 100 & 0 & 0,03 & 0,34 & 2,3 \\
+Biestático $45^\circ$   & 100 & 0 & 0,03 & 0,42 & 3,4 \\
+Mono + bi $45^\circ$    & 100 & 0 & 0,03 & 0,38 & 2,4 \\
+Biestático $90^\circ$   & 100 & 0 & 0,06 & 0,33 & 8,3 \\
+Mono + bi $90^\circ$    & 100 & 0 & 0,03 & 0,34 & 2,1 \\
+Biestático $135^\circ$  & 100 & 0 & 0,15 & 0,45 & 4,5 \\
+Mono + bi $135^\circ$   & 100 & 0 & 0,03 & 0,40 & 5,5 \\
+Diametral               & 0   & 0 & --- & --- & --- \\
+Mono + diametral        & 0   & 0 & 0,03 & 0,39 & 0,5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{D_rejilla64.pdf}
+\caption{Grade de $64$ pontos em quatro profundidades (solo S0). Acima, projeção
+de máxima intensidade ao longo de $z$; abaixo, corte vertical em $y=0,5\,$m, com as
+profundidades verdadeiras (linhas pontilhadas) e as posições dos pontos ($+$).
+Mesma escala: pico monoestático em $0\dB$, faixa de $30\dB$.}
+\label{fig:geo_grade64}
+\end{figure}
+
+Na horizontal, com espaçamento de cerca de seis larguras de resolução, todos os
+canais separam todos os pontos, exceto a configuração diametral e sua fusão, e
+o erro horizontal fica no passo da grade ($4\,$cm). Na vertical, nenhum canal
+separa as camadas: o espaçamento de $1,5\,$m é apenas $1,1$ vez a largura
+vertical, e os lóbulos das quatro camadas fundem-se num único lóbulo alongado em
+$z$. Os picos são atraídos para o centro da pilha (no monoestático, $-0,23$ e
+$-0,40\,$m nas duas camadas superiores e $+0,50$ e $+0,25\,$m nas inferiores), e
+esse viés, inexistente com o ponto isolado, é todo o erro de localização. A
+fusão não altera esse quadro, como esperado: com o receptor à mesma altura do
+transmissor, a extensão em $k_z$ é a mesma em todos os canais
+(Seção~\ref{sec:geo_varredura}). A separabilidade volumétrica depende, portanto,
+da banda e da excursão de incidência, e não da separação azimutal. A dispersão
+da amplitude dos picos de alvos idênticos (erro de amplitude,
+Tabela~\ref{tab:metricas}) é de $2\,$dB no
+monoestático e na fusão a $90^\circ$, mas chega a $8\,$dB no canal biestático
+isolado a $90^\circ$ e a $5,5\,$dB na fusão a $135^\circ$.
+
 \section{Conclusões do Capítulo}
 \label{sec:geo_concl}
 
@@ -2539,17 +2736,21 @@ vertical não muda, como prevê o Capítulo~\ref{cap:resolucao}. Sua contribuiç
 na forma do suporte. Com $\Delta\phi\approx90^\circ$--$120^\circ$, o anel biestático
 preenche o disco do espaço de números de onda, e a fusão a orçamento constante
 reduz o ISLR em $5,3\dB$, melhora o PSLR em até $5,2\dB$ e eleva o contraste em
-$4\dB$, com um lóbulo principal $16$ a $30\,\%$ mais largo. Esse é o fundamento
-geométrico da hipótese H1.
+$4\dB$, com um lóbulo principal $16$ a $30\,\%$ mais largo. O ganho se mantém
+quando as duas imagens excluem a mesma região física e com a energia fora de um raio
+fixo; a $135^\circ$, ao contrário, a redução do ISLR resulta do alargamento do lóbulo
+(Seção~\ref{sec:geo_controles}). Esse é o fundamento geométrico da hipótese H1.
 
-Dois resultados negativos delimitam esse ganho: a configuração diametral piora a
-imagem monoestática, e a separação de alvos próximos, governada pelo lóbulo
-principal, é melhor no canal monoestático isolado. Todos os resultados deste
+Três resultados negativos delimitam esse ganho: a configuração diametral piora a
+imagem monoestática; a separação de alvos próximos, governada pelo lóbulo
+principal, é melhor no canal monoestático isolado; e nenhum canal separa camadas
+de alvos a $1,5\,$m em profundidade, porque a separação azimutal não altera a
+extensão em $k_z$. Todos os resultados deste
 capítulo foram obtidos com um espalhador isotrópico e escalar; o
-Capítulo~\ref{cap:alvos} examina se eles se mantêm com alvos reais.
+Capítulo~\ref{cap:alvos} examina se eles se mantêm com alvos de geometria realista.
 
 %%═══════════════════════════════════════════════════════════════════════════════
-\chapter{Alvos Reais: Anisotropia, Polarização e Orientação}
+\chapter{Alvos de Geometria Realista: Anisotropia, Polarização e Orientação}
 \label{cap:alvos}
 %%═══════════════════════════════════════════════════════════════════════════════
 
@@ -2609,11 +2810,28 @@ tubo inclinado & 90 & $-19,9$ & $+0,1$ & $+0,2$ & $-0,2$ & $+0,1$ & $-5,8$ & $+0
 cilindro inclinado & 90 & $-16,9$ & $+0,2$ & $-0,1$ & $-0,9$ & $+0,7$ & $-5,1$ & $+1,3$ \\
  & 135 & $-4,2$ & $+3,1$ & $+3,2$ & $+0,6$ & $-3,3$ & $-5,7$ & $-5,1$ \\
 \midrule
-todos & 180 & \multicolumn{7}{l}{fusão sempre pior: $\Delta V=+6$ a $+28\dB$, $\Delta$contraste $-8$ a $-17\dB$} \\
+todos & 180 & \multicolumn{7}{l}{fusão pior nos cinco alvos: $\Delta V=+3$ (ponto) a $+28\dB$, $\Delta$contraste $-8$ a $-17\dB$} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{D_fusion_vs_mono.pdf}
+\caption{Métricas da fusão a orçamento constante em relação à imagem
+monoestática, por alvo, para $\Delta\phi=45^\circ$, $90^\circ$, $135^\circ$ e
+$180^\circ$ (orientação nominal, receptor TM co-polar). Volume e PSLR
+negativos e contraste e energia na região do objeto positivos indicam melhora.}
+\label{fig:alv_fus_mono}
+\end{figure}
+
+A Fig.~\ref{fig:alv_fus_mono} estende a Tabela~\ref{tab:alv_nominal} a todas as
+classes de alvo e às separações de $45^\circ$ e $180^\circ$. A $45^\circ$, o canal
+biestático é quase um segundo canal monoestático: em todos os alvos, as
+diferenças ficam abaixo de $1\dB$ em volume, de $0,6\dB$ em PSLR e de $1,3\dB$ em
+contraste. A $180^\circ$, a fusão é pior em todos os alvos. Os valores absolutos
+dos três canais para os alvos P0 estão na Tabela~\ref{tab:app_p0}
+(Apêndice~\ref{app:p0}).
 Três observações decorrem da Tabela~\ref{tab:alv_nominal}. Primeiro, o ganho
 de lóbulos é próprio do espalhador isotrópico: somente o ponto, e parcialmente
 a esfera a $90^\circ$, o reproduz. Nos objetos com faces planas, a resposta é
@@ -2718,73 +2936,14 @@ A orientação de um alvo enterrado é, em geral, desconhecida. Num Monte Carlo
 \emph{por aquisição}, sorteia-se em cada repetição uma rotação uniforme em
 $SO(3)$, gerada por um quatérnion gaussiano normalizado~\citar{shoemake1992};
 a mesma rotação é aplicada ao alvo durante toda a abertura e nos dois canais
-(desenho pareado). Avaliaram-se cubo (1000 orientações), caixa, cilindro e tubo
-(200 cada), para $\Delta\phi\in\{45^\circ,90^\circ,135^\circ,180^\circ\}$, com
+(desenho pareado). Avaliaram-se cubo, caixa, cilindro e tubo, com 1000
+orientações cada, para $\Delta\phi\in\{45^\circ,90^\circ,135^\circ,180^\circ\}$, com
 800 pulsos e os dois receptores. As medianas e as probabilidades de melhoria
 foram estimadas com intervalos de confiança por \textit{bootstrap}~\citar{efron1993}.
 
-\begin{table}[H]
-\centering\small
-\caption{Monte Carlo em $SO(3)$ por aquisição com receptor TM co-polar: mediana
-de (fusão a orçamento constante $-$ monoestático) e probabilidade de melhoria
-$P_{\text{mel}}$.}
-\label{tab:alv_mc_tm}
-\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrr|rrrrrrrr@{}}
-\toprule
-Alvo & $\Delta\phi$ & $\bar P_{bi}/\bar P_{mono}$ & \multicolumn{2}{c}{$\Delta$SNR [dB]} & \multicolumn{2}{c}{$\Delta$Contr. [dB]} & \multicolumn{2}{c}{$\Delta$PSLR [dB]} & \multicolumn{2}{c}{$\Delta V$ [dB]} \\
- & & [dB] & med. & $P_{\text{mel}}$ & med. & $P_{\text{mel}}$ & med. & $P_{\text{mel}}$ & med. & $P_{\text{mel}}$ \\
-\midrule
-cubo & $45^\circ$ & $-2,6$ & $-1,4$ & $7\,\%$ & $+0,3$ & $81\,\%$ & $+0,00$ & $49\,\%$ & $+0,1$ & $38\,\%$ \\
-cubo & $90^\circ$ & $-20,2$ & $-5,7$ & $0\,\%$ & $+0,3$ & $78\,\%$ & $+0,02$ & $47\,\%$ & $+0,1$ & $39\,\%$ \\
-cubo & $135^\circ$ & $-3,8$ & $-4,4$ & $13\,\%$ & $-0,0$ & $48\,\%$ & $+0,07$ & $42\,\%$ & $+0,9$ & $43\,\%$ \\
-cubo & $180^\circ$ & $-0,0$ & $-2,9$ & $31\,\%$ & $-2,8$ & $10\,\%$ & $+0,11$ & $34\,\%$ & $-0,4$ & $53\,\%$ \\
-\midrule
-caixa & $45^\circ$ & $-2,4$ & $-1,2$ & $2\,\%$ & $+0,4$ & $98\,\%$ & $-0,06$ & $71\,\%$ & $+0,1$ & $33\,\%$ \\
-caixa & $90^\circ$ & $-19,8$ & $-5,4$ & $0\,\%$ & $+0,6$ & $91\,\%$ & $-0,00$ & $52\,\%$ & $+0,1$ & $40\,\%$ \\
-caixa & $135^\circ$ & $-5,2$ & $-4,8$ & $10\,\%$ & $-0,5$ & $37\,\%$ & $+0,06$ & $46\,\%$ & $+0,6$ & $44\,\%$ \\
-caixa & $180^\circ$ & $-2,9$ & $-2,4$ & $28\,\%$ & $-5,2$ & $3\,\%$ & $+0,19$ & $34\,\%$ & $+0,7$ & $43\,\%$ \\
-\midrule
-cilindro & $45^\circ$ & $-2,6$ & $-1,1$ & $0\,\%$ & $+0,5$ & $100\,\%$ & $-0,00$ & $50\,\%$ & $+0,2$ & $25\,\%$ \\
-cilindro & $90^\circ$ & $-20,3$ & $-5,5$ & $0\,\%$ & $+0,6$ & $99\,\%$ & $-0,06$ & $66\,\%$ & $+0,1$ & $30\,\%$ \\
-cilindro & $135^\circ$ & $-3,1$ & $-5,1$ & $7\,\%$ & $-1,3$ & $21\,\%$ & $+0,48$ & $26\,\%$ & $+3,5$ & $22\,\%$ \\
-cilindro & $180^\circ$ & $+0,9$ & $-1,6$ & $28\,\%$ & $-7,2$ & $0\,\%$ & $+0,74$ & $19\,\%$ & $+4,4$ & $26\,\%$ \\
-\midrule
-tubo & $45^\circ$ & $-2,4$ & $-1,1$ & $3\,\%$ & $+0,4$ & $96\,\%$ & $-0,00$ & $50\,\%$ & $+0,2$ & $11\,\%$ \\
-tubo & $90^\circ$ & $-19,5$ & $-5,4$ & $0\,\%$ & $+0,6$ & $94\,\%$ & $+0,02$ & $46\,\%$ & $+0,1$ & $23\,\%$ \\
-tubo & $135^\circ$ & $-3,7$ & $-5,6$ & $16\,\%$ & $-2,0$ & $28\,\%$ & $+0,42$ & $27\,\%$ & $+2,3$ & $24\,\%$ \\
-tubo & $180^\circ$ & $-0,1$ & $-2,6$ & $26\,\%$ & $-7,9$ & $0\,\%$ & $+0,51$ & $22\,\%$ & $+4,5$ & $31\,\%$ \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\input{tabla_mc_tm}
 
-\begin{table}[H]
-\centering\small
-\caption{Monte Carlo em $SO(3)$ por aquisição com receptor alinhado de dupla
-polarização (200 orientações por alvo).}
-\label{tab:alv_mc_al}
-\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrr|rrrrrrrr@{}}
-\toprule
-Alvo & $\Delta\phi$ & $\bar P_{bi}/\bar P_{mono}$ & \multicolumn{2}{c}{$\Delta$SNR [dB]} & \multicolumn{2}{c}{$\Delta$Contr. [dB]} & \multicolumn{2}{c}{$\Delta$PSLR [dB]} & \multicolumn{2}{c}{$\Delta V$ [dB]} \\
- & & [dB] & med. & $P_{\text{mel}}$ & med. & $P_{\text{mel}}$ & med. & $P_{\text{mel}}$ & med. & $P_{\text{mel}}$ \\
-\midrule
-cubo & $45^\circ$ & $-0,5$ & $-0,5$ & $25\,\%$ & $+0,3$ & $80\,\%$ & $+0,02$ & $46\,\%$ & $+0,2$ & $35\,\%$ \\
-cubo & $90^\circ$ & $-1,4$ & $-2,1$ & $24\,\%$ & $\mathbf{+1,8}$ & $\mathbf{90\,\%}$ & $-0,05$ & $53\,\%$ & $+0,8$ & $33\,\%$ \\
-cubo & $135^\circ$ & $-0,5$ & $-2,9$ & $30\,\%$ & $+1,2$ & $78\,\%$ & $-0,06$ & $59\,\%$ & $+0,8$ & $40\,\%$ \\
-\midrule
-caixa & $45^\circ$ & $-0,6$ & $-0,4$ & $22\,\%$ & $+0,5$ & $94\,\%$ & $-0,04$ & $62\,\%$ & $+0,1$ & $28\,\%$ \\
-caixa & $90^\circ$ & $-1,6$ & $-1,5$ & $20\,\%$ & $\mathbf{+2,6}$ & $\mathbf{98\,\%}$ & $-0,28$ & $70\,\%$ & $+0,6$ & $30\,\%$ \\
-caixa & $135^\circ$ & $-1,0$ & $-2,7$ & $21\,\%$ & $+1,0$ & $84\,\%$ & $-0,36$ & $70\,\%$ & $+0,7$ & $33\,\%$ \\
-\midrule
-cilindro & $45^\circ$ & $-0,5$ & $-0,2$ & $29\,\%$ & $+0,5$ & $100\,\%$ & $-0,02$ & $57\,\%$ & $+0,2$ & $24\,\%$ \\
-cilindro & $90^\circ$ & $-1,6$ & $-0,9$ & $30\,\%$ & $\mathbf{+2,7}$ & $\mathbf{96\,\%}$ & $-0,39$ & $66\,\%$ & $+0,8$ & $23\,\%$ \\
-cilindro & $135^\circ$ & $-1,6$ & $-1,8$ & $26\,\%$ & $+0,9$ & $80\,\%$ & $-0,59$ & $76\,\%$ & $+1,4$ & $24\,\%$ \\
-\midrule
-tubo & $45^\circ$ & $-0,5$ & $-0,3$ & $36\,\%$ & $+0,5$ & $98\,\%$ & $-0,04$ & $64\,\%$ & $+0,3$ & $15\,\%$ \\
-tubo & $90^\circ$ & $-1,0$ & $-1,1$ & $39\,\%$ & $\mathbf{+2,6}$ & $\mathbf{98\,\%}$ & $-0,08$ & $65\,\%$ & $+1,0$ & $10\,\%$ \\
-tubo & $135^\circ$ & $-0,0$ & $-1,6$ & $35\,\%$ & $+1,0$ & $92\,\%$ & $-0,07$ & $58\,\%$ & $+1,5$ & $18\,\%$ \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\input{tabla_mc_al}
 
 \begin{figure}[H]
 \centering
@@ -2796,25 +2955,26 @@ melhoria.}
 \end{figure}
 
 A potência serve de controle. Com orientação aleatória, a potência média do
-canal biestático a $180^\circ$ é a mesma do monoestático ($-2,9$ a $+0,9\dB$
+canal biestático a $180^\circ$ é a mesma do monoestático ($-0,4$ a $+0,5\dB$
 conforme o alvo), como no Capítulo~\ref{cap:potencia}. Com receptor co-polar,
-cai cerca de $20\dB$ a $90^\circ$ e de $2,4$ a $5,2\dB$ a $45^\circ$ e $135^\circ$,
+cai cerca de $20\dB$ a $90^\circ$ e de $2,5$ a $3,8\dB$ a $45^\circ$ e $135^\circ$,
 aproximadamente como $\cos^2\Delta\phi$ --- o descasamento da
-Proposição~\ref{prop:descasamento}. Com o receptor alinhado, fica entre $0$ e
-$-1,6\dB$ do monoestático em todas as separações.
+Proposição~\ref{prop:descasamento}. Com o receptor alinhado, fica entre $-0,4$ e
+$-1,7\dB$ do monoestático em todas as separações.
 
 Com o receptor co-polar, a $45^\circ$--$90^\circ$ a fusão ganha um contraste
-pequeno, porém sistemático ($+0,3$ a $+0,6\dB$, com melhoria em $78$ a $100\,\%$ das
-aquisições), e perde de $1,1$ a $5,7\dB$ de SNR. A $135^\circ$--$180^\circ$, piora o
-contraste (até $-7,9\dB$) e o volume.
+pequeno, porém sistemático ($+0,3$ a $+0,6\dB$, com melhoria em $78$ a $98\,\%$ das
+aquisições), e perde de $1,2$ a $5,7\dB$ de SNR. A $135^\circ$--$180^\circ$, piora o
+contraste (até $-9,5\dB$) e o volume.
 
-Com o receptor alinhado, a $90^\circ$ o contraste melhora $1,8$ a $2,7\dB$
-com probabilidade de $90$ a $98\,\%$ nos quatro alvos; o PSLR melhora ligeiramente
-(mediana de $-0,05$ a $-0,39\dB$, $53$ a $70\,\%$), a perda de SNR cai para $0,9$ a
-$2,1\dB$ e a energia na região do objeto aumenta. O preço é um lóbulo $0,6$ a
+Com o receptor alinhado, a $90^\circ$ o contraste melhora $1,9$ a $2,7\dB$
+com probabilidade de $91$ a $99\,\%$ nos quatro alvos; o PSLR melhora ligeiramente
+(mediana de $-0,04$ a $-0,28\dB$, $55$ a $72\,\%$), a perda de SNR cai para $0,8$ a
+$2,1\dB$ e a energia na região do objeto aumenta. O preço é um lóbulo $0,5$ a
 $1,0\dB$ mais volumoso. A $135^\circ$, o ganho de contraste reduz-se a $0,9$ a
-$1,2\dB$. Em nenhum caso a resolução ou a localização melhoram (medianas de
-diferença inferiores a $1\,$cm).
+$1,2\dB$. Em nenhum caso a resolução ou a localização melhoram: a $90^\circ$, a
+largura $\delta_x$ aumenta de $2$ a $2,5\,$cm, e $\delta_z$ e o erro de localização
+variam no máximo $1,1\,$cm (medianas).
 
 \section{Mascaramento em Cenas com Vários Objetos}
 \label{sec:alv_mascaramento}
@@ -2833,21 +2993,21 @@ monoestática e o tubo fica $18,1\dB$ abaixo, sob os lóbulos dos demais objetos
 dinâmica entre objetos reduz-se de $18,1$ para $7,9\dB$, e o objeto mais fraco
 melhora $10,1\dB$ em relação aos lóbulos ($-7,4\dB$). A diversidade de aspecto do
 canal biestático reduz o mascaramento entre objetos de RCS muito distintas; é o
-benefício de complementaridade mais nítido observado com alvos reais. A
+benefício de complementaridade mais nítido observado com os alvos de geometria realista. A
 $90^\circ$, a fusão com receptor co-polar não altera a cena ($-17,7\dB$).
 
 \section{Conclusões do Capítulo}
 \label{sec:alv_concl}
 
-Com alvos reais, a fusão só melhora a imagem quando o canal biestático chega com
+Com alvos de geometria realista, a fusão só melhora a imagem quando o canal biestático chega com
 potência comparável à do monoestático. O ganho de lóbulos observado com o
 espalhador isotrópico não se reproduz em objetos com faces planas, cuja resposta é
 dominada por reflexões especulares, e um receptor TM co-polar perde cerca de
 $20\dB$ a $90^\circ$ por descasamento geométrico de polarização
 (Proposição~\ref{prop:descasamento}). Com um receptor alinhado de dupla
 polarização, o canal biestático recupera de $13$ a $28\dB$, e a melhoria de
-contraste torna-se sistemática sob orientação aleatória ($+1,8$ a $+2,7\dB$ em $90$
-a $98\,\%$ das orientações a $90^\circ$). A diversidade de aspecto reduz ainda em
+contraste torna-se sistemática sob orientação aleatória ($+1,9$ a $+2,7\dB$ em $91$
+a $99\,\%$ das orientações a $90^\circ$). A diversidade de aspecto reduz ainda em
 cerca de $10\dB$ o mascaramento entre objetos de RCS muito distintas. Em nenhum caso
 a resolução ou a localização melhoram.
 
@@ -3096,7 +3256,7 @@ importasse: em retroespalhamento, o difuso VV é maior que o HH. A quarta é que
 o alvo pontual, o canal biestático TE a $90^\circ$ é o melhor em todas as linhas,
 pelo nulo HH; em TM, um canal a $135^\circ$ é o melhor em sete de dez linhas. A
 Seção~\ref{sec:sup_alvos_reais} mostra que apenas a segunda conclusão sobrevive
-com alvos reais.
+com os modelos de alvos anisotrópicos.
 
 \subsection{Família de Trajetória e Sensibilidade}
 
@@ -3111,11 +3271,22 @@ vaza mais energia da superfície para o alvo. A órbita que impõe o
 pseudo-Brewster é, portanto, pior também em SCR, a métrica para a qual foi
 proposta.
 
-Quanto ao erro angular, em S1, na órbita de incidência constante,
-erros de até $\pm5^\circ$ alteram o SCR do monoestático, do biestático e da fusão em
-cerca de $\pm3\dB$, sem tendência e da ordem da dispersão entre realizações; só a
-configuração diametral cai ao afastar-se de $\theta_{pB}$ (até $15\dB$ com
-$\pm5^\circ$). Fora da diametral, o SCR é robusto ao erro angular \emph{porque não
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{C_scr_error_angular.pdf}
+\caption{SCR na imagem em função do erro de incidência em relação a
+$\theta_{pB}$, na família de incidência constante (S1, $s=2\,$cm, três
+realizações), em TM e TE: monoestático, biestático a $135^\circ$, diametral
+($180^\circ$, Ref1) e fusão a $135^\circ$.}
+\label{fig:sup_scr_erro}
+\end{figure}
+
+Quanto ao erro angular (Fig.~\ref{fig:sup_scr_erro}), em S1, na órbita de
+incidência constante, erros de até $\pm5^\circ$ alteram o SCR do monoestático, do
+biestático e da fusão em cerca de $\pm3\dB$, sem tendência e da ordem da
+dispersão entre realizações; só a configuração diametral em TM cai ao
+afastar-se de $\theta_{pB}$ (de $-41,5$ para $-53$ e $-56\dB$ com $\mp5^\circ$),
+e mesmo no mínimo continua $44\dB$ abaixo do monoestático. Fora da diametral, o SCR é robusto ao erro angular \emph{porque não
 depende de Brewster}. No solo sem perdas, a diametral alcança $61\dB$ em
 $\theta_{pB}$ exato e cai para $-12\dB$ com $\pm2^\circ$.
 
@@ -3156,11 +3327,11 @@ hélice), o ISLR sobe $1,2$ a $1,8\dB$, o contraste cai $0,5$ a $1,2\dB$ e o SCR
 cai $0,6$ a $2,2\dB$. A restrição obriga ainda a baixar a plataforma a cerca de
 $85\,$m. O custo em imagem é pequeno, mas o benefício é nulo.
 
-\section{Os Nulos com Alvos Reais}
+\section{Os Nulos com Alvos de Geometria Realista}
 \label{sec:sup_alvos_reais}
 
 O SCR da Tabela~\ref{tab:sup_scr} usa um espalhador escalar, sem polarização:
-só a superfície sente os nulos VV e HH. Um alvo real também espalha com
+só a superfície sente os nulos VV e HH. Um alvo condutor anisotrópico também espalha com
 polarização, e o mesmo desacoplamento geométrico pode anular seu eco. Para
 separar os dois efeitos, repetiu-se a análise na hélice de referência (S1,
 $s=2\,$cm, três realizações) com o receptor na mesma hélice e
@@ -3173,7 +3344,7 @@ alvo e o pico da superfície em toda a grade (PSCR).
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{C2_nulos_scr.pdf}
-\caption{Nulos com alvos reais em função de $\Delta\phi$ (hélice de referência,
+\caption{Nulos com alvos de geometria realista em função de $\Delta\phi$ (hélice de referência,
 S1, $s=2\,$cm). (a, d) Potência na imagem do canal biestático relativa ao
 monoestático: superfície no voxel do alvo (vermelho) e eco de cada alvo. (b, e)
 Ganho de SCR no voxel. (c, f) Ganho de PSCR. Contínuo: biestático isolado;
@@ -3184,7 +3355,7 @@ nulo VV ($140^\circ$).}
 
 \begin{table}[H]
 \centering\small
-\caption{SCR no voxel do alvo [dB] com alvos reais. ``Superfície'': potência da
+\caption{SCR no voxel do alvo [dB] com alvos de geometria realista. ``Superfície'': potência da
 superfície no voxel relativa ao monoestático. Em negrito, melhoria superior a
 $3\dB$ sobre o monoestático da mesma polarização.}
 \label{tab:sup_nulos_reais}
@@ -3251,14 +3422,14 @@ a incidência, igualmente em TM e em TE, porque o retorno difuso decai com o
 espectro de rugosidade. Em solos úmidos, nenhuma geometria compensa a atenuação de
 um alvo a $2\,$m de profundidade.
 
-O mecanismo de supressão que se mantém com alvos reais é geométrico: o nulo
+O mecanismo de supressão que se mantém com alvos de geometria realista é geométrico: o nulo
 biestático VV de primeira ordem (Proposição~\ref{prop:nulo_vv}). Com o receptor a
 $135^\circ$--$140^\circ$ em polarização TM e o canal biestático usado isoladamente,
-ele eleva de $8$ a $20\dB$ o SCR de alvos reais, à custa de uma resolução horizontal
+ele eleva de $8$ a $20\dB$ o SCR dos modelos de alvos, à custa de uma resolução horizontal
 $2,6$ vezes pior; a fusão de pesos iguais desperdiça esse ganho, porque o clutter do
 canal monoestático domina a média. O nulo HH a $90^\circ$, aparente com o espalhador
 escalar, é um artefato: o mesmo desacoplamento anula o eco do alvo. A configuração
-diametral deve ser evitada em qualquer modo de operação.
+diametral deve ser evitada nos dois modos de operação considerados.
 
 Esses resultados sustentam a hipótese H2 em nível de simulação de primeira ordem. O
 nulo VV deriva do método das pequenas perturbações e foi avaliado com duas a três
@@ -3305,7 +3476,9 @@ métrica contém a potência do eco do alvo. Avaliam-se separadamente
   supressão do retorno da superfície;
   \item o custo de voo, $C_{\text{voo}}=(v^{Rx}_{\max}/v_{Tx}-1)_++|L_{Rx}/L_{Tx}-1|$,
   com o candidato declarado inviável se a separação entre os VANTs for inferior a
-  $15\,$m ou se $v^{Rx}_{\max}>1,5\,v_{Tx}$.
+  $15\,$m ou se $v^{Rx}_{\max}>1,5\,v_{Tx}$. Esses dois limites definem a
+  envoltória de configurações Tx--Rx viáveis, no sentido das restrições de
+  configuração de Chen et al.~\citar{chen2022}.
 \end{itemize}
 Com as métricas normalizadas ao intervalo $[0,1]$ dos candidatos viáveis, a
 função de custo ponderada é
@@ -3533,7 +3706,8 @@ S0 a S3 (Tabela~\ref{tab:sinc_estrategias}).
 \begin{table}[H]
 \centering\small
 \caption{Estratégias de sincronização pelo sinal direto e resultado na imagem
-(perda de pico frente ao relógio ideal, SNR do direto de $30\dB$).}
+(perda de pico frente ao relógio ideal com o mesmo padrão de amostragem, SNR do
+direto de $30\dB$; quatro classes de oscilador: OCXO, TCXO, XO e XO de baixo custo).}
 \label{tab:sinc_estrategias}
 \begin{tabular}{@{}L{3.6cm}L{4.8cm}L{5.8cm}@{}}
 \toprule
@@ -3541,8 +3715,8 @@ Estratégia & Fase aplicada ao eco & Resultado \\
 \midrule
 M0, desvio único & constante, da 1.ª janela & não forma imagem \\
 M1, modelo de relógio & ajuste suave de $\delta(t)$ & $-0,01\dB$ com OCXO; $-0,45\dB$ com TCXO; falha com XO \\
-M2, retardo por janela & $2\pi f_c\hat\delta_j$ & $\approx-3\dB$ com qualquer oscilador \\
-M3, fase por janela & fase portadora do direto & $<0,02\dB$ com qualquer oscilador \\
+M2, retardo por janela & $2\pi f_c\hat\delta_j$ & $\approx-3\dB$ nas quatro classes de oscilador \\
+M3, fase por janela & fase portadora do direto & $<0,02\dB$ nas quatro classes de oscilador \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -3555,8 +3729,10 @@ de $30\dB$ salvo indicação). (a)~Fase residual frente à SNR do direto: teoria
 (tracejado) e simulação (marcadores); a faixa verde é a região com perda inferior
 a $1\dB$. (b)~Perda de pico por oscilador. (c)~Probabilidade de associar
 corretamente as janelas aos pulsos, em função do \emph{stagger} $S$ e do número de
-janelas $J$. (d)~Escuta descontínua: perda por sincronização (barras; as de M3 são
-nulas) e variação do PSLR pela amostragem da abertura (linha). (e)~Erro da fase
+janelas $J$. (d)~Escuta descontínua, com os dois efeitos separados: perda por
+sincronização frente ao relógio ideal com exatamente o mesmo subconjunto de pulsos
+(barras; as de M3 são inferiores a $0,02\dB$) e variação do PSLR pela amostragem da
+abertura frente à abertura completa (linha), que independe do sincronismo. (e)~Erro da fase
 interpolada em lacunas sem sinal direto. (f)~Perda de pico frente ao erro de
 navegação dos dois VANTs.}
 \label{fig:sinc_resumo}
@@ -3570,27 +3746,89 @@ $300\,$ps, acima da tolerância de $176\,$ps que corresponde aos $0,47\,$rad de
 fase admissíveis, enquanto a fase é medida com $0,024\,$rad. Os resultados
 (Figura~\ref{fig:sinc_resumo}) são \ev{S}:
 \begin{itemize}
-  \item M3 produz imagens equivalentes às do relógio ideal (perda inferior a
-  $0,02\dB$, deslocamento inferior a $1\,$mm) com qualquer oscilador e com
-  qualquer padrão de escuta, até $1\,\%$ dos pulsos, desde que o sinal direto
-  chegue com SNR acima de cerca de $20\dB$ e claramente acima dos ecos;
+  \item nas quatro classes de oscilador e no modelo de ruído considerados, a perda de
+  sincronismo de M3 é inferior a $0,02\dB$ (deslocamento inferior a $1\,$mm) em
+  relação ao relógio ideal com o mesmo padrão de amostragem, desde que o sinal
+  direto chegue com SNR acima de cerca de $20\dB$ e claramente acima dos ecos;
+  \item a escuta descontínua tem dois efeitos, que devem ser separados. A perda por
+  sincronismo, medida contra o relógio ideal com exatamente o mesmo subconjunto de
+  pulsos, permanece inferior a $0,02\dB$ nos padrões testados, até $1\,\%$ das PRT.
+  A perda por amostragem da abertura, medida contra a abertura completa, não depende
+  do sincronismo: com escuta periódica, os lóbulos na região de medida mudam menos de
+  $0,5\dB$, mas surgem anéis espúrios fora dela; com escuta aleatória muito escassa
+  ($1\,\%$) ou em rajadas curtas, o PSLR sobe de $2$ a $3\dB$. Uma imagem formada com
+  $1\,\%$ das PRT não equivale, portanto, à de abertura completa;
   \item com PRF fixa, as janelas não podem ser associadas aos pulsos; com
   \emph{stagger} de pelo menos $1\,\mu$s e oito janelas com sinal direto, a
-  associação acerta sempre;
+  associação acertou em $100\,\%$ dos $200$ ensaios realizados por ponto, o que não
+  equivale a uma probabilidade unitária;
   \item com erro de navegação nos dois VANTs, M3 tolera cerca de $3\,$cm por eixo
   para perder $1\dB$, mais que o canal monoestático ($2,8\,$cm), que continua a
   ditar o requisito de navegação.
 \end{itemize}
+As varreduras usaram de três a quatro realizações por ponto, e a associação, $200$
+ensaios; esses números bastam para mostrar tendências, mas não sustentam afirmações
+universais.
 
 Esses números são coerentes com a Tabela~\ref{tab:traj_tolerancias}, obtida com
 outra geometria e outro critério: $45^\circ$ de ruído de fase branco equivalem a
 $1,3\dB$ de perda de pico, e as frequências residuais admissíveis nas duas
 geometrias ($10^{-11}$ em $31\,$s e $5\times10^{-12}$ em $190\,$s) correspondem
 ambas a menos de $1\,$ns de deriva na abertura. A conclusão para o sistema é que
-um receptor sem referência externa pode atingir a coerência que a fusão exige
-nos termos de relógio, desde que grave o sinal direto e que o transmissor emita
-com \emph{stagger}; falta verificá-lo na geometria helicoidal, com refração e
-alvo enterrado, e acrescentar $H(f)$.
+no cenário simplificado, um receptor sem referência externa pode atingir a
+coerência que a fusão exige nos termos de relógio, desde que grave o sinal direto e
+que o transmissor emita com \emph{stagger}; falta verificá-lo na geometria
+helicoidal, com refração e alvo enterrado, e acrescentar $H(f)$.
+
+\subsection{Posição em Relação ao Estado da Arte}
+\label{sec:traj_direto_arte}
+
+O uso do sinal direto como referência de tempo e de fase não é novo. Em BiSAR com
+transmissor orbital e receptor fixo, López-Dekker et al.\ usaram um canal dedicado,
+que recebe o sinal direto do satélite, para o alinhamento temporal e a sincronização
+de fase, validados com dados reais~\citar{lopezdekker2008}. Em SAR multiestático
+com VANTs, o grupo de Ulm amostrou no receptor o sinal de radar e o caminho direto,
+criou a coerência digitalmente e a validou em voo~\citar{kanz2025trs},
+\citar{kanz2025}; outros sistemas com VANTs usam um enlace de sincronização
+bidirecional ou um repetidor~\citar{liu2024}, \citar{grathwohl2023}, e, em BiSAR
+orbital, enlaces dedicados de sincronização de fase~\citar{younis2006}. A
+Tabela~\ref{tab:sinc_arte} compara os dois trabalhos mais próximos com a estratégia
+M3.
+
+\begin{table}[H]
+\centering\small
+\caption{A estratégia M3 frente aos trabalhos que já usam o sinal direto como
+referência de sincronização.}
+\label{tab:sinc_arte}
+\begin{tabular}{@{}L{3.0cm}L{5.6cm}L{5.8cm}@{}}
+\toprule
+Trabalho & Ideia já demonstrada & Diferença que esta tese deve provar \\
+\midrule
+López-Dekker et al.\ 2008~\citar{lopezdekker2008}
+ & Canal dedicado com o sinal direto para o alinhamento temporal e de fase em BiSAR
+   com receptor fixo; dados reais.
+ & Plataformas em VANTs, pulso de baixa frequência, abertura circular ou helicoidal e
+   alvos enterrados. \\[2pt]
+Kanz et al.\ 2025~\citar{kanz2025trs}
+ & Sinal de radar e caminho direto amostrados no receptor; coerência criada
+   digitalmente e validada em voo com VANTs.
+ & Radar pulsado, associação dos pulsos por \emph{stagger}, refração, eco enterrado e
+   a arquitetura do radar do sistema real. \\[2pt]
+Esta tese (M3)
+ & Fase do sinal direto em cada janela; quantificam-se SNR do direto, oscilador,
+   navegação e amostragem \ev{A}\,\ev{S}.
+ & Comparação formal com os trabalhos acima, implementação no hardware e validação
+   experimental nas geometrias da tese. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A originalidade de M3 restringe-se, portanto, ao que difere desses trabalhos: um SAR
+pulsado de baixa frequência para imageamento subsuperficial, a referência de fase por
+janela de escuta, a associação dos pulsos por \emph{stagger} e a análise do efeito da
+sincronização na imagem. Essa diferença só estará demonstrada com a extensão à
+trajetória helicoidal, com refração e alvo enterrado, e com a validação no sistema
+real (Capítulo~\ref{cap:dados_reais}).
 
 \section{Dois Modos de Operação do Receptor}
 \label{sec:traj_modos}
@@ -3606,7 +3844,7 @@ geometria:
   contraste à custa de um lóbulo principal mais largo.
   \item[Modo de detecção limitada por clutter.] Receptor a
   $\Delta\phi\approx140^\circ\pm5^\circ$ em polarização TM, canal biestático usado
-  isoladamente ou numa fusão ponderada pelo clutter. Eleva o SCR de alvos reais em
+  isoladamente ou numa fusão ponderada pelo clutter. Eleva o SCR dos modelos de alvos anisotrópicos em
   $8$ a $20\dB$, com uma resolução horizontal $2,6$ vezes pior.
 \end{description}
 
@@ -3621,7 +3859,9 @@ um passo necessário identificado no Capítulo~\ref{cap:conclusoes}.
 A trajetória selecionada sob as restrições de voo para o modo de imageamento ---
 receptor à mesma altura, raio $0,85\,\rho_{Tx}$ e separação varrida de $60^\circ$ a
 $150^\circ$ --- reduz o ISLR em $7,7\dB$ e eleva o contraste em $5,5\dB$ frente ao
-monoestático, com custo de voo quase nulo e sem ganho de resolução. A escolha é
+monoestático, com custo de voo quase nulo e sem ganho de resolução; com o alvo no
+eixo, esse ganho se mantém quando as duas imagens excluem a mesma região física
+(Seção~\ref{sec:geo_controles}). A escolha é
 estável frente aos pesos da função de custo e é acompanhada da fronteira de Pareto,
 de modo que não depende de um único valor escalar. Para a detecção limitada por
 clutter, a geometria indicada é outra: separação fixa próxima de $140^\circ$ em TM,
@@ -3632,8 +3872,9 @@ fundamenta a hipótese H3: uma fase constante entre canais deve ser calibrada co
 erro inferior a $30^\circ$, a deriva de relógio deve permanecer muito abaixo de
 $1\,$ns na abertura e a deriva de posição, abaixo de $5\,$cm. Num estudo
 separado, em órbita circular e espaço livre, a referência de fase por janela pelo
-sinal direto (M3) produziu imagens equivalentes às do relógio ideal com qualquer
-oscilador, desde que o sinal direto chegue com SNR acima de cerca de $20\dB$ e que
+sinal direto (M3) teve perda de sincronismo inferior a $0,02\dB$ frente ao relógio
+ideal com o mesmo padrão de amostragem, nas quatro classes de oscilador
+consideradas, desde que o sinal direto chegue com SNR acima de cerca de $20\dB$ e que
 o transmissor emita com \emph{stagger}; a sincronização apenas por retardo perde
 cerca de $3\dB$, e um modelo de relógio só basta com OCXO. Os resultados deste
 capítulo foram obtidos com o alvo pontual e com erros de sincronização
@@ -3834,7 +4075,17 @@ para todas as imagens. Os critérios de decisão de H1 a H3 são os da
 Seção~\ref{sec:real_objetivos}. A contribuição central da tese estará
 demonstrada experimentalmente se H1 for aceita com a fusão normalizada a
 orçamento constante e se, conforme H3, a melhoria desaparecer quando a fase
-entre canais não for calibrada. Cada resultado é reportado com a configuração,
+entre canais não for calibrada.
+
+Para que as métricas não favoreçam a fusão pelo alargamento do lóbulo principal
+(Seção~\ref{sec:geo_controles}), H1 é avaliada com quatro controles: (i)~a mesma
+região física de exclusão nas imagens monoestática, biestática e fundida; (ii)~a
+energia fora de um raio fixo em torno de cada alvo; (iii)~a comparação com o
+monoestático levado à mesma resolução da fusão; e (iv)~métricas orientadas à
+tarefa --- probabilidade de detecção a taxa de falso alarme fixa, contraste entre
+vários alvos, erro de localização e separabilidade. H1 só é aceita se a melhoria
+pareada exceder a incerteza entre repetições nessas métricas, e não apenas no ISLR
+calculado com a região própria de cada imagem. Cada resultado é reportado com a configuração,
 a métrica, a incerteza entre repetições e a conclusão quanto à hipótese,
 incluindo os resultados negativos.
 
@@ -3889,7 +4140,10 @@ conclusões deste capítulo foram obtidas analiticamente e por simulação
 eletromagnética coerente; sua validação com dados reais é o objeto do
 Capítulo~\ref{cap:dados_reais}. Cada afirmação leva a marca do seu nível de
 evidência (Tabela~\ref{tab:intro_niveis}), e a
-Tabela~\ref{tab:concl_evidencia} as resume.
+Tabela~\ref{tab:concl_evidencia} as resume. Nenhuma afirmação deste capítulo tem,
+por enquanto, nível \ev{E}: as hipóteses H1, H2 e H3 permanecem abertas até a
+campanha experimental, e as conclusões abaixo são previsões analíticas e de
+simulação.
 
 \section{Síntese dos Resultados}
 \label{sec:concl_respostas}
@@ -3899,8 +4153,9 @@ Tabela~\ref{tab:concl_evidencia} as resume.
 Nas simulações, a potência recebida não determina a melhor posição do receptor. A
 transmitância de Brewster acrescenta cerca de $1\dB$ ao enlace e é dominada pela
 perda geométrica \ev{A}; para alvos centrados, a potência é invariante à
-separação azimutal; e, promediada sobre a orientação desconhecida do alvo, é a
-mesma em qualquer geometria, com diferenças de $-0,37$ a $+0,21\dB$
+separação azimutal; e, promediada sobre a orientação desconhecida do alvo, não
+discrimina as geometrias nos modelos de alvo, polarização e distribuição de
+orientações considerados, com diferenças de $-0,37$ a $+0,21\dB$
 (Capítulo~\ref{cap:potencia}) \ev{S}. O ângulo de
 Brewster deixa, assim, de ser critério de posicionamento, e a geometria do receptor
 passa a ser avaliada pelo seu efeito sobre a imagem.
@@ -3910,9 +4165,13 @@ passa a ser avaliada pelo seu efeito sobre a imagem.
 As larguras $\delta_x$, $\delta_y$ e $\delta_z$ de um SAR com refração dependem de
 dois fatores de abertura vistos do alvo \ev{A}, e as expressões fechadas
 reproduzem a imagem simulada com erro inferior a $1,6\,\%$
-(Capítulo~\ref{cap:resolucao}) \ev{S}. Delas decorre que um receptor à mesma
-altura do transmissor nunca melhora a resolução a $-3\dB$ e que o ganho vertical
-de qualquer geometria biestática está limitado a $4,6\,\%$ pela refração \ev{A}.
+(Capítulo~\ref{cap:resolucao}) \ev{S}. Delas decorre que, quando transmissor e receptor percorrem a mesma trajetória radial e vertical, diferindo apenas pela separação azimutal, o canal biestático não melhora a resolução a $-3\dB$:
+no caso particular de mesma altura e mesmo raio, a resolução horizontal piora pelo
+fator $1/|\cos(\Delta\phi/2)|$ e a vertical permanece inalterada \ev{A}. Um receptor
+à mesma altura, mas em outro raio, troca resolução horizontal por vertical
+\ev{A}\,\ev{S}. O ganho vertical de qualquer geometria biestática tem uma cota
+analítica fixada pela refração; para a geometria e o solo de referência, ela
+corresponde a uma melhoria vertical máxima de $4,6\,\%$ \ev{A}.
 Num solo estratificado, a resolução horizontal independe das camadas, a vertical
 depende apenas do índice da camada que contém o alvo \ev{A}, e o uso de um modelo
 homogêneo na focalização desloca e escala a imagem em profundidade da mesma forma
@@ -3932,10 +4191,13 @@ coerente a orçamento constante melhora os lóbulos e o contraste, e não a reso
 com o alvo pontual, o ISLR cai até $7,7\dB$, o PSLR até $5,2\dB$ e o contraste sobe
 até $5,5\dB$, enquanto o lóbulo principal se alarga de $16$ a $30\,\%$ e a
 separabilidade de alvos próximos diminui. A localização não muda, e todo o ganho é
-geométrico \ev{S}.
+geométrico \ev{S}. Recalculadas com a mesma região física excluída nas duas imagens e
+com a energia fora de um raio fixo, as melhorias de lóbulos a $90^\circ$--$105^\circ$
+e na separação varrida se mantêm, mas a de $135^\circ$ desaparece: ali, o ganho
+aparente de ISLR resultava do lóbulo principal mais largo \ev{S}.
 
 Com alvos anisotrópicos em orientação aleatória, a melhoria de contraste
-($+1,8$ a $+2,7\dB$ em $90$ a $98\,\%$ das orientações a $90^\circ$) só se mantém com um
+($+1,9$ a $+2,7\dB$ em $91$ a $99\,\%$ das orientações a $90^\circ$) só se mantém com um
 receptor de dupla polarização alinhado ao campo do transmissor; um receptor TM
 co-polar perde cerca de $20\dB$ por descasamento geométrico de polarização, e o
 ganho torna-se marginal (Capítulo~\ref{cap:alvos}) \ev{A}\,\ev{S}. A trajetória
@@ -3955,8 +4217,8 @@ pequeno ($\delta_z$ $+12,5\,\%$, ISLR $+1,2$ a $+1,8\dB$, SCR $-0,6$ a $-2,2\dB$
 mas nenhum benefício, e a órbita de incidência constante é pior que a hélice em 54
 de 60 comparações de SCR (Capítulo~\ref{cap:superficie}) \ev{S}. O mecanismo útil
 é o nulo biestático VV do espalhamento difuso, localizado em forma fechada próximo
-de $140^\circ$ \ev{A}, que nas simulações eleva de $8$ a $20\dB$ o SCR de alvos
-reais quando o canal biestático é usado isoladamente \ev{S}. Por derivar de um
+de $140^\circ$ \ev{A}, que nas simulações eleva de $8$ a $20\dB$ o SCR dos modelos
+de alvos anisotrópicos quando o canal biestático é usado isoladamente \ev{S}. Por derivar de um
 modelo de primeira ordem e de poucas realizações de superfície, esse ganho é uma
 cota otimista de H2, e não uma confirmação.
 
@@ -3972,8 +4234,9 @@ Sem calibração, a fusão incoerente é a alternativa, com $2,0\dB$ menos de IS
 $4,4\dB$ menos de contraste \ev{S}. Num cenário simplificado (órbita circular comum,
 espaço livre, alvos pontuais), um receptor sem referência externa atinge essa
 coerência usando a fase portadora do sinal direto como referência em cada janela
-(estratégia M3): a imagem é equivalente à do relógio ideal com qualquer oscilador,
-com SNR do sinal direto acima de cerca de $20\dB$, \emph{stagger} de emissão de pelo
+(estratégia M3): nas quatro classes de oscilador e no modelo de ruído
+considerados, a perda de sincronismo é inferior a $0,02\dB$ frente ao relógio ideal
+com o mesmo padrão de amostragem, com SNR do sinal direto acima de cerca de $20\dB$, \emph{stagger} de emissão de pelo
 menos $1\,\mu$s e erro de navegação de cerca de $3\,$cm por VANT; a sincronização
 apenas por retardo perde cerca de $3\dB$ (Seção~\ref{sec:traj_direto}) \ev{A}\,\ev{S}.
 Esses requisitos foram obtidos com erros idealizados ou em geometria simplificada;
@@ -3989,16 +4252,20 @@ estado em relação às hipóteses.}
 \toprule
 Afirmação & Hip. & Evidência & Estado \\
 \midrule
-A potência recebida não discrimina posições do receptor
+A potência recebida não discrimina posições do receptor (nos modelos considerados)
  & --- & \ev{A}\,\ev{S} & Encerrada; não é retestada. \\[2pt]
 Expressões fechadas de $\delta_x$, $\delta_y$, $\delta_z$ com refração
  & H1 & \ev{A}\,\ev{S} & Erro $<1,6\,\%$ frente à imagem simulada. \\[2pt]
-Receptor à mesma altura não melhora a resolução a $-3\dB$
+Receptor na mesma trajetória radial e vertical do transmissor (só $\Delta\phi$
+distinto) não melhora a resolução a $-3\dB$
  & H1 & \ev{A}\,\ev{S} & Não se afirma ganho de resolução. \\[2pt]
+Cota do ganho vertical fixada pela refração
+ & H1 & \ev{A} & $4,6\,\%$ na geometria e no solo de referência. \\[2pt]
 Resolução em solo estratificado
  & H1 & \ev{A}\,\ev{S} & Sem o retorno das interfaces internas. \\[2pt]
 Fusão normalizada reduz ISLR/PSLR e eleva o contraste
- & H1 & \ev{S} & Alvo pontual; falta \ev{E}. \\[2pt]
+ & H1 & \ev{S} & Alvo pontual; mantém-se com região de exclusão comum a
+   $90^\circ$--$105^\circ$ e na varredura, não a $135^\circ$; falta \ev{E}. \\[2pt]
 Contraste robusto só com receptor de dupla polarização alinhado
  & H1 & \ev{A}\,\ev{S} & Depende de haver receptor dual; falta \ev{E}. \\[2pt]
 Trajetória varrida $60^\circ$--$150^\circ$
@@ -4009,7 +4276,7 @@ Ganho de SCR de $8$ a $20\dB$ no nulo VV
  & H2 & \ev{S} & Cota otimista; falta ordem superior e \ev{E}. \\[2pt]
 Tolerâncias de fase, relógio e posição
  & H3 & \ev{S} & Erros idealizados; falta $H(f)$ e \ev{E}. \\[2pt]
-Sinal direto com referência de fase por janela (M3) $\approx$ relógio ideal
+Sinal direto com referência de fase por janela (M3): perda $<0,02\dB$ frente ao relógio ideal com a mesma amostragem
  & H3 & \ev{A}\,\ev{S} & Órbita circular em espaço livre; falta a hélice, $H(f)$ e \ev{E}. \\
 \bottomrule
 \end{tabular}
@@ -4025,29 +4292,32 @@ Sinal direto com referência de fase por janela (M3) $\approx$ relógio ideal
   arbitrárias} \ev{A}\,\ev{S}. As expressões~\eqref{eq:delta_xy} e~\eqref{eq:delta_z}, em termos
   dos fatores de abertura $S$ e $q$, reproduzem a imagem com erro inferior a
   $1,6\,\%$ em 34 geometrias, dentro e fora do eixo. As
-  Proposições~\ref{prop:limite_xy} e~\ref{prop:limite_z} estabelecem que um receptor
-  à mesma altura nunca melhora a resolução a $-3\dB$ e que o ganho vertical de
-  qualquer geometria biestática está limitado a $4,6\,\%$ pela refração.
+  Proposições~\ref{prop:limite_xy} e~\ref{prop:limite_z} e o
+  Corolário~\ref{cor:mesma_altura} estabelecem que, quando transmissor e receptor percorrem a mesma trajetória radial e vertical, diferindo apenas pela separação azimutal, o canal biestático não melhora a resolução a $-3\dB$, e dão
+  uma cota geral para o ganho vertical, que corresponde a $4,6\,\%$ na geometria e no
+  solo de referência.
 
   \item \textbf{Refutação documentada do critério de Brewster} \ev{A}\,\ev{S}. Três evidências
   independentes --- domínio do alcance sobre a transmitância, invariância azimutal
-  da potência e equivalência estatística sob orientação aleatória --- mostram que a
+  da potência e equivalência estatística sob orientação aleatória --- mostram que,
+  nos modelos de alvo, polarização e distribuição de orientações considerados, a
   potência recebida não discrimina posições do receptor.
 
   \item \textbf{Fusão coerente normalizada e mecanismo do ganho} \ev{A}\,\ev{S}. A fusão a
   orçamento constante separa o ganho geométrico do ganho por número de amostras; o
   ganho é explicado pelo preenchimento do disco de números de onda por anéis
-  concêntricos cujos lóbulos de Bessel se cancelam parcialmente.
+  concêntricos cujos lóbulos de Bessel se cancelam parcialmente; o ganho de lóbulos
+  se mantém com uma região de exclusão comum às imagens, exceto a $135^\circ$.
 
   \item \textbf{Regra de polarização do receptor remoto} \ev{A}\,\ev{S}. O descasamento co-polar
   (Proposição~\ref{prop:descasamento}) anula a complementaridade a
-  $\Delta\phi\approx90^\circ$ com alvos reais; um receptor alinhado de dupla
+  $\Delta\phi\approx90^\circ$ com os modelos de alvos anisotrópicos; um receptor alinhado de dupla
   polarização torna a melhoria de contraste robusta à orientação.
 
   \item \textbf{Nulo biestático do clutter difuso} \ev{A}\,\ev{S}. A
   Proposição~\ref{prop:nulo_vv} generaliza o ângulo de Brewster ao espalhamento
   biestático difuso; o nulo VV resultante, ao contrário do nulo HH, sobrevive com
-  alvos reais e define um modo de detecção limitado por clutter.
+  os modelos de alvos anisotrópicos e define um modo de detecção limitado por clutter.
 
   \item \textbf{Seleção da trajetória por métricas de imagem e requisitos de
   sincronização} \ev{S}. Uma função de custo sem termo de potência, com fronteira de Pareto
@@ -4055,10 +4325,14 @@ Sinal direto com referência de fase por janela (M3) $\approx$ relógio ideal
   nulo; quantificam-se as tolerâncias de fase ($<30^\circ$), de deriva de relógio
   ($\ll1\,$ns) e de deriva de posição ($<5\,$cm).
 
-  \item \textbf{Sincronização pelo sinal direto} \ev{A}\,\ev{S}. A referência de fase
-  por janela (M3) atinge os limites de Cramér--Rao e torna a imagem biestática
-  equivalente à do relógio ideal com qualquer oscilador, sem GPS nem enlace de
-  sincronização; a sincronização apenas por retardo perde cerca de $3\dB$, um
+  \item \textbf{Sincronização de um SAR pulsado subsuperficial pelo sinal direto}
+  \ev{A}\,\ev{S}. O sinal direto como referência de sincronização já foi usado em
+  BiSAR e em SAR multiestático com VANTs (Tabela~\ref{tab:sinc_arte}); a contribuição
+  está na referência de fase por janela num radar pulsado de baixa frequência, na
+  associação por \emph{stagger} e na análise do efeito na imagem. Num cenário
+  simplificado, M3 atinge os limites de Cramér--Rao, e a perda de sincronismo é
+  inferior a $0,02\dB$ frente ao relógio ideal com o mesmo padrão de amostragem, nas
+  quatro classes de oscilador consideradas, sem GPS nem enlace de sincronização; a sincronização apenas por retardo perde cerca de $3\dB$, um
   modelo de relógio só basta com OCXO e, com PRF fixa, os pulsos não podem ser
   associados às janelas.
 
@@ -4087,8 +4361,13 @@ negativos fazem parte dessa delimitação:
   discrimina geometrias.
   \item A configuração diametral não serve para imageamento, e sua fusão com o
   canal monoestático é pior que o monoestático isolado.
-  \item A fusão não melhora a resolução a $-3\dB$ em nenhuma separação, e o receptor
-  à mesma altura não acrescenta resolução vertical, nem pela separação nem pelo raio.
+  \item A fusão não melhora a resolução a $-3\dB$ em nenhuma separação, e a separação
+  azimutal não acrescenta resolução vertical; à mesma altura, mudar o raio do receptor
+  só troca resolução horizontal por vertical ($\kappa=1,3$: $\delta_{xy}$ $4\,\%$
+  melhor e $\delta_z$ $1,4\,\%$ pior; $\kappa=0,2$: $\delta_z$ $1,7\,\%$ melhor e
+  $\delta_{xy}$ $50\,\%$ pior).
+  \item A $135^\circ$, a redução do ISLR da fusão resulta do alargamento do lóbulo
+  principal e desaparece quando as imagens excluem a mesma região física.
   \item A separabilidade de alvos próximos piora com a fusão.
   \item A fusão de pesos iguais dilui a SNR quando o canal biestático é fraco e
   desperdiça o canal biestático quando ele tem pouco clutter.
@@ -4096,10 +4375,14 @@ negativos fazem parte dessa delimitação:
   \item A fusão coerente sem calibração de fase pode ser pior que o monoestático.
   \item O pseudo-Brewster não altera o SCR do monoestático nem das separações
   intermediárias, e a órbita que o impõe é pior que a hélice.
+  \item O mínimo de reflectância não justifica, por si só, uma trajetória: no solo
+  sem perdas é um zero exato que desaparece com $0,5^\circ$ de erro de incidência
+  ($-190\to-42\dB$), e no solo com perdas é raso ($-34,5\dB$ em S1) e torna-se mais
+  raso com a umidade.
   \item Em solos úmidos, nenhuma geometria alcança SCR positivo para um alvo de
   $1\,$m$^2$ a $2\,$m de profundidade a $425\,$MHz.
   \item O nulo HH a $90^\circ$, aparente com o alvo pontual escalar, não melhora o SCR
-  de alvos reais: o alvo escalar não serve para avaliar efeitos de polarização.
+  dos modelos de alvos anisotrópicos: o alvo escalar não serve para avaliar efeitos de polarização.
   \item Uma órbita de altura constante acumula coerentemente, sobre seu eixo, os
   lóbulos distantes em alcance do reflexo do nadir se o espectro não for ponderado.
 \end{enumerate}
@@ -4126,7 +4409,11 @@ negativos fazem parte dessa delimitação:
   \item \textbf{Estatística.} O SCR na imagem foi estimado com duas a três
   realizações da superfície (dispersão de cerca de $\pm3\dB$); os ganhos do nulo VV
   superam com margem essa dispersão, mas as diferenças entre separações
-  intermediárias não.
+  intermediárias não. O estudo de sincronização usou de três a quatro realizações
+  por ponto e $200$ ensaios de associação.
+  \item \textbf{Métricas de tarefa.} A probabilidade de detecção a taxa de falso
+  alarme fixa não foi simulada; os controles de forma da PSF
+  (Seção~\ref{sec:geo_controles}) foram calculados apenas com o alvo no eixo.
   \item \textbf{Seleção da trajetória.} A trajetória do modo de imageamento foi
   selecionada com o alvo pontual.
   \item \textbf{Validação experimental.} Os resultados desta tese são analíticos e
@@ -4138,7 +4425,7 @@ negativos fazem parte dessa delimitação:
 \label{sec:concl_fut}
 
 \begin{enumerate}
-  \item \textbf{Reavaliação da trajetória com alvos reais.} Reavaliar os melhores
+  \item \textbf{Reavaliação da trajetória com alvos anisotrópicos.} Reavaliar os melhores
   candidatos da fronteira de Pareto com alvos anisotrópicos em orientação
   aleatória, receptor alinhado e clutter, usando a mediana do contraste e a
   probabilidade de melhoria como métricas de imagem.
@@ -4165,248 +4452,11 @@ negativos fazem parte dessa delimitação:
 \end{enumerate}
 
 %%═══════════════════════════════════════════════════════════════════════════════
-\appendix
-%%═══════════════════════════════════════════════════════════════════════════════
-
-\chapter{Derivações Matemáticas}
-\label{app:math}
-
-\section{Conservação de Energia nos Coeficientes de Fresnel TM}
-\label{app:energia_fresnel}
-
-Da continuidade do fluxo de potência normal à interface:
-\[
-  \frac{|E_0|^2}{2\eta_1}\cos\theta_i(1-|r_{\text{TM}}|^2)
-  = \frac{|t_{\text{TM}}|^2|E_0|^2}{2\eta_2}\cos\theta_t
-  \quad\Rightarrow\quad
-  T_{\text{TM}} = \frac{n_2\cos\theta_t}{n_1\cos\theta_i}|t_{\text{TM}}|^2 .
-\]
-Substituindo~\eqref{eq:r_TM}:
-\[
-  T_{\text{TM}} =
-  \frac{n_2\cos\theta_t}{n_1\cos\theta_i}
-  \cdot\frac{4n_1^2\cos^2\theta_i}{(n_2\cos\theta_i+n_1\cos\theta_t)^2}
-  = \frac{4n_1 n_2\cos\theta_i\cos\theta_t}{(n_2\cos\theta_i+n_1\cos\theta_t)^2},
-\]
-e o balanço é
-\[
-  R_{\text{TM}} + T_{\text{TM}} =
-  \frac{(n_2\cos\theta_i-n_1\cos\theta_t)^2 + 4n_1 n_2\cos\theta_i\cos\theta_t}
-       {(n_2\cos\theta_i+n_1\cos\theta_t)^2} = 1 .
-\]
-
-\section{PSF Circular como Função de Bessel}
-\label{app:bessel}
-
-Seja $\alpha$ uniformemente distribuído em $[0,2\pi]$ e $k_x = R_k\cos\alpha$. A
-densidade de $k_x$ em $[-R_k, R_k]$ é a distribuição arco-seno,
-$p(k_x) = [\pi\sqrt{R_k^2-k_x^2}]^{-1}$, cuja transformada de Fourier é
-\[
-  \hat{p}(\delta) = \int_{-R_k}^{R_k}
-  \frac{e^{\jj k_x\delta}}{\pi\sqrt{R_k^2-k_x^2}}\,\dd k_x
-  \stackrel{k_x=R_k\cos\varphi}{=}
-  \frac{1}{\pi}\int_0^\pi e^{\jj R_k\delta\cos\varphi}\,\dd\varphi
-  = J_0(R_k\delta),
-\]
-pela representação integral $J_0(z) = \frac{1}{\pi}\int_0^\pi e^{\jj z\cos\varphi}\dd\varphi$.
-Em duas dimensões, um anel uniforme de raio $R_k$ produz a PSF radial
-$J_0(R_k\rho)$. A largura a $-3\dB$ da PSF em amplitude resolve
-$J_0(x_{J_0})=1/\sqrt2$, cuja menor raiz positiva é $x_{J_0}=1,1264$; a largura
-total é $2x_{J_0}/R_k$. O primeiro lóbulo lateral de $J_0$ tem amplitude $0,403$,
-isto é, $-7,9\dB$, que é o PSLR da imagem monoestática de abertura circular
-completa.
-
-\section{Largura Vertical Equivalente}
-\label{app:dz}
-
-Seja o suporte vertical gerado por duas variáveis independentes e aproximadamente
-uniformes: a frequência, com largura $B$, e o fator $q$, com desvio padrão
-$\sigma_q$. Para $K_z=2\pi fq/c$, linearizando em torno de $(f_c,\bar q)$,
-$\delta K_z\approx(2\pi/c)(\bar q\,\delta f+f_c\,\delta q)$, e a variância do suporte
-é $(2\pi/c)^2(\bar q^2B^2/12+f_c^2\sigma_q^2)$. A curvatura do lóbulo principal da
-PSF é proporcional a essa variância, de modo que a PSF vertical equivale, até
-segunda ordem, à de um único suporte uniforme de largura
-$\sqrt{(B\bar q)^2+12f_c^2\sigma_q^2}$ (em unidades de frequência), cuja largura a
-$-3\dB$ é $0,886\,c$ dividido por essa largura. Com janela de Hann, a constante
-passa a $1,443$. A soma linear das contribuições corresponderia a supor
-correlação perfeita entre $\delta f$ e $\delta q$, o que não ocorre, pois a
-frequência e a posição na abertura são varridas independentemente.
-
-\section{Derivação da Matriz Característica}
-\label{app:abcd_deriv}
-
-Numa camada homogênea $i$ e para o parâmetro de raio $p$, os campos dependem de
-$x$ por $e^{-\jj k_0px}$ e, em $z$, são superposições de ondas descendente e
-ascendente com número de onda vertical $k_{z,i}=k_0n_i\cos\theta_i$. Sejam $U$ e
-$V$ as componentes tangenciais dos campos elétrico e magnético, normalizadas de
-modo que, para uma onda descendente isolada, $V=Y_iU$, com a admitância $Y_i$
-de~\eqref{eq:admitancia}; em TM, os papéis dos campos elétrico e magnético são
-permutados~\citar{bornwolf1999}. Escrevendo
-$U(z)=a\,e^{-\jj k_{z,i}z}+b\,e^{\jj k_{z,i}z}$ e
-$V(z)=Y_i\big(a\,e^{-\jj k_{z,i}z}-b\,e^{\jj k_{z,i}z}\big)$ e eliminando $a$ e $b$
-entre as faces da camada, separadas pela espessura $d_i$, obtém-se
-\[
-  \begin{pmatrix}U_{\text{topo}}\\V_{\text{topo}}\end{pmatrix}=
-  \begin{pmatrix}\cos\beta_i & \dfrac{\jj}{Y_i}\sin\beta_i\\[6pt] \jj\,Y_i\sin\beta_i & \cos\beta_i\end{pmatrix}
-  \begin{pmatrix}U_{\text{base}}\\V_{\text{base}}\end{pmatrix},\qquad \beta_i=k_{z,i}d_i ,
-\]
-que é~\eqref{eq:ABCD_matrix}. A continuidade de $U$ e $V$ nas interfaces permite
-encadear as camadas por produto de matrizes. Na entrada, a superposição das ondas
-incidente e refletida dá $U_0=1+\Gamma$ e $V_0=Y_0(1-\Gamma)$; na saída existe
-apenas a onda transmitida, $U_L=t$ e $V_L=Y_Lt$. Da relação
-$(U_0,V_0)^T=\mathbf M\,(U_L,V_L)^T$ resultam as equações
-$1+\Gamma=(m_{11}+m_{12}Y_L)\,t$ e $Y_0(1-\Gamma)=(m_{21}+m_{22}Y_L)\,t$, cuja
-solução é~\eqref{eq:Gamma_TM}. A transmitância~\eqref{eq:T_TM_multi} é a razão
-entre os fluxos médios normais à interface, proporcionais a
-$\tfrac12\mathrm{Re}(UV^\ast)$, transmitido e incidente.
-
-\chapter{Otimização Original por Potência e Resolução}
-\label{app:otim_potencia}
-
-Este apêndice registra a formulação usada para explorar a
-Hipótese~\ref{hip:brewster} (Capítulo~\ref{cap:potencia}). Para uma grade de
-alvos e uma posição fixa do transmissor, a posição horizontal do receptor é
-escolhida por
-\begin{equation}
-  \min_{\vect{r}_{Rx} \in \mathcal{D}}\; J(\vect{r}_{Rx};\alpha) =
-  -(1-\alpha)\log_{10}\!\left[P_r(\vect{r}_{Rx})\right]
-  + \alpha\,\log_{10}\!\left[\delta_{xy}(\vect{r}_{Rx})\,\delta_z(\vect{r}_{Rx})\right],
-  \label{eq:cost}
-\end{equation}
-com $\alpha\in[0,1]$ o peso de compromisso. A escala logarítmica torna
-comensuráveis grandezas que diferem em muitas ordens de grandeza. Como $J$ não é
-convexa, usou-se otimização local com vários pontos de partida (posições oposta,
-perpendiculares e de Brewster) e interpolação monótona de Hermite da sequência de
-posições ótimas.
-
-
-Num meio de duas camadas, o compromisso é monotônico e fortemente não linear
-(Tabela~\ref{tab:alpha_grid_resumo}): de $\alpha=0$ a $0,3$, o custo em potência é
-de $1,4$ a $1,6\dB$ e o produto de resoluções cai mais de $98\,\%$, porque com
-$\alpha=0$ o receptor assume geometrias quase diametrais. Uma estratégia em duas
-etapas (primeiro a incidência do transmissor, depois o receptor) não se mostrou
-aditiva com a geometria real: com $\alpha=0,3$ piorou as quatro métricas.
-
-\begin{table}[H]
-\centering\small
-\caption{Métricas médias ao longo da trajetória do transmissor (meio de duas
-camadas, 125 alvos por grade).}
-\label{tab:alpha_grid_resumo}
-\begin{tabular}{@{}ccrrrr@{}}
-\toprule
-Grade (m) & $\alpha$ & Potência (dBm) & $\delta_{xy}$ (cm) &
-$\delta_z$ (cm) & $\delta_{xy}\delta_z$ (cm$^2$) \\
-\midrule
-30  & 0     & $-24,6$ & 1748,7 & 89,8 & $1,58\times10^{5}$ \\
-30  & 0,3   & $-26,2$ & 24,4   & 88,8 & 2169 \\
-30  & 1     & $-31,0$ & 15,6   & 98,5 & 1540 \\
-\midrule
-100 & 0     & $-31,0$ & 2196,8 & 89,7 & $1,98\times10^{5}$ \\
-100 & 0,3   & $-32,4$ & 25,5   & 89,3 & 2275 \\
-100 & 1     & $-36,8$ & 15,6   & 98,5 & 1540 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\chapter{Parâmetros das Simulações}
-\label{app:parametros}
-
-\begin{table}[H]
-\centering\small
-\caption{Parâmetros comuns às simulações dos Capítulos~\ref{cap:geometria}
-a~\ref{cap:trajetoria}.}
-\label{tab:app_parametros}
-\begin{tabular}{@{}L{2.6cm}L{4.9cm}L{7.0cm}@{}}
-\toprule
-Grupo & Parâmetro & Valor \\
-\midrule
-Sinal & Frequência portadora & $425\,$MHz ($\lambda_0=0,706\,$m) \\
-      & Largura de banda e amostras & $50\,$MHz; 64 frequências \\
-      & Potência de pico; duração do pulso & $100\,$kW; $1,3\,\mu$s \\
-      & Temperatura de ruído & $300\,$K \\
-Antenas & Ganho; feixe & $6\,$dBi; gaussiano $14^\circ\times50^\circ$ apontado ao centro \\
-Transceptor & Trajetória & hélice de 2 voltas \\
-            & Raio; altura & $137,4\to165,5\,$m; $131,5\to93,6\,$m \\
-            & Incidência no centro da cena & $46,3^\circ$ a $60,5^\circ$ (média $53,4^\circ$) \\
-            & Pulsos & 1600 (800 nos estudos de Monte Carlo) \\
-            & Velocidade de referência & $10\,$m/s ($190\,$s de aquisição) \\
-Receptor & Altura & igual à do transceptor \\
-         & Raio; separação & $\kappa\rho_{Tx}$; $\Delta\phi(t)$ \\
-Solo & Permissividades & S0 $4$; S1 $3,99-\jj0,40$; S2 $6,5-\jj0,9$; S3 $12-\jj2,5$ \\
-Superfície & Rugosidade de referência & $s=2\,$cm, $\ell=20\,$cm (gaussiana) \\
-           & Facetas & $0,15\times0,15\,$m em $\pm12\,$m; amplitude congelada \\
-Alvo de referência & Ponto isotrópico & $1\,$m$^2$ em $(0;\,0;\,-2)\,$m \\
-Imagem & Retroprojeção & refração exata por voxel e pulso; sobreamostragem $32\times$ \\
-       & Janela espectral & retangular (forma da PSF); Hann (clutter) \\
-       & Janela de recepção & $[-30,\,+60]\,$m em torno do percurso Tx--centro--Rx \\
-       & Faixa dinâmica de exibição & $30\dB$, pico monoestático em $0\dB$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\chapter{Reprodutibilidade}
-\label{app:reprodutibilidade}
-
-Os resultados dos Capítulos~\ref{cap:geometria} a~\ref{cap:trajetoria} foram
-gerados pelo motor de simulação em Python na versão \texttt{749b968} do
-repositório da tese; o estudo de sincronização da
-Seção~\ref{sec:traj_direto} usa um simulador em MATLAB próprio, e o
-Capítulo~\ref{cap:multicamadas}, o módulo de análise multicamada.
-
-\begin{table}[H]
-\centering\small
-\caption{Organização do código e procedimentos de reprodução.}
-\label{tab:app_reprod}
-\begin{tabular}{@{}L{5.4cm}L{9.0cm}@{}}
-\toprule
-Item & Descrição \\
-\midrule
-\texttt{analise\_1610/params/} & \texttt{common.json} com os parâmetros comuns e um arquivo por experimento (A a F) \\
-\texttt{analise\_1610/bisar/} & Motor: geometria, Fresnel complexo, SPM, Óptica Física biestática, ecos, retroprojeção, métricas \\
-\texttt{analise\_1610/tests/} & Validações da Tabela~\ref{tab:mod_valid}: RCS, retroprojeção frente à implementação em MATLAB e superfície \\
-\texttt{analise\_1610/run\_all.py} & Executa todos os experimentos em ordem (cerca de 4 a 5 horas em 16 núcleos) \\
-\texttt{io/analise\_1610/expX/} & Métricas em CSV e parâmetros efetivamente usados em cada experimento \\
-\texttt{analise\_sincronismo\_3110/} & Simulador de sincronização; \texttt{run\_all.m} (cerca de 25 minutos) e \texttt{fig\_tese.m} \\
-\texttt{analise\_multicamada/} & Análise do Capítulo~\ref{cap:multicamadas} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-As provas de regressão que fixam as métricas das configurações de referência
-(resolução, PSLR, ISLR e SCR) estão previstas no programa de trabalho e serão
-acrescentadas a este apêndice.
-% TODO (Fase 2.4): incluir as provas de regressão e atualizar o hash da versão.
-
-\chapter{Lista de Publicações}
-\label{app:pub}
-
-\begin{table}[H]
-\centering\small
-\caption{Correspondência entre os manuscritos planejados e os resultados da tese.}
-\label{tab:app_pub}
-\begin{tabular}{@{}L{1.1cm}L{4.0cm}L{8.6cm}@{}}
-\toprule
-Artigo & Capítulos & Figuras e tabelas \\
-\midrule
-A1 & \ref{cap:resolucao}, \ref{cap:geometria}, \ref{cap:alvos}; trajetória do \ref{cap:trajetoria}; H1 do \ref{cap:dados_reais}
- & Figs.~\ref{fig:geo_kspace}, \ref{fig:geo_lobulos}, \ref{fig:geo_imagens}, \ref{fig:alv_alinhado}, \ref{fig:alv_mc_al}, \ref{fig:traj_pareto}, \ref{fig:traj_final};
-   Tabs.~\ref{tab:geo_varredura}, \ref{tab:alv_mc_al}, \ref{tab:traj_final} \\[2pt]
-A2 & \ref{cap:superficie}; sincronização do \ref{cap:trajetoria}; H2 e H3 do \ref{cap:dados_reais}
- & Figs.~\ref{fig:sup_nulos_reais}, \ref{fig:traj_fase}, \ref{fig:sinc_resumo};
-   Tabs.~\ref{tab:sup_nulos_reais}, \ref{tab:traj_tolerancias}, \ref{tab:sinc_estrategias} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-% TODO: listar as publicações efetivas (periódicos, conferências) com o estado
-%       de cada submissão.
-
-%%═══════════════════════════════════════════════════════════════════════════════
-\backmatter
 %%═══════════════════════════════════════════════════════════════════════════════
 
 \chapter*{Referências}
 \addcontentsline{toc}{chapter}{Referências}
+\markboth{Referências}{Referências}
 
 % As citações no corpo do texto usam \citar{<chave>} = [\ref{ref:<chave>}],
 % de modo que a numeração permanece correta se a lista for reordenada.
@@ -4596,6 +4646,17 @@ A2 & \ref{cap:superficie}; sincronização do \ref{cap:trajetoria}; H2 e H3 do \
   J.\ Aguilar, M.\ Vossiek e C.\ Waldschmidt, ``UAV-borne digital radar
   system for coherent multistatic SAR imaging,'' arXiv:2507.20792, 2025.
 
+  \item \label{ref:kanz2025trs}
+  J.\ Kanz, C.\ Bonfert, C.\ Gesell, A.\ Grathwohl, F.\ Bormuth, G.\ Krieger e
+  C.\ Waldschmidt, ``Coherent multistatic UAV-based SAR,'' \textit{IEEE Transactions
+  on Radar Systems}, vol.\ 3, pp.\ 1056--1072, 2025, doi: 10.1109/TRS.2025.3593818.
+
+  \item \label{ref:lopezdekker2008}
+  P.\ López-Dekker, J.\ J.\ Mallorquí, P.\ Serra-Morales e J.\ Sanz-Marcos, ``Phase
+  synchronization and Doppler centroid estimation in fixed receiver bistatic SAR
+  systems,'' \textit{IEEE Transactions on Geoscience and Remote Sensing}, vol.\ 46,
+  n.\ 11, pp.\ 3459--3471, Nov.\ 2008, doi: 10.1109/TGRS.2008.923322.
+
   \item \label{ref:ouchi2017}
   K.\ Ouchi e C.-S.\ Yang, ``Direct evidence and implications of Brewster's
   angle damping observed by synthetic aperture radar images,'' in
@@ -4667,5 +4728,263 @@ A2 & \ref{cap:superficie}; sincronização do \ref{cap:trajetoria}; H2 e H3 do \
   Sensing Letters}, vol.\ 3, n.\ 3, pp.\ 429--433, 2006.
 
 \end{enumerate}
+
+%%═══════════════════════════════════════════════════════════════════════════════
+\appendix
+%%═══════════════════════════════════════════════════════════════════════════════
+
+\chapter{Derivações Matemáticas}
+\label{app:math}
+
+\section{Conservação de Energia nos Coeficientes de Fresnel TM}
+\label{app:energia_fresnel}
+
+Da continuidade do fluxo de potência normal à interface:
+\[
+  \frac{|E_0|^2}{2\eta_1}\cos\theta_i(1-|r_{\text{TM}}|^2)
+  = \frac{|t_{\text{TM}}|^2|E_0|^2}{2\eta_2}\cos\theta_t
+  \quad\Rightarrow\quad
+  T_{\text{TM}} = \frac{n_2\cos\theta_t}{n_1\cos\theta_i}|t_{\text{TM}}|^2 .
+\]
+Substituindo~\eqref{eq:r_TM}:
+\[
+  T_{\text{TM}} =
+  \frac{n_2\cos\theta_t}{n_1\cos\theta_i}
+  \cdot\frac{4n_1^2\cos^2\theta_i}{(n_2\cos\theta_i+n_1\cos\theta_t)^2}
+  = \frac{4n_1 n_2\cos\theta_i\cos\theta_t}{(n_2\cos\theta_i+n_1\cos\theta_t)^2},
+\]
+e o balanço é
+\[
+  R_{\text{TM}} + T_{\text{TM}} =
+  \frac{(n_2\cos\theta_i-n_1\cos\theta_t)^2 + 4n_1 n_2\cos\theta_i\cos\theta_t}
+       {(n_2\cos\theta_i+n_1\cos\theta_t)^2} = 1 .
+\]
+
+\section{PSF Circular como Função de Bessel}
+\label{app:bessel}
+
+Seja $\alpha$ uniformemente distribuído em $[0,2\pi]$ e $k_x = R_k\cos\alpha$. A
+densidade de $k_x$ em $[-R_k, R_k]$ é a distribuição arco-seno,
+$p(k_x) = [\pi\sqrt{R_k^2-k_x^2}]^{-1}$, cuja transformada de Fourier é
+\[
+  \hat{p}(\delta) = \int_{-R_k}^{R_k}
+  \frac{e^{\jj k_x\delta}}{\pi\sqrt{R_k^2-k_x^2}}\,\dd k_x
+  \stackrel{k_x=R_k\cos\varphi}{=}
+  \frac{1}{\pi}\int_0^\pi e^{\jj R_k\delta\cos\varphi}\,\dd\varphi
+  = J_0(R_k\delta),
+\]
+pela representação integral $J_0(z) = \frac{1}{\pi}\int_0^\pi e^{\jj z\cos\varphi}\dd\varphi$.
+Em duas dimensões, um anel uniforme de raio $R_k$ produz a PSF radial
+$J_0(R_k\rho)$. A largura a $-3\dB$ da PSF em amplitude resolve
+$J_0(x_{J_0})=1/\sqrt2$, cuja menor raiz positiva é $x_{J_0}=1,1264$; a largura
+total é $2x_{J_0}/R_k$. O primeiro lóbulo lateral de $J_0$ tem amplitude $0,403$,
+isto é, $-7,9\dB$, que é o PSLR da imagem monoestática de abertura circular
+completa.
+
+\section{Largura Vertical Equivalente}
+\label{app:dz}
+
+Seja o suporte vertical gerado por duas variáveis independentes e aproximadamente
+uniformes: a frequência, com largura $B$, e o fator $q$, com desvio padrão
+$\sigma_q$. Para $K_z=2\pi fq/c$, linearizando em torno de $(f_c,\bar q)$,
+$\delta K_z\approx(2\pi/c)(\bar q\,\delta f+f_c\,\delta q)$, e a variância do suporte
+é $(2\pi/c)^2(\bar q^2B^2/12+f_c^2\sigma_q^2)$. A curvatura do lóbulo principal da
+PSF é proporcional a essa variância, de modo que a PSF vertical equivale, até
+segunda ordem, à de um único suporte uniforme de largura
+$\sqrt{(B\bar q)^2+12f_c^2\sigma_q^2}$ (em unidades de frequência), cuja largura a
+$-3\dB$ é $0,886\,c$ dividido por essa largura. Com janela de Hann, a constante
+passa a $1,443$. A soma linear das contribuições corresponderia a supor
+correlação perfeita entre $\delta f$ e $\delta q$, o que não ocorre, pois a
+frequência e a posição na abertura são varridas independentemente.
+
+\section{Derivação da Matriz Característica}
+\label{app:abcd_deriv}
+
+Numa camada homogênea $i$ e para o parâmetro de raio $p$, os campos dependem de
+$x$ por $e^{-\jj k_0px}$ e, em $z$, são superposições de ondas descendente e
+ascendente com número de onda vertical $k_{z,i}=k_0n_i\cos\theta_i$. Sejam $U$ e
+$V$ as componentes tangenciais dos campos elétrico e magnético, normalizadas de
+modo que, para uma onda descendente isolada, $V=Y_iU$, com a admitância $Y_i$
+de~\eqref{eq:admitancia}; em TM, os papéis dos campos elétrico e magnético são
+permutados~\citar{bornwolf1999}. Escrevendo
+$U(z)=a\,e^{-\jj k_{z,i}z}+b\,e^{\jj k_{z,i}z}$ e
+$V(z)=Y_i\big(a\,e^{-\jj k_{z,i}z}-b\,e^{\jj k_{z,i}z}\big)$ e eliminando $a$ e $b$
+entre as faces da camada, separadas pela espessura $d_i$, obtém-se
+\[
+  \begin{pmatrix}U_{\text{topo}}\\V_{\text{topo}}\end{pmatrix}=
+  \begin{pmatrix}\cos\beta_i & \dfrac{\jj}{Y_i}\sin\beta_i\\[6pt] \jj\,Y_i\sin\beta_i & \cos\beta_i\end{pmatrix}
+  \begin{pmatrix}U_{\text{base}}\\V_{\text{base}}\end{pmatrix},\qquad \beta_i=k_{z,i}d_i ,
+\]
+que é~\eqref{eq:ABCD_matrix}. A continuidade de $U$ e $V$ nas interfaces permite
+encadear as camadas por produto de matrizes. Na entrada, a superposição das ondas
+incidente e refletida dá $U_0=1+\Gamma$ e $V_0=Y_0(1-\Gamma)$; na saída existe
+apenas a onda transmitida, $U_L=t$ e $V_L=Y_Lt$. Da relação
+$(U_0,V_0)^T=\mathbf M\,(U_L,V_L)^T$ resultam as equações
+$1+\Gamma=(m_{11}+m_{12}Y_L)\,t$ e $Y_0(1-\Gamma)=(m_{21}+m_{22}Y_L)\,t$, cuja
+solução é~\eqref{eq:Gamma_TM}. A transmitância~\eqref{eq:T_TM_multi} é a razão
+entre os fluxos médios normais à interface, proporcionais a
+$\tfrac12\mathrm{Re}(UV^\ast)$, transmitido e incidente.
+
+\chapter{Otimização Original por Potência e Resolução}
+\label{app:otim_potencia}
+
+Este apêndice registra a formulação usada para explorar a
+Hipótese~\ref{hip:brewster} (Capítulo~\ref{cap:potencia}). Para uma grade de
+alvos e uma posição fixa do transmissor, a posição horizontal do receptor é
+escolhida por
+\begin{equation}
+  \min_{\vect{r}_{Rx} \in \mathcal{D}}\; J(\vect{r}_{Rx};\alpha) =
+  -(1-\alpha)\log_{10}\!\left[P_r(\vect{r}_{Rx})\right]
+  + \alpha\,\log_{10}\!\left[\delta_{xy}(\vect{r}_{Rx})\,\delta_z(\vect{r}_{Rx})\right],
+  \label{eq:cost}
+\end{equation}
+com $\alpha\in[0,1]$ o peso de compromisso. A escala logarítmica torna
+comensuráveis grandezas que diferem em muitas ordens de grandeza. Como $J$ não é
+convexa, usou-se otimização local com vários pontos de partida (posições oposta,
+perpendiculares e de Brewster) e interpolação monótona de Hermite da sequência de
+posições ótimas.
+
+
+Num meio de duas camadas, o compromisso é monotônico e fortemente não linear
+(Tabela~\ref{tab:alpha_grid_resumo}): de $\alpha=0$ a $0,3$, o custo em potência é
+de $1,4$ a $1,6\dB$ e o produto de resoluções cai mais de $98\,\%$, porque com
+$\alpha=0$ o receptor assume geometrias quase diametrais. Uma estratégia em duas
+etapas (primeiro a incidência do transmissor, depois o receptor) não se mostrou
+aditiva com a geometria real: com $\alpha=0,3$ piorou as quatro métricas.
+
+\begin{table}[H]
+\centering\small
+\caption{Métricas médias ao longo da trajetória do transmissor (meio de duas
+camadas, 125 alvos por grade).}
+\label{tab:alpha_grid_resumo}
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+Grade (m) & $\alpha$ & Potência (dBm) & $\delta_{xy}$ (cm) &
+$\delta_z$ (cm) & $\delta_{xy}\delta_z$ (cm$^2$) \\
+\midrule
+30  & 0     & $-24,6$ & 1748,7 & 89,8 & $1,58\times10^{5}$ \\
+30  & 0,3   & $-26,2$ & 24,4   & 88,8 & 2169 \\
+30  & 1     & $-31,0$ & 15,6   & 98,5 & 1540 \\
+\midrule
+100 & 0     & $-31,0$ & 2196,8 & 89,7 & $1,98\times10^{5}$ \\
+100 & 0,3   & $-32,4$ & 25,5   & 89,3 & 2275 \\
+100 & 1     & $-36,8$ & 15,6   & 98,5 & 1540 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Parâmetros das Simulações}
+\label{app:parametros}
+
+\begin{table}[H]
+\centering\small
+\caption{Parâmetros comuns às simulações dos Capítulos~\ref{cap:geometria}
+a~\ref{cap:trajetoria}.}
+\label{tab:app_parametros}
+\begin{tabular}{@{}L{2.6cm}L{4.9cm}L{7.0cm}@{}}
+\toprule
+Grupo & Parâmetro & Valor \\
+\midrule
+Sinal & Frequência portadora & $425\,$MHz ($\lambda_0=0,706\,$m) \\
+      & Largura de banda e amostras & $50\,$MHz; 64 frequências \\
+      & Potência de pico; duração do pulso & $100\,$kW; $1,3\,\mu$s \\
+      & Temperatura de ruído & $300\,$K \\
+Antenas & Ganho; feixe & $6\,$dBi; gaussiano $14^\circ\times50^\circ$ apontado ao centro \\
+Transceptor & Trajetória & hélice de 2 voltas \\
+            & Raio; altura & $137,4\to165,5\,$m; $131,5\to93,6\,$m \\
+            & Incidência no centro da cena & $46,3^\circ$ a $60,5^\circ$ (média $53,4^\circ$) \\
+            & Pulsos & 1600 (800 nos estudos de Monte Carlo) \\
+            & Velocidade de referência & $10\,$m/s ($190\,$s de aquisição) \\
+Receptor & Altura & igual à do transceptor \\
+         & Raio; separação & $\kappa\rho_{Tx}$; $\Delta\phi(t)$ \\
+Solo & Permissividades & S0 $4$; S1 $3,99-\jj0,40$; S2 $6,5-\jj0,9$; S3 $12-\jj2,5$ \\
+Superfície & Rugosidade de referência & $s=2\,$cm, $\ell=20\,$cm (gaussiana) \\
+           & Facetas & $0,15\times0,15\,$m em $\pm12\,$m; amplitude congelada \\
+Alvo de referência & Ponto isotrópico & $1\,$m$^2$ em $(0;\,0;\,-2)\,$m \\
+Imagem & Retroprojeção & refração exata por voxel e pulso; sobreamostragem $32\times$ \\
+       & Janela espectral & retangular (forma da PSF); Hann (clutter) \\
+       & Janela de recepção & $[-30,\,+60]\,$m em torno do percurso Tx--centro--Rx \\
+       & Faixa dinâmica de exibição & $30\dB$, pico monoestático em $0\dB$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Métricas Absolutas dos Casos P0}
+\label{app:p0}
+
+A Tabela~\ref{tab:alv_nominal} apresenta a fusão como diferença em relação ao
+canal monoestático. A Tabela~\ref{tab:app_p0} dá os valores absolutos dos três
+canais para os alvos de prioridade P0 (ponto, esfera, cubo, caixa e cilindro
+vertical), em orientação nominal, com o mesmo receptor TM co-polar e a mesma
+grade do Capítulo~\ref{cap:alvos}. A fusão é a de orçamento constante; a fusão
+completa tem a mesma forma e $3\dB$ a mais de SNR. Os valores mostram, de forma
+direta, os dois regimes discutidos na Seção~\ref{sec:alv_nominal}: a $90^\circ$, o
+canal biestático dos objetos com faces planas é $10$ a $19\dB$ mais fraco em SNR, e
+a fusão fica próxima do monoestático; a $135^\circ$, o canal biestático do cubo, da
+caixa e do cilindro vertical é mais forte que o monoestático, mas tem lóbulo
+principal $2,7$ a $3,4$ vezes mais largo em $x$, e a fusão herda esse lóbulo.
+
+\input{tabla_P0}
+
+\chapter{Reprodutibilidade}
+\label{app:reprodutibilidade}
+
+Os resultados dos Capítulos~\ref{cap:geometria} a~\ref{cap:trajetoria} foram
+gerados pelo motor de simulação em Python na versão \texttt{749b968} do
+repositório da tese; o estudo de sincronização da
+Seção~\ref{sec:traj_direto} usa um simulador em MATLAB próprio, e o
+Capítulo~\ref{cap:multicamadas}, o módulo de análise multicamada.
+
+\begin{table}[H]
+\centering\small
+\caption{Organização do código e procedimentos de reprodução.}
+\label{tab:app_reprod}
+\begin{tabular}{@{}L{5.4cm}L{9.0cm}@{}}
+\toprule
+Item & Descrição \\
+\midrule
+\texttt{analise\_1610/params/} & \texttt{common.json} com os parâmetros comuns e um arquivo por experimento (A a F) \\
+\texttt{analise\_1610/bisar/} & Motor: geometria, Fresnel complexo, SPM, Óptica Física biestática, ecos, retroprojeção, métricas \\
+\texttt{analise\_1610/tests/} & Validações da Tabela~\ref{tab:mod_valid}: RCS, retroprojeção frente à implementação em MATLAB e superfície \\
+\texttt{analise\_1610/run\_all.py} & Executa todos os experimentos em ordem (cerca de 4 a 5 horas em 16 núcleos) \\
+\texttt{analise\_1610/tabla\_P0\_latex.py} & Gera a Tabela~\ref{tab:app_p0} a partir das métricas do Capítulo~\ref{cap:alvos} \\
+\texttt{analise\_1610/exp\_B\_controles.py} & Controles das métricas de lóbulos (região comum, raio fixo, igual resolução); gera a Tabela~\ref{tab:geo_controles} \\
+\texttt{analise\_1610/figuras\_tese.py} & Regenera em português as figuras da tese a partir dos mesmos experimentos (sementes fixas), sem alterar os CSV versionados \\
+\texttt{io/analise\_1610/expX/} & Métricas em CSV e parâmetros efetivamente usados em cada experimento \\
+\texttt{analise\_sincronismo\_3110/} & Simulador de sincronização; \texttt{run\_all.m} (cerca de 25 minutos) e \texttt{fig\_tese.m} \\
+\texttt{analise\_multicamada/} & Análise do Capítulo~\ref{cap:multicamadas} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As provas de regressão que fixam as métricas das configurações de referência
+(resolução, PSLR, ISLR e SCR) estão previstas no programa de trabalho e serão
+acrescentadas a este apêndice.
+% TODO (Fase 2.4): incluir as provas de regressão e atualizar o hash da versão.
+
+\chapter{Lista de Publicações}
+\label{app:pub}
+
+\begin{table}[H]
+\centering\small
+\caption{Correspondência entre os manuscritos planejados e os resultados da tese.}
+\label{tab:app_pub}
+\begin{tabular}{@{}L{1.1cm}L{4.0cm}L{8.6cm}@{}}
+\toprule
+Artigo & Capítulos & Figuras e tabelas \\
+\midrule
+A1 & \ref{cap:resolucao}, \ref{cap:geometria}, \ref{cap:alvos}; trajetória do \ref{cap:trajetoria}; H1 do \ref{cap:dados_reais}
+ & Figs.~\ref{fig:geo_psf_ref}, \ref{fig:geo_kspace}, \ref{fig:geo_lobulos}, \ref{fig:geo_vol_aniso}, \ref{fig:geo_imagens}, \ref{fig:geo_grade64}, \ref{fig:alv_fus_mono}, \ref{fig:alv_alinhado}, \ref{fig:alv_mc_al}, \ref{fig:traj_pareto}, \ref{fig:traj_final};
+   Tabs.~\ref{tab:geo_varredura}, \ref{tab:geo_controles}, \ref{tab:alv_mc_al}, \ref{tab:traj_final} \\[2pt]
+A2 & sincronização do \ref{cap:trajetoria}; H3 do \ref{cap:dados_reais}; \ref{cap:superficie} e H2 só se validados
+ & Figs.~\ref{fig:sup_scr_erro}, \ref{fig:sup_nulos_reais}, \ref{fig:traj_fase}, \ref{fig:sinc_resumo};
+   Tabs.~\ref{tab:sup_nulos_reais}, \ref{tab:traj_tolerancias}, \ref{tab:sinc_estrategias}, \ref{tab:sinc_arte} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% TODO: listar as publicações efetivas (periódicos, conferências) com o estado
+%       de cada submissão.
+
 
 \end{document}

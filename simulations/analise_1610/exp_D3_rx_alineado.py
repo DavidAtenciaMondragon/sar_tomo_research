@@ -66,7 +66,7 @@ for a, dphi in zip(axs, [90, 135]):
     a.axvline(0, color=P.C["ink2"], lw=0.8)
     a.set_xlabel("pico del canal bi respecto del mono [dB]")
     a.set_title(f"$\\Delta\\phi$ = {dphi}°")
-axs[0].set_yticks(yy); axs[0].set_yticklabels(names); axs[0].invert_yaxis()
+axs[0].set_yticks(yy); axs[0].set_yticklabels([n.replace("_", " ") for n in names]); axs[0].invert_yaxis()
 axs[0].legend(fontsize=7)
 fig.suptitle("Exp. D3: Rx TM co-polar frente a Rx de polarizacion alineada (orientacion nominal)", y=1.03)
 P.save(fig, "D3_rx_alineado", out)
